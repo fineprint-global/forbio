@@ -637,7 +637,6 @@ cf_use_prep <- cf_use_prep[com_code == "c13", `:=`(unit = "tonne/tonne")]
 cf_use_prep[com_code=="c10", `:=`(source = products$item[products$com_code=="c01"], source_code = "c01")]
 cf_osb <- cf_use_prep[com_code=="c10"]
 cf_osb[, `:=`(source = products$item[products$com_code=="c02"], source_code = "c02")]
-cf_use_prep <- rbind(cf_use_prep, cf_osb)
 
 # Create CF for items where CF equals 1
 cf_missing <- unique(cf_raw[com_code %in% c("c01", "c02", "c03"),

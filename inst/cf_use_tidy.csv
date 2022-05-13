@@ -2685,735 +2685,491 @@ area_code,area,com_code,item,source_code,source,unit,cf,cf_type,description,lite
 999,RoW,c09,Particle board,,,m3sw/m3p,1.53891025641026,cf_use,"",Own calculation
 1,Armenia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 1,Armenia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-1,Armenia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 2,Afghanistan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-2,Afghanistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 2,Afghanistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 3,Albania,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 3,Albania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-3,Albania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 4,Algeria,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-4,Algeria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 4,Algeria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 5,American Samoa,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 5,American Samoa,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-5,American Samoa,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 6,Andorra,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-6,Andorra,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 6,Andorra,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 7,Angola,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 7,Angola,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-7,Angola,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 8,Antigua and Barbuda,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-8,Antigua and Barbuda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 8,Antigua and Barbuda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 9,Argentina,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 9,Argentina,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-9,Argentina,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 10,Australia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-10,Australia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 10,Australia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 11,Austria,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 11,Austria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-11,Austria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 12,Bahamas,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-12,Bahamas,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 12,Bahamas,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 13,Bahrain,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 13,Bahrain,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-13,Bahrain,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 14,Barbados,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-14,Barbados,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 14,Barbados,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 15,Belgium-Luxembourg,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 15,Belgium-Luxembourg,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-15,Belgium-Luxembourg,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 16,Bangladesh,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-16,Bangladesh,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 16,Bangladesh,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 17,Bermuda,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 17,Bermuda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-17,Bermuda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 18,Bhutan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-18,Bhutan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 18,Bhutan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 19,Bolivia (Plurinational State of),c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 19,Bolivia (Plurinational State of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-19,Bolivia (Plurinational State of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 20,Botswana,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-20,Botswana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 20,Botswana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 21,Brazil,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 21,Brazil,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-21,Brazil,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 22,Aruba,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-22,Aruba,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 22,Aruba,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 23,Belize,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 23,Belize,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-23,Belize,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 24,British Indian Ocean Territory,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-24,British Indian Ocean Territory,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 24,British Indian Ocean Territory,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 25,Solomon Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 25,Solomon Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-25,Solomon Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 26,Brunei Darussalam,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-26,Brunei Darussalam,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 26,Brunei Darussalam,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 27,Bulgaria,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 27,Bulgaria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-27,Bulgaria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 28,Myanmar,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-28,Myanmar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 28,Myanmar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 29,Burundi,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 29,Burundi,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-29,Burundi,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 32,Cameroon,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-32,Cameroon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 32,Cameroon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 33,Canada,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.61,cf_use,"","FAO, ITTO and United Nations (2020)"
 33,Canada,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.61,cf_use,"","FAO, ITTO and United Nations (2020)"
-33,Canada,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.61,cf_use,"","FAO, ITTO and United Nations (2020)"
 35,Cabo Verde,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-35,Cabo Verde,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 35,Cabo Verde,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 36,Cayman Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 36,Cayman Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-36,Cayman Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 37,Central African Republic,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-37,Central African Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 37,Central African Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 38,Sri Lanka,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 38,Sri Lanka,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-38,Sri Lanka,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 39,Chad,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-39,Chad,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 39,Chad,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 40,Chile,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"","FAO, ITTO and United Nations (2020)"
 40,Chile,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"","FAO, ITTO and United Nations (2020)"
-40,Chile,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"","FAO, ITTO and United Nations (2020)"
 41,"China, mainland",c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.66,cf_use,"","FAO, ITTO and United Nations (2020)"
-41,"China, mainland",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.66,cf_use,"","FAO, ITTO and United Nations (2020)"
 41,"China, mainland",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.66,cf_use,"","FAO, ITTO and United Nations (2020)"
 42,Christmas Island,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 42,Christmas Island,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-42,Christmas Island,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 43,Cocos (Keeling) Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-43,Cocos (Keeling) Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 43,Cocos (Keeling) Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 44,Colombia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 44,Colombia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-44,Colombia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 45,Comoros,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-45,Comoros,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 45,Comoros,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 46,Congo,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 46,Congo,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-46,Congo,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 47,Cook Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-47,Cook Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 47,Cook Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 48,Costa Rica,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 48,Costa Rica,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-48,Costa Rica,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 49,Cuba,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-49,Cuba,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 49,Cuba,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 50,Cyprus,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 50,Cyprus,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-50,Cyprus,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 51,Czechoslovakia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-51,Czechoslovakia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 51,Czechoslovakia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 52,Azerbaijan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 52,Azerbaijan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-52,Azerbaijan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 53,Benin,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-53,Benin,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 53,Benin,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 54,Denmark,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 54,Denmark,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-54,Denmark,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 55,Dominica,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-55,Dominica,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 55,Dominica,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 56,Dominican Republic,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 56,Dominican Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-56,Dominican Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 57,Belarus,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-57,Belarus,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 57,Belarus,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 58,Ecuador,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 58,Ecuador,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-58,Ecuador,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 59,Egypt,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-59,Egypt,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 59,Egypt,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 60,El Salvador,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 60,El Salvador,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-60,El Salvador,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 61,Equatorial Guinea,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-61,Equatorial Guinea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 61,Equatorial Guinea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 63,Estonia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 63,Estonia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-63,Estonia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 64,Faroe Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-64,Faroe Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 64,Faroe Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 65,Falkland Islands (Malvinas),c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 65,Falkland Islands (Malvinas),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-65,Falkland Islands (Malvinas),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 66,Fiji,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-66,Fiji,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 66,Fiji,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 67,Finland,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 67,Finland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-67,Finland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 68,France,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.9,cf_use,"","FAO, ITTO and United Nations (2020)"
-68,France,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.9,cf_use,"","FAO, ITTO and United Nations (2020)"
 68,France,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.9,cf_use,"","FAO, ITTO and United Nations (2020)"
 69,French Guyana,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 69,French Guyana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-69,French Guyana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 70,French Polynesia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-70,French Polynesia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 70,French Polynesia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 71,French Southern and Antarctic Territories,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 71,French Southern and Antarctic Territories,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-71,French Southern and Antarctic Territories,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 72,Djibouti,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-72,Djibouti,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 72,Djibouti,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 73,Georgia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 73,Georgia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-73,Georgia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 74,Gabon,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-74,Gabon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 74,Gabon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 75,Gambia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 75,Gambia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-75,Gambia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 79,Germany,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.3,cf_use,"","FAO, ITTO and United Nations (2020)"
-79,Germany,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.3,cf_use,"","FAO, ITTO and United Nations (2020)"
 79,Germany,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.3,cf_use,"","FAO, ITTO and United Nations (2020)"
 80,Bosnia and Herzegovina,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 80,Bosnia and Herzegovina,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-80,Bosnia and Herzegovina,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 81,Ghana,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-81,Ghana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 81,Ghana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 82,Gibraltar,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 82,Gibraltar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-82,Gibraltar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 83,Kiribati,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-83,Kiribati,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 83,Kiribati,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 84,Greece,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 84,Greece,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-84,Greece,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 85,Greenland,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-85,Greenland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 85,Greenland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 86,Grenada,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 86,Grenada,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-86,Grenada,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 87,Guadeloupe,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-87,Guadeloupe,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 87,Guadeloupe,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 88,Guam,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 88,Guam,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-88,Guam,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 89,Guatemala,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-89,Guatemala,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 89,Guatemala,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 90,Guinea,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 90,Guinea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-90,Guinea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 91,Guyana,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-91,Guyana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 91,Guyana,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 93,Haiti,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 93,Haiti,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-93,Haiti,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 94,Holy See,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-94,Holy See,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 94,Holy See,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 95,Honduras,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 95,Honduras,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-95,Honduras,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 96,"China, Hong Kong SAR",c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-96,"China, Hong Kong SAR",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 96,"China, Hong Kong SAR",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 97,Hungary,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 97,Hungary,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-97,Hungary,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 98,Croatia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-98,Croatia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 98,Croatia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 99,Iceland,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 99,Iceland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-99,Iceland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 100,India,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-100,India,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 100,India,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 101,Indonesia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.7,cf_use,"","FAO, ITTO and United Nations (2020)"
 101,Indonesia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.7,cf_use,"","FAO, ITTO and United Nations (2020)"
-101,Indonesia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.7,cf_use,"","FAO, ITTO and United Nations (2020)"
 102,Iran (Islamic Republic of),c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-102,Iran (Islamic Republic of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 102,Iran (Islamic Republic of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 103,Iraq,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 103,Iraq,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-103,Iraq,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 104,Ireland,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.93,cf_use,"","FAO, ITTO and United Nations (2020)"
-104,Ireland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.93,cf_use,"","FAO, ITTO and United Nations (2020)"
 104,Ireland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.93,cf_use,"","FAO, ITTO and United Nations (2020)"
 105,Israel,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 105,Israel,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-105,Israel,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 106,Italy,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-106,Italy,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 106,Italy,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 107,Cote d'Ivoire,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 107,Cote d'Ivoire,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-107,Cote d'Ivoire,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 108,Kazakhstan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-108,Kazakhstan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 108,Kazakhstan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 109,Jamaica,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 109,Jamaica,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-109,Jamaica,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 110,Japan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-110,Japan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 110,Japan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 112,Jordan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 112,Jordan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-112,Jordan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 113,Kyrgyzstan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-113,Kyrgyzstan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 113,Kyrgyzstan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 114,Kenya,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 114,Kenya,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-114,Kenya,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 115,Cambodia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-115,Cambodia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 115,Cambodia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 116,Democratic People's Republic of Korea,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 116,Democratic People's Republic of Korea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-116,Democratic People's Republic of Korea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 117,Republic of Korea,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-117,Republic of Korea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 117,Republic of Korea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 118,Kuwait,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 118,Kuwait,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-118,Kuwait,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 119,Latvia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-119,Latvia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 119,Latvia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 120,Lao People's Democratic Republic,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 120,Lao People's Democratic Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-120,Lao People's Democratic Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 121,Lebanon,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-121,Lebanon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 121,Lebanon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 122,Lesotho,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 122,Lesotho,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-122,Lesotho,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 123,Liberia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-123,Liberia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 123,Liberia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 124,Libya,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 124,Libya,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-124,Libya,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 125,Liechtenstein,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-125,Liechtenstein,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 125,Liechtenstein,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 126,Lithuania,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 126,Lithuania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-126,Lithuania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 127,Marshall Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-127,Marshall Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 127,Marshall Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 128,"China, Macao SAR",c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 128,"China, Macao SAR",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-128,"China, Macao SAR",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 129,Madagascar,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-129,Madagascar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 129,Madagascar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 130,Malawi,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 130,Malawi,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-130,Malawi,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 131,Malaysia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-131,Malaysia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 131,Malaysia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 132,Maldives,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 132,Maldives,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-132,Maldives,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 133,Mali,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-133,Mali,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 133,Mali,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 134,Malta,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 134,Malta,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-134,Malta,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 135,Martinique,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-135,Martinique,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 135,Martinique,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 136,Mauritania,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 136,Mauritania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-136,Mauritania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 137,Mauritius,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-137,Mauritius,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 137,Mauritius,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 138,Mexico,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 138,Mexico,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-138,Mexico,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 141,Mongolia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-141,Mongolia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 141,Mongolia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 142,Montserrat,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 142,Montserrat,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-142,Montserrat,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 143,Morocco,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-143,Morocco,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 143,Morocco,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 144,Mozambique,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 144,Mozambique,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-144,Mozambique,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 145,Micronesia (Federated States of),c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-145,Micronesia (Federated States of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 145,Micronesia (Federated States of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 146,Republic of Moldova,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 146,Republic of Moldova,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-146,Republic of Moldova,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 147,Namibia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-147,Namibia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 147,Namibia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 148,Nauru,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 148,Nauru,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-148,Nauru,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 149,Nepal,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-149,Nepal,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 149,Nepal,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 150,Netherlands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 150,Netherlands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-150,Netherlands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 151,Netherlands Antilles,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-151,Netherlands Antilles,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 151,Netherlands Antilles,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 153,New Caledonia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 153,New Caledonia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-153,New Caledonia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 154,North Macedonia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-154,North Macedonia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 154,North Macedonia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 155,Vanuatu,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 155,Vanuatu,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-155,Vanuatu,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 156,New Zealand,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-156,New Zealand,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 156,New Zealand,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 157,Nicaragua,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 157,Nicaragua,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-157,Nicaragua,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 158,Niger,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-158,Niger,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 158,Niger,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 159,Nigeria,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 159,Nigeria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-159,Nigeria,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 160,Niue,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-160,Niue,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 160,Niue,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 161,Norfolk Island,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 161,Norfolk Island,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-161,Norfolk Island,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 162,Norway,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-162,Norway,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 162,Norway,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 163,Northern Mariana Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 163,Northern Mariana Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-163,Northern Mariana Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 164,Pacific Islands Trust Territory,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-164,Pacific Islands Trust Territory,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 164,Pacific Islands Trust Territory,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 165,Pakistan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 165,Pakistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-165,Pakistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 166,Panama,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-166,Panama,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 166,Panama,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 167,Czechia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.53,cf_use,"","FAO, ITTO and United Nations (2020)"
 167,Czechia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.53,cf_use,"","FAO, ITTO and United Nations (2020)"
-167,Czechia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.53,cf_use,"","FAO, ITTO and United Nations (2020)"
 168,Papua New Guinea,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-168,Papua New Guinea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 168,Papua New Guinea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 169,Paraguay,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 169,Paraguay,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-169,Paraguay,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 170,Peru,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-170,Peru,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 170,Peru,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 171,Philippines,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 171,Philippines,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-171,Philippines,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 172,Pitcairn Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-172,Pitcairn Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 172,Pitcairn Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 173,Poland,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.85,cf_use,"","FAO, ITTO and United Nations (2020)"
 173,Poland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.85,cf_use,"","FAO, ITTO and United Nations (2020)"
-173,Poland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.85,cf_use,"","FAO, ITTO and United Nations (2020)"
 174,Portugal,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-174,Portugal,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 174,Portugal,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 175,Guinea-Bissau,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 175,Guinea-Bissau,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-175,Guinea-Bissau,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 176,Timor-Leste,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-176,Timor-Leste,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 176,Timor-Leste,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 178,Eritrea,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 178,Eritrea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-178,Eritrea,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 179,Qatar,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-179,Qatar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 179,Qatar,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 180,Palau,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 180,Palau,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-180,Palau,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 181,Zimbabwe,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-181,Zimbabwe,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 181,Zimbabwe,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 182,Reunion,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 182,Reunion,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-182,Reunion,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 183,Romania,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-183,Romania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 183,Romania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 184,Rwanda,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 184,Rwanda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-184,Rwanda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 185,Russian Federation,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-185,Russian Federation,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 185,Russian Federation,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 186,Serbia and Montenegro,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 186,Serbia and Montenegro,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-186,Serbia and Montenegro,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 187,"Saint Helena, Ascension and Tristan da Cunha",c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-187,"Saint Helena, Ascension and Tristan da Cunha",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 187,"Saint Helena, Ascension and Tristan da Cunha",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 188,Saint Kitts and Nevis,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 188,Saint Kitts and Nevis,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-188,Saint Kitts and Nevis,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 189,Saint Lucia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-189,Saint Lucia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 189,Saint Lucia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 190,Saint Pierre and Miquelon,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.63,cf_use,"",Own calculation
 190,Saint Pierre and Miquelon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.63,cf_use,"",Own calculation
-190,Saint Pierre and Miquelon,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.63,cf_use,"",Own calculation
 191,Saint Vincent and the Grenadines,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-191,Saint Vincent and the Grenadines,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 191,Saint Vincent and the Grenadines,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 192,San Marino,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 192,San Marino,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-192,San Marino,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 193,Sao Tome and Principe,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-193,Sao Tome and Principe,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 193,Sao Tome and Principe,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 194,Saudi Arabia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 194,Saudi Arabia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-194,Saudi Arabia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 195,Senegal,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-195,Senegal,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 195,Senegal,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 196,Seychelles,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 196,Seychelles,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-196,Seychelles,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 197,Sierra Leone,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-197,Sierra Leone,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 197,Sierra Leone,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 198,Slovenia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 198,Slovenia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-198,Slovenia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 199,Slovakia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-199,Slovakia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 199,Slovakia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 200,Singapore,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 200,Singapore,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-200,Singapore,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 201,Somalia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-201,Somalia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 201,Somalia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 202,South Africa,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 202,South Africa,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-202,South Africa,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 203,Spain,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-203,Spain,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 203,Spain,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 205,Western Sahara,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 205,Western Sahara,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-205,Western Sahara,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 207,Suriname,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-207,Suriname,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 207,Suriname,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 208,Tajikistan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 208,Tajikistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-208,Tajikistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 209,Eswatini,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-209,Eswatini,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 209,Eswatini,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 210,Sweden,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 210,Sweden,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-210,Sweden,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 211,Switzerland,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-211,Switzerland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 211,Switzerland,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 212,Syrian Arab Republic,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 212,Syrian Arab Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-212,Syrian Arab Republic,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 213,Turkmenistan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-213,Turkmenistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 213,Turkmenistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 214,"China, Taiwan Province of",c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 214,"China, Taiwan Province of",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-214,"China, Taiwan Province of",c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 215,United Republic of Tanzania,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-215,United Republic of Tanzania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 215,United Republic of Tanzania,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 216,Thailand,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 216,Thailand,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-216,Thailand,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 217,Togo,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-217,Togo,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 217,Togo,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 218,Tokelau,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 218,Tokelau,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-218,Tokelau,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 219,Tonga,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-219,Tonga,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 219,Tonga,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 220,Trinidad and Tobago,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 220,Trinidad and Tobago,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-220,Trinidad and Tobago,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 221,Oman,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-221,Oman,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 221,Oman,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 222,Tunisia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 222,Tunisia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-222,Tunisia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 223,Turkey,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-223,Turkey,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 223,Turkey,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 224,Turks and Caicos Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 224,Turks and Caicos Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-224,Turks and Caicos Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 225,United Arab Emirates,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-225,United Arab Emirates,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 225,United Arab Emirates,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 226,Uganda,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 226,Uganda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-226,Uganda,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 227,Tuvalu,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-227,Tuvalu,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 227,Tuvalu,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 228,USSR,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 228,USSR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-228,USSR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 229,United Kingdom,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.58,cf_use,"","FAO, ITTO and United Nations (2020)"
-229,United Kingdom,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.58,cf_use,"","FAO, ITTO and United Nations (2020)"
 229,United Kingdom,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.58,cf_use,"","FAO, ITTO and United Nations (2020)"
 230,Ukraine,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 230,Ukraine,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-230,Ukraine,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 231,United States of America,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.65,cf_use,"","FAO, ITTO and United Nations (2020)"
-231,United States of America,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.65,cf_use,"","FAO, ITTO and United Nations (2020)"
 231,United States of America,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.65,cf_use,"","FAO, ITTO and United Nations (2020)"
 233,Burkina Faso,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 233,Burkina Faso,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-233,Burkina Faso,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 234,Uruguay,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-234,Uruguay,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 234,Uruguay,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 235,Uzbekistan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 235,Uzbekistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-235,Uzbekistan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 236,Venezuela (Bolivarian Republic of),c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-236,Venezuela (Bolivarian Republic of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 236,Venezuela (Bolivarian Republic of),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 237,Viet Nam,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 237,Viet Nam,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-237,Viet Nam,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 238,Ethiopia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-238,Ethiopia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 238,Ethiopia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 239,British Virgin Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 239,British Virgin Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-239,British Virgin Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 242,Wake Island,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-242,Wake Island,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 242,Wake Island,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 243,Wallis and Futuna Islands,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 243,Wallis and Futuna Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-243,Wallis and Futuna Islands,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 244,Samoa,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-244,Samoa,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 244,Samoa,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 248,Yugoslav SFR,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 248,Yugoslav SFR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-248,Yugoslav SFR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 249,Yemen,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-249,Yemen,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 249,Yemen,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 250,Democratic Republic of the Congo,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 250,Democratic Republic of the Congo,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-250,Democratic Republic of the Congo,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 251,Zambia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-251,Zambia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 251,Zambia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 252,Unspecified Area,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 252,Unspecified Area,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-252,Unspecified Area,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 254,Others (adjustment),c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-254,Others (adjustment),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 254,Others (adjustment),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 255,Belgium,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 255,Belgium,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-255,Belgium,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 256,Luxembourg,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-256,Luxembourg,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 256,Luxembourg,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 258,Anguilla,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 258,Anguilla,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-258,Anguilla,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 270,Mayotte,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-270,Mayotte,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 270,Mayotte,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 272,Serbia,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 272,Serbia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-272,Serbia,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 273,Montenegro,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
-273,Montenegro,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 273,Montenegro,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68166666666667,cf_use,"",Own calculation
 276,Sudan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 276,Sudan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-276,Sudan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 277,South Sudan,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-277,South Sudan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 277,South Sudan,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 279,Curaçao,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 279,Curaçao,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-279,Curaçao,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 281,Saint-Martin (French Part),c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
-281,Saint-Martin (French Part),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 281,Saint-Martin (French Part),c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"",Own calculation
 299,Palestine,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 299,Palestine,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
-299,Palestine,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"",Own calculation
 999,RoW,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
-999,RoW,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 999,RoW,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"",Own calculation
 1,Armenia,c11a,Chemical wood pulp,,,m3sw/tonne,4.36333333333333,cf_use,"",Own calculation
 2,Afghanistan,c11a,Chemical wood pulp,,,m3sw/tonne,4.36333333333333,cf_use,"",Own calculation
