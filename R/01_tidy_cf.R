@@ -1406,6 +1406,106 @@ cf_carbon <- cf_carbon[order(cf_carbon$com_code, cf_carbon$area_code),]
 fwrite(cf_carbon, "inst/carbon_tidy.csv")
 
 
+# CF SWE -----------------------------------------------------------------------
+
+sup <- fread("inst/mb_sup_tidy.csv")
+cf_use <- fread("inst/cf_use_tidy.csv")
+share_cnc <- fread("inst/share_cnc.csv")
+
+# Calculate weighted average of the cf_use for c06 and c07
+cf_venply <- cf_use[com_code %in% c("c06", "c07")]
+share_venply <- share_cnc[com_code %in% c("c06","c07")]
+
+cf_venply_average <- unique(cf_venply[, .(area_code, area, com_code, item)])
+cf_venply_average <- merge(cf_venply_average,
+                            share_venply[, .(area_code, area, com_code, c_share, nc_share)],
+                            by = c("area_code", "area", "com_code"),all.x = TRUE)
+
+cf_c <- cf_venply[source_code %in% c("c01")]
+cf_c <- cf_c %>%
+  rename(cf_c = cf)
+cf_nc <- cf_venply[source_code %in% c("c02")]
+cf_nc <- cf_nc %>%
+  rename(cf_nc = cf)
+
+cf_venply_average <- merge(cf_venply_average,
+                            cf_c[, .(area_code, area, com_code, item, cf_c)],
+                            by = c("area_code", "area", "com_code", "item"),
+                            all.x = TRUE)
+cf_venply_average <- merge(cf_venply_average,
+                            cf_nc[, .(area_code, area, com_code, item, cf_nc)],
+                            by = c("area_code", "area", "com_code", "item"),
+                            all.x = TRUE)
+
+cf_venply <- cf_venply_average[, `:=`(cf = (c_share * cf_c + nc_share * cf_nc) / 100 )]
+cf_venply[is.na(cf), `:=`(cf = (cf_c + cf_nc)/2)]
+cf_venply[is.na(cf) & is.na(cf_c), `:=`(cf = cf_nc)]
+cf_venply[is.na(cf) & is.na(cf_nc), `:=`(cf = cf_c)]
+cf_venply[, `:=`(c_share = NULL, cf_c = NULL, nc_share = NULL, cf_nc = NULL)]
+cf_venply <- cf_venply[order(cf_venply$area_code),]
+
+rm(share_cnc, share_venply, cf_venply_average, cf_c, cf_nc)
+
+
+# Calculate CF swe for sawnwood coniferous, sawnwood non-coniferous, veneer and plywood ("svp")
+cf_svp <- cf_use[com_code %in% c("c04", "c05")]
+cf_svp <- rbind(cf_svp, cf_venply, fill = TRUE)
+cf_svp[, `:=`(source_code = NA, source = NA)]
+
+rm(cf_venply)
+
+setnames(sup,  c("proc_code","process"), c("com_code","item"))
+sup[com_code == "p04", com_code := "c04"]
+sup[com_code == "p05", com_code := "c05"]
+sup[com_code == "p06", com_code := "c06"]
+sup[com_code == "p07", com_code := "c07"]
+sup[, `:=`(item = cf_use$item[match(sup$com_code, cf_use$com_code)],
+    continent = NULL, chips = NULL, residues = NULL)]
+
+cf_svp <- merge(cf_svp, sup[, .(area_code, area, com_code, item, product)], 
+                by = c("area_code", "area", "com_code", "item"))
+cf_svp[, `:=`(cf = cf * product, cf_type = "cf_swe", unit = "m3sw/m3p")]
+cf_svp[, `:=`(product = NULL)]
+
+# Calculate CF swe for recovered paper (rp)
+# by using cf of paper & paperboard which is assumed to be equivalent
+cf_rp <- cf_use[com_code == "c14"]
+cf_rp[, `:=`(description = NA, source = NA, source_code = NA, com_code = "c12",
+             item = cf_use$item[match(cf_rp$com_code, cf_use$com_code)],
+             cf_type = "cf_swe", literature = "Own assumption")]
+
+# Calculate CF swe for recovered fibre pulp (rfp) 
+cf_rfp <- cf_use[com_code == "c13"]
+cf_rp <- cf_rp %>%
+  rename(cf_rp = cf)
+cf_rfp <- merge(cf_rfp, cf_rp[, .(area_code, cf_rp)],
+                by = "area_code")
+cf_rfp[, `:=`(cf = cf * cf_rp)]
+cf_rfp[, `:=`(cf_rp = NULL, description = NA, source = NA, source_code = NA,
+              cf_type = "cf_swe", unit = "m3sw/tonne", literature = "Own calculation")]
+
+cf_rp <- cf_rp %>%
+  rename(cf = cf_rp)
+
+# Integrate
+cf_swe <- cf_use[com_code %nin% c("c04", "c05", "c06", "c07", "c12", "c13")]
+cf_swe[, `:=`(cf_type = "cf_swe")]
+cf_swe[unit == "m3rw/m3p", unit := "m3sw/m3p"]
+cf_swe <- rbind(cf_swe, cf_svp, cf_rp, cf_rfp)
+
+# Make units consistent for by-products
+cf_swe[com_code %in% c("c17", "c18"), `:=`(cf = 1/cf, unit = "m3sw/m3p", description = NA, 
+                                           literature = "Own calculation")]
+
+cf_swe <- cf_swe[order(cf_swe$com_code, cf_swe$area_code),]
+
+# Write file
+fwrite(cf_swe, "inst/cf_swe_tidy.csv")
+
+
+rm(cf_rfp, cf_rp, cf_svp, cf_use)
+
+
 # FEEDSTOCK ESTIMATE -------------------------------------------------------------
 
 cat("\nTidy estimates for feedstock composition for pulp production.\n")
@@ -1420,5 +1520,6 @@ pulp[, `:=`(roundwood = if_else(!is.na(roundwood), roundwood,
                                 roundwood[match(paste(pulp$continent, pulp$proc_code), paste(pulp$area, pulp$proc_code))]),
             chips = if_else(!is.na(chips), chips, 
                             chips[match(paste(pulp$continent, pulp$proc_code), paste(pulp$area, pulp$proc_code))]))]
+
 # Write file
 fwrite(pulp, "inst/pulp_feedstock_tidy.csv")
