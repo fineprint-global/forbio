@@ -4,18 +4,14 @@ library("Matrix")
 source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
-items <- fread("inst/products.csv")
 
 sup <- readRDS("data/sup_final.rds")
-
-cbs <- readRDS("data/cbs_final.rds")
 btd <- readRDS("data/btd_final.rds")
-
 use <- readRDS("data/use_final.rds")
 use_fd <- readRDS("data/use_fd_final.rds")
 
 years <- seq(1997, 2017)
-areas <- sort(unique(cbs$area_code))
+areas <- sort(regions$area_code[regions$baci==T])
 processes <- sort(unique(sup$proc_code))
 commodities <- sort(unique(sup$com_code))
 
