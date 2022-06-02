@@ -1398,12 +1398,12 @@ cf_carbon <- cf_carbon[unit == "tonne/tonne", `:=`(unit = "tC/tonne")]
 cf_carbon <- cf_carbon[unit == "tC/m3", `:=`(description = "carbon conversion factor per air dry volumen")]
 cf_carbon <- cf_carbon[unit == "tC/tonne", `:=`(description = "carbon conversion factor per air dry mass")]
 cf_carbon <- cf_carbon[!is.na(area_code)]
-cf_carbon <- cf_carbon[, `:=`(subcom_code = NULL, subitem = NULL)]
+cf_carbon <- cf_carbon[, `:=`(subcom_code = NULL, subitem = NULL, cf_type = "cf_carbon")]
 
 cf_carbon <- cf_carbon[order(cf_carbon$com_code, cf_carbon$area_code),]
 
 # Write final cf_carbon_tidy
-fwrite(cf_carbon, "inst/carbon_tidy.csv")
+fwrite(cf_carbon, "inst/cf_carbon_tidy.csv")
 
 
 # CF SWE -----------------------------------------------------------------------

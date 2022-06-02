@@ -82,7 +82,7 @@ shares <- shares %>%
   rename(chips_surplus = chips_diff,
          residues_surplus = residues_diff)
 
-## Allocation ---------------------------------------------------------------------------------------
+# Allocation ---------------------------------------------------------------------------------------
 
 # Convert units from m3sw into m3p
 shares[, `:=`(chips_scaled = round(chips_scaled * cf_chips), 
@@ -207,10 +207,11 @@ sup[, `:=`(production = na_sum(production, production_bal))]
 sup[, `:=`(production_bal = NULL)]
 
 
-## Create environmental extensions "use_nat" table -------------------------------------
+# Create environmental extensions "use_nat" table in carbon units -------------------------------------
 
-# Read file
+# Read files
 processes <- fread("inst/processes.csv")
+cf_carbon <- fread("inst/cf_carbon_tidy.csv")
 years <- 1997:2017
 
 # Create nat_use table
@@ -218,7 +219,7 @@ nat_use <- data.table(expand.grid(area_code = c(regions$area_code), year = years
                               proc_code = unique(processes$proc_code)))
 nat_use[, `:=`(area = regions$area[match(nat_use$area_code, regions$area_code)],
            process = processes$process[match(nat_use$proc_code, processes$proc_code)])]
-origin <- data.table(expand.grid(origin = c("Nature", "Overreported", "Unknown source"),
+origin <- data.table(expand.grid(origin = c("Nature", "Socioeconomy", "Overreported", "Unknown source"),
                                  proc_code = unique(processes$proc_code)))
 nat_use <- merge(
   nat_use[, .(area_code, area, year, proc_code, process)],
@@ -227,19 +228,45 @@ nat_use <- merge(
 nat_use <- merge(nat_use, origin, by = "proc_code", allow.cartesian = TRUE)
 nat_use[, value := NA_real_]
 
-# Conversion to a common unit for making allocation possible
-cf_swe <- fread("inst/cf_swe_tidy.csv")
+# Aggregate overreported items supplied by pxy (in sup_reported)
+overreported <- sup_reported[proc_code == "pxy"]
+overreported <- merge(overreported, cf_carbon[, .(area_code, area, com_code, item, cf)],
+                      by = c("area_code", "area", "com_code", "item"))
+overreported[, `:=`(production = production * cf)]
+overreported[, `:=`(cf = NULL)]
+overreported <- overreported %>%
+  group_by(proc_code, process, area_code, area, year) %>%
+  summarize(production = na_sum(production))
+overreported <- as.data.table(overreported)
 
-## I AM HERE ##
+# Allocate overreports in nat_use
+nat_use <- merge(nat_use, overreported[, .(proc_code, process, area_code, area, year, production)], 
+                 by = c("area_code", "area", "year", "proc_code", "process"),
+                 all = T)
+nat_use <- nat_use[origin == "Overreported", value := production]
+nat_use[, `:=`(production = NULL)]
 
+rm(overreported)
 
-# Allocate pxy from sup_reported under "Overreported"
+# Aggregate gaps supplied by pxy (in sup_bal)
+gap <- sup_bal[proc_code == "pxy"]
+gap <- merge(gap, cf_carbon[, .(area_code, area, com_code, item, cf)],
+                      by = c("area_code", "area", "com_code", "item"))
+gap[, `:=`(production = production * cf)]
+gap[, `:=`(cf = NULL)]
+gap <- gap %>%
+  group_by(proc_code, process, area_code, area, year) %>%
+  summarize(production = na_sum(production))
+gap <- as.data.table(gap)
 
 # Allocate pxy from sup_bal to "Unknown source"
+nat_use <- merge(nat_use, gap[, .(proc_code, process, area_code, area, year, production)],
+                 by = c("area_code", "area", "year", "proc_code", "process"),
+                 all = T)
+nat_use <- nat_use[origin == "Unknown source", value := production]
+nat_use[, `:=`(production = NULL)]
 
-# Later (when building use tables) allocation will be to "Unknown source" for gaps
-# and to nature for reported use numbers
-
+rm(gap)
 
 
 # Store results ------------------------------------------------------------------------
