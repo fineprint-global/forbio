@@ -2,6 +2,7 @@
 library("data.table")
 library(tidyverse)
 source("R/01_tidy_functions.R")
+`%nin%` = Negate(`%in%`)
 
 regions <- fread("inst/regions.csv")
 items <- fread("inst/products.csv")
@@ -83,6 +84,7 @@ shares <- shares %>%
          residues_surplus = residues_diff)
 
 # Allocation ---------------------------------------------------------------------------------------
+years <- 1997:2017
 
 # Convert units from m3sw into m3p
 shares[, `:=`(chips_scaled = round(chips_scaled * cf_chips), 
@@ -134,7 +136,6 @@ sup_reported <- rbindlist(list(sup_reported, residues_pxy), use.names = TRUE)
 # Case 2A: gap chips
 # If there is a gap, allocate chips_scaled to process in "sup_reported"
 # And allocate chips_gap to process in "sup_bal"
-# How to avoid over-writing? Maybe by writing "there is also no surplus" (at the end this is not necessary)
 sup_reported <- merge(sup_reported, shares[!is.na(chips_gap) & chips_gap < 0, 
                                            .(area_code, proc_code, year, chips_scaled)], 
                       by = c("area_code", "proc_code", "year"), all = TRUE)
@@ -152,13 +153,14 @@ sup_bal[, `:=`(chips_gap = NULL)]
 # Case 2B: gap residues
 # If there is residues_gap, allocate residues_scaled to process in "sup_reported"
 # And allocate residues_gap to process in "sup_bal"
-# How to avoid over-writing? Maybe by writing "there is also no surplus" (at the end this is not necessary)
 sup_reported <- merge(sup_reported, shares[!is.na(residues_gap) & residues_gap < 0, 
                                   .(area_code, proc_code, year, residues_scaled)], 
                       by = c("area_code", "proc_code", "year"), all = TRUE)
 sup_reported[proc_code %in% c("p04","p05","p06","p07") & com_code=="c18" & is.finite(residues_scaled), 
              production := residues_scaled]
 sup_reported[, `:=`(residues_scaled = NULL)]
+sup_reported <- sup_reported[, .(com_code, item, area_code, area, year, proc_code, process, type, production)]
+sup_reported <- sup_reported[!(year %nin% years), ]
 
 sup_bal <- merge(sup_bal, shares[, .(area_code, proc_code, year, residues_gap)], 
                  by = c("area_code", "proc_code", "year"), all = TRUE)
@@ -166,15 +168,23 @@ sup_bal[proc_code %in% c("p04","p05","p06","p07") & com_code=="c18" & is.finite(
         production := residues_gap]
 sup_bal[, `:=`(residues_gap = NULL)]
 sup_bal <- sup_bal[production != 0]
+sup_bal[production != 0]
+sup_bal[, `:=`(production = -production)]
+sup_bal <- sup_bal[, .(com_code, item, area_code, area, year, proc_code, process, type, production)]
+sup_bal <- sup_bal[!(year %nin% years), ]
 
 rm(chips_pxy, residues_pxy)
 
 
 # Merge sup_reported and sup_bal into one single sup table------------------------------
-sup <- merge(sup_reported, sup_bal[, .(area_code, proc_code, year, com_code, production_bal = production)], 
-                 by = c("area_code", "proc_code", "com_code", "year"), all = TRUE)
-sup[, `:=`(production = na_sum(production, -production_bal))]
+sup <- merge(sup_reported, sup_bal[, .(com_code, item, area_code, area, year, proc_code, process, type, production_bal = production)], 
+                 by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type"), all = TRUE)
+sup[, `:=`(production = na_sum(production, production_bal))]
 sup[, `:=`(production_bal = NULL)]
+
+# sup <- bind_rows(sup_reported, sup_bal)
+# sup <- sup[, list(production = na_sum(production)), 
+#            by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type")]
 
 
 # Adapt and re-balance CBS -----------------------------------------------------------
@@ -191,20 +201,22 @@ cbs[dom_supply < 0, `:=`(bal_prod = -dom_supply, dom_supply = 0,
 # Adapt sup_bal
 # Add supply from unknown sources (for gaps in dom_supply coming from exp > prod + imp)
 sup_bal_prod <- merge(
-  cbs[, .(area_code, area, year, com_code, item, production = bal_prod)],
-  unique(sup_structure[com_code %in% unique(cbs$com_code),
-  .(proc_code = "pxy", process = "Unknown source", com_code, item, type = NA)]),
+  cbs[, .(com_code, item, area_code, area, year, production = bal_prod)],
+  unique(sup_structure[com_code %in% unique(cbs$com_code), 
+                       .(proc_code = "pxy", process = "Unknown source", com_code, item, type = NA)]),
   by = c("com_code", "item"), all.x = TRUE)
 sup_bal_prod <- sup_bal_prod[production != 0 & !is.na(production)]
-sup_bal <- sup_bal[, `:=` (production = -production)]
 sup_bal <- bind_rows(sup_bal, sup_bal_prod)
-
+sup_bal <- sup_bal[, list(production = na_sum(production)), 
+                   by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type")]
 
 # Adapt sup
-sup <- merge(sup, sup_bal[proc_code == "pxy", .(area_code, proc_code, year, com_code, production_bal = production)], 
-             by = c("area_code", "proc_code", "com_code", "year"), all = TRUE)
+sup <- merge(sup, sup_bal[proc_code == "pxy", 
+                          .(com_code, item, area_code, area, year, proc_code, process, type, production_bal = production)], 
+             by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type"), all = TRUE)
 sup[, `:=`(production = na_sum(production, production_bal))]
 sup[, `:=`(production_bal = NULL)]
+sup <- sup[!(year %nin% years), ]
 
 
 # Create environmental extensions "use_nat" table in carbon units -------------------------------------
@@ -240,7 +252,7 @@ overreported <- overreported %>%
 overreported <- as.data.table(overreported)
 
 # Allocate overreports in nat_use
-nat_use <- merge(nat_use, overreported[, .(proc_code, process, area_code, area, year, production)], 
+nat_use <- merge(nat_use, overreported[, .(area_code, area, year, proc_code, process, production)], 
                  by = c("area_code", "area", "year", "proc_code", "process"),
                  all = T)
 nat_use <- nat_use[origin == "Overreported", value := production]
@@ -255,18 +267,19 @@ gap <- merge(gap, cf_carbon[, .(area_code, area, com_code, item, cf)],
 gap[, `:=`(production = production * cf)]
 gap[, `:=`(cf = NULL)]
 gap <- gap %>%
-  group_by(proc_code, process, area_code, area, year) %>%
+  group_by(area_code, area, year, proc_code, process) %>%
   summarize(production = na_sum(production))
 gap <- as.data.table(gap)
 
 # Allocate pxy from sup_bal to "Unknown source"
-nat_use <- merge(nat_use, gap[, .(proc_code, process, area_code, area, year, production)],
+nat_use <- merge(nat_use, gap[, .(area_code, area, year, proc_code, process, production)],
                  by = c("area_code", "area", "year", "proc_code", "process"),
                  all = T)
 nat_use <- nat_use[origin == "Unknown source", value := production]
 nat_use[, `:=`(production = NULL)]
+nat_use <- nat_use[!(year %nin% years), ]
 
-rm(gap)
+rm(cf, cf_carbon, origin, gap, sup_bal_prod, shares, sup_structure)
 
 
 # Store results ------------------------------------------------------------------------

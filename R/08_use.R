@@ -3,6 +3,7 @@ library("data.table")
 library("tidyverse")
 library("Matrix")
 source("R/01_tidy_functions.R")
+`%nin%` = Negate(`%in%`)
 
 regions <- fread("inst/regions.csv")
 items <- fread("inst/products.csv")
@@ -264,6 +265,7 @@ use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
 use[!is.na(value), `:=`(use = value)]
 use[, value := NULL]
 
+rm(wbp_recyc)
 
 # 100% processes ------------------------------------------------------
 
@@ -300,7 +302,6 @@ rm(cf, cf_codes, cf_data, areas, out, data, pulp, cf_board, cf_pellets, cf_pulp,
 # Allocate energy use
 cbs[, energy := 0]
 cbs[com_code %in% c("c03","c15","c16","c17","c18","c19","c20") & processing > 0, `:=`(energy = processing, processing = 0)]
-#cbs[com_code %in% c("c03","c15","c16","c17","c18","c20") & processing > 0, `:=`(energy = processing, processing = 0)]
 
 # Balance processing
 cbs[, bal_processing := 0]
@@ -308,16 +309,25 @@ cbs[processing < 0, `:=`(bal_processing = -processing, processing = 0)]
 cbs[, `:=`(dom_supply = na_sum(dom_supply, bal_processing), total_supply = na_sum(total_supply, bal_processing))]
 
 # Add supply from unknown sources (bal_processing)
+# to supply_bal
 sup_structure <- fread("inst/sup.csv")
-sup_bal <- merge(
+sup_bal <- readRDS("data/sup_bal.rds")
+
+sup_bal_proc <- merge(
   cbs[, .(area_code, area, year, com_code, item, production = bal_processing)],
-  unique(sup_structure[com_code %in% unique(cbs$com_code), 
+  unique(sup_structure[com_code %in% unique(cbs$com_code),
   .(proc_code = "pxy", process = "Unknown source", com_code, item, type = NA)]),
   by = c("com_code", "item"), all.x = TRUE)
-sup_bal <- sup_bal[production != 0 & !is.na(production)]
-sup <- bind_rows(sup, sup_bal)
+sup_bal_proc <- sup_bal_proc[production != 0 & !is.na(production)]
+sup_bal_proc <- sup_bal_proc[!(year %nin% years), ]
+
+sup_bal <- bind_rows(sup_bal, sup_bal_proc)
+sup_bal <- sup_bal[, list(production = na_sum(production)), 
+                   by = c("area_code", "area", "year", "com_code", "item", "proc_code", "process", "type")]
+
+sup <- bind_rows(sup, sup_bal_proc)
 sup <- sup[, list(production = na_sum(production)), 
-  by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type")]
+                   by = c("area_code", "area", "year", "com_code", "item", "proc_code", "process", "type")]
 
 # Check supply and use balances
 sup_total <- merge(cbs[, .(area_code, com_code, year, 
@@ -337,7 +347,7 @@ totals <- merge(sup_total, use_total, all = TRUE)
 totals <- totals[year %in% years]
 totals[, `:=`(diff = na_sum(cbs_sup, -total_use))]
 cat(paste("There are", totals[diff > 0, .N], "cases, where supply > use and", 
-  totals[diff > 0, .N], "cases, where use > supply."))
+  totals[diff < 0, .N], "cases, where use > supply."))
 
 # Remove unnecessary variables and rename material and energetic final use
 totals[, `:=`(material_use = cbs_use, energy_use = cbs_energy)]
@@ -361,9 +371,72 @@ sup <- sup[, c("year", "area_code", "area", "com_code", "item",
   "proc_code", "process", "production")]
 
 
-# Save ------------------------------------------------------
+# Allocate nat_use ------------------------------------------
+
+# Read files
+nat_use <- readRDS("data/nat_use.rds")
+cf_carbon <- fread("inst/cf_carbon_tidy.csv")
+
+# Allocate pxy (use gaps) to "Unknown source"
+gap <- merge(sup_bal_proc, cf_carbon[, .(area_code, area, com_code, item, cf)],
+             by = c("area_code", "area", "com_code", "item"))
+gap[, `:=`(production = production * cf)]
+gap[, `:=`(cf = NULL)]
+gap <- gap %>%
+  group_by(area_code, area, year, proc_code, process) %>%
+  summarize(production = na_sum(production))
+gap <- as.data.table(gap)
+
+nat_use <- merge(nat_use, gap[, .(area_code, area, year, proc_code, process, production)],
+                 by = c("area_code", "area", "year", "proc_code", "process"),
+                 all = T)
+nat_use <- nat_use[origin == "Unknown source", value := na_sum(value, production)]
+nat_use[, `:=`(production = NULL)]
+
+# Allocate primary processes to "Nature"
+nat <- sup[proc_code %in% c("p01", "p02", "p03")]
+nat <- merge(nat, cf_carbon[, .(area_code, area, com_code, item, cf)],
+             by = c("area_code", "area", "com_code", "item"))
+nat[, `:=`(production = production * cf)]
+nat[, `:=`(cf = NULL)]
+nat <- nat %>%
+  group_by(area_code, area, year, proc_code, process) %>%
+  summarize(production = na_sum(production))
+nat <- as.data.table(nat)
+
+nat_use <- merge(nat_use, nat[, .(area_code, area, year, proc_code, process, production)],
+                 by = c("area_code", "area",  "year", "proc_code", "process"),
+                 all = T)
+nat_use <- nat_use[origin == "Nature", value := production]
+nat_use[, `:=`(production = NULL)]
+
+# Allocate recovery or non-wood processes (p11c, p12, p17) to "Socioeconomy"
+socioeco <- sup[proc_code %in% c("p11c", "p12", "p17")]
+socioeco <- merge(socioeco, cf_carbon[, .(area_code, area, com_code, item, cf)],
+             by = c("area_code", "area", "com_code", "item"))
+socioeco[, `:=`(production = production * cf)]
+socioeco[, `:=`(cf = NULL)]
+socioeco <- socioeco %>%
+  group_by(area_code, area, year, proc_code, process) %>%
+  summarize(production = na_sum(production))
+socioeco <- as.data.table(socioeco)
+
+nat_use <- merge(nat_use, socioeco[, .(area_code, area, year, proc_code, process, production)],
+                 by = c("area_code", "area", "year", "proc_code", "process"),
+                 all = T)
+nat_use <- nat_use[origin == "Socioeconomy", value := production]
+nat_use[, `:=`(production = NULL)]
+
+nat_use[, value := round(value)]
+
+rm(gap, nat, socioeco, source_use)
+
+
+# Store results ------------------------------------------------------
 
 saveRDS(cbs, "data/cbs_final.rds")
 saveRDS(use, "data/use_final.rds")
 saveRDS(use_fd, "data/use_fd_final.rds")
+saveRDS(sup_bal, "data/sup_bal_final.rds")
 saveRDS(sup, "data/sup_final.rds")
+saveRDS(nat_use, "data/nat_use_final.rds")
