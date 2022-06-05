@@ -168,7 +168,6 @@ sup_bal[proc_code %in% c("p04","p05","p06","p07") & com_code=="c18" & is.finite(
         production := residues_gap]
 sup_bal[, `:=`(residues_gap = NULL)]
 sup_bal <- sup_bal[production != 0]
-sup_bal[production != 0]
 sup_bal[, `:=`(production = -production)]
 sup_bal <- sup_bal[, .(com_code, item, area_code, area, year, proc_code, process, type, production)]
 sup_bal <- sup_bal[!(year %nin% years), ]
@@ -211,7 +210,7 @@ sup_bal <- sup_bal[, list(production = na_sum(production)),
                    by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type")]
 
 # Adapt sup
-sup <- merge(sup, sup_bal[proc_code == "pxy", 
+sup <- merge(sup, sup_bal_prod[, 
                           .(com_code, item, area_code, area, year, proc_code, process, type, production_bal = production)], 
              by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type"), all = TRUE)
 sup[, `:=`(production = na_sum(production, production_bal))]

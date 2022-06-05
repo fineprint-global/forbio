@@ -319,7 +319,7 @@ sup_bal_proc <- merge(
   .(proc_code = "pxy", process = "Unknown source", com_code, item, type = NA)]),
   by = c("com_code", "item"), all.x = TRUE)
 sup_bal_proc <- sup_bal_proc[production != 0 & !is.na(production)]
-sup_bal_proc <- sup_bal_proc[!(year %nin% years), ]
+sup_bal_proc <- sup_bal_proc[(year %in% years), ]
 
 sup_bal <- bind_rows(sup_bal, sup_bal_proc)
 sup_bal <- sup_bal[, list(production = na_sum(production)), 
@@ -366,7 +366,6 @@ use <- use[, c("year", "area_code", "area", "com_code", "item",
   "proc_code", "process", "use")]
 use_fd <- totals[, c("year", "area_code", "area", "com_code", "item",
   "material_use", "energy_use")]
-sup[is.na(proc_code), `:=`(proc_code = "p17", process = "Wood recovering")]
 sup <- sup[, c("year", "area_code", "area", "com_code", "item",
   "proc_code", "process", "production")]
 
