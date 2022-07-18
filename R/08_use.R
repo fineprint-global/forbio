@@ -393,7 +393,7 @@ nat_use <- nat_use[origin == "Unknown source", value := na_sum(value, production
 nat_use[, `:=`(production = NULL)]
 
 # Allocate primary processes to "Nature"
-nat <- sup[proc_code %in% c("p01", "p02", "p03")]
+nat <- sup[proc_code %in% c("p01", "p02", "p03", "p11c")]
 nat <- merge(nat, cf_carbon[, .(area_code, area, com_code, item, cf)],
              by = c("area_code", "area", "com_code", "item"))
 nat[, `:=`(production = production * cf)]
@@ -409,8 +409,8 @@ nat_use <- merge(nat_use, nat[, .(area_code, area, year, proc_code, process, pro
 nat_use <- nat_use[origin == "Nature", value := production]
 nat_use[, `:=`(production = NULL)]
 
-# Allocate recovery or non-wood processes (p11c, p12, p17) to "Socioeconomy"
-socioeco <- sup[proc_code %in% c("p11c", "p12", "p17")]
+# Allocate recovery or non-wood processes (p12, p17) to "Socioeconomy"
+socioeco <- sup[proc_code %in% c("p12", "p17")]
 socioeco <- merge(socioeco, cf_carbon[, .(area_code, area, com_code, item, cf)],
              by = c("area_code", "area", "com_code", "item"))
 socioeco[, `:=`(production = production * cf)]
