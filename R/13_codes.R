@@ -3,6 +3,7 @@ library(tidyverse)
 
 regions <- fread("inst/regions.csv")
 items <- fread("inst/products.csv")
+items <- items[-c(10), ]
 processes <- fread("inst/processes.csv")
 nrreg <- nrow(regions[baci==TRUE])
 nrcom <- nrow(items)
