@@ -224,6 +224,7 @@ sup <- sup[!(year %nin% years), ]
 processes <- fread("inst/processes.csv")
 cf_carbon <- fread("inst/cf_carbon_tidy.csv")
 years <- 1997:2017
+regions <- regions[baci==TRUE]
 
 # Create nat_use table
 nat_use <- data.table(expand.grid(area_code = c(regions$area_code), year = years, 

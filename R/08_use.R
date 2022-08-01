@@ -409,7 +409,7 @@ nat_use <- merge(nat_use, nat[, .(area_code, area, year, proc_code, process, pro
 nat_use <- nat_use[origin == "Nature", value := production]
 nat_use[, `:=`(production = NULL)]
 
-# Allocate recovery or non-wood processes (p12, p17) to "Socioeconomy"
+# Allocate recovery processes (p12, p17) to "Socioeconomy"
 socioeco <- sup[proc_code %in% c("p12", "p17")]
 socioeco <- merge(socioeco, cf_carbon[, .(area_code, area, com_code, item, cf)],
              by = c("area_code", "area", "com_code", "item"))
