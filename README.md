@@ -1,9 +1,9 @@
 # The Forestry Biomass Input-Output database
 
-FORBIO provides a set of multi-regional physical supply-use and input-output tables covering global forestry. The work is based on mostly freely available data from FAOSTAT and BACI.
-FORBIO currently covers 221 countries/territories + RoW, 20 processes and 24 commodities for 1997-2017.
+FORBIO provides a set of multi-regional physical supply-use and input-output tables covering the global forestry sector. The work is based on mostly freely available data from FAOSTAT and BACI.
+FORBIO currently covers 219 countries/territories + 1 RoW, 20 processes and 24 commodities for 1997-2017.
 
-This reposity provices all scripts and auxiliary data used to generate the beta version of the FORBIO database.
+This repository provides all scripts and auxiliary data used to generate the beta version of the FORBIO database.
 The documentation is work in progress.
 
 ## Usage
@@ -37,13 +37,13 @@ To get the scripts, you can either
 Scripts are saved in folder "R". This is the order in which scripts should be run:
 
 - `00_prep_fao.R` for FAOSTAT Forestry Production and Trade data preparation
-- `00_prep_function.R` for functions preparation
+- `00_prep_function.R` for functions for data preparation
 - `00_prep_trade.R` for FAOSTAT Forestry Trade and BACI data preparation
 
-- `01_tidy_cf.R` for forestry conversion factors tidying
-- `01_tidy_fao.R` for FAOSTAT Production and Trade data (from now on CBS) tidying
-- `01_tidy_functions.R` for functions tidying
-- `01_tidy_trade.R` for FAOSTAT Forestry Trade Flows and BACI data (from now on BTD) tidying
+- `01_tidy_cf.R` for tidying forestry conversion factors 
+- `01_tidy_fao.R` for tidying FAOSTAT Production and Trade data (from now on CBS) 
+- `01_tidy_functions.R` for tidying functions
+- `01_tidy_trade.R` for tidying FAOSTAT Forestry Trade Flows and BACI data (from now on BTD) 
 
 - `02_build_btd.R` for building BTD (biletaral trade data)
 - `03_build_cbs.R` for building CBS (commodity balance sheets)
@@ -57,9 +57,10 @@ Scripts are saved in folder "R". This is the order in which scripts should be ru
 - `09_mrsut.R` for trade-linking of national supply and use tables
 - `10_mrio.R` for building multi-regional input-output tables
 - `11_leontief_inverse.R` for applying Leontief inverse (footprint)
-- `13_plot_countries.R` for visualizations of results
 
-These scripts should be ignored (work in progress):
+- `13_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
+
+The following scripts should be ignored for now (work in progress):
 - `01_tidy_iea.R`
 - `06_carbon_conversion.R`
 - `12_extensions.R`
