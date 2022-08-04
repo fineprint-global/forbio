@@ -6,6 +6,7 @@ source("R/01_tidy_functions.R")
 `%nin%` = Negate(`%in%`)
 
 regions <- fread("inst/regions.csv")
+regions <- regions[forbio==TRUE]
 items <- fread("inst/products.csv")
 years <- 1997:2017
 

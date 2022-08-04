@@ -5,6 +5,7 @@ source("R/01_tidy_functions.R")
 `%nin%` = Negate(`%in%`)
 
 regions <- fread("inst/regions.csv")
+regions <- regions[forbio==TRUE]
 items <- fread("inst/products.csv")
 
 
@@ -215,16 +216,19 @@ sup <- merge(sup, sup_bal_prod[,
              by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type"), all = TRUE)
 sup[, `:=`(production = na_sum(production, production_bal))]
 sup[, `:=`(production_bal = NULL)]
+
 sup <- sup[!(year %nin% years), ]
 
 
-# Create environmental extensions "use_nat" table in carbon units -------------------------------------
+# Create environmental extensions "nat_use" table in carbon units -------------------------------------
 
 # Read files
 processes <- fread("inst/processes.csv")
 cf_carbon <- fread("inst/cf_carbon_tidy.csv")
 years <- 1997:2017
 regions <- regions[baci==TRUE]
+regions <- regions[-c(42,234),]
+
 
 # Create nat_use table
 nat_use <- data.table(expand.grid(area_code = c(regions$area_code), year = years, 

@@ -31,13 +31,13 @@ fore[area_code==108 & com_code=="c02" & year %in% 2000:2001, exports := 0]
 
 # Create RoW --------------------------------------------------------------
 
-fore <- replace_RoW(fore, codes = regions[baci == TRUE, area_code])
+fore <- replace_RoW(fore, codes = regions[forbio == TRUE, area_code])
 fore <- fore[, lapply(.SD, na_sum),
   by = c("area_code", "area", "com_code", "item", "year", "unit")]
 
 # Aggregate RoW countries in BTD
 btd <- replace_RoW(btd, cols = c("from_code", "to_code"),
-  codes = c(regions[baci == TRUE, area_code], 252, 254))
+  codes = c(regions[forbio == TRUE, area_code]))
 btd <- btd[, lapply(.SD, na_sum), by = c("from_code", "from",
   "to_code", "to", "com_code", "item", "unit", "year")]
 

@@ -2,6 +2,7 @@ library(data.table)
 library(tidyverse)
 
 regions <- fread("inst/regions.csv")
+regions <- regions[forbio==TRUE]
 items <- fread("inst/products.csv")
 items <- items[-c(10), ]
 processes <- fread("inst/processes.csv")
