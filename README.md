@@ -37,7 +37,7 @@ To get the scripts, you can either
 Scripts are saved in folder "R". This is the order in which scripts should be run:
 
 - `00_prep_fao.R` for FAOSTAT Forestry Production and Trade data preparation
-- `00_prep_function.R` for functions preparation
+- `00_prep_function.R` for functions for data preparation
 - `00_prep_trade.R` for FAOSTAT Forestry Trade and BACI data preparation
 
 - `01_tidy_cf.R` for tidying forestry conversion factors 
