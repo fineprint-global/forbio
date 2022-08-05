@@ -2,10 +2,12 @@
 library("data.table")
 library("tidyverse")
 source("R/01_tidy_functions.R")
-`%nin%` = Negate(`%in%`)
+
 
 regions <- fread("inst/regions.csv")
+regions <- regions[forbio==TRUE]
 products <- fread("inst/products.csv")
+products <- products[-c(10), ]
 
 
 # MB SUP ---------------------------------------------------------------------------------------------------

@@ -1,7 +1,6 @@
 area_code,area,com_code,item,wood,literature
 4,Algeria,c08,Fibreboard,84.5555555555556,NA
 7,Angola,c08,Fibreboard,84.5555555555556,NA
-20,Botswana,c08,Fibreboard,84.5555555555556,NA
 29,Burundi,c08,Fibreboard,84.5555555555556,NA
 32,Cameroon,c08,Fibreboard,84.5555555555556,NA
 35,Cabo Verde,c08,Fibreboard,84.5555555555556,NA
@@ -19,7 +18,6 @@ area_code,area,com_code,item,wood,literature
 90,Guinea,c08,Fibreboard,84.5555555555556,NA
 107,Cote d'Ivoire,c08,Fibreboard,84.5555555555556,NA
 114,Kenya,c08,Fibreboard,84.5555555555556,NA
-122,Lesotho,c08,Fibreboard,84.5555555555556,NA
 123,Liberia,c08,Fibreboard,84.5555555555556,NA
 124,Libya,c08,Fibreboard,84.5555555555556,NA
 129,Madagascar,c08,Fibreboard,84.5555555555556,NA
@@ -29,13 +27,11 @@ area_code,area,com_code,item,wood,literature
 137,Mauritius,c08,Fibreboard,84.5555555555556,NA
 143,Morocco,c08,Fibreboard,84.5555555555556,NA
 144,Mozambique,c08,Fibreboard,84.5555555555556,NA
-147,Namibia,c08,Fibreboard,84.5555555555556,NA
 158,Niger,c08,Fibreboard,84.5555555555556,NA
 159,Nigeria,c08,Fibreboard,84.5555555555556,NA
 175,Guinea-Bissau,c08,Fibreboard,84.5555555555556,NA
 178,Eritrea,c08,Fibreboard,84.5555555555556,NA
 181,Zimbabwe,c08,Fibreboard,84.5555555555556,NA
-182,Reunion,c08,Fibreboard,84.5555555555556,NA
 184,Rwanda,c08,Fibreboard,84.5555555555556,NA
 187,"Saint Helena, Ascension and Tristan da Cunha",c08,Fibreboard,84.5555555555556,NA
 193,Sao Tome and Principe,c08,Fibreboard,84.5555555555556,NA
@@ -44,8 +40,6 @@ area_code,area,com_code,item,wood,literature
 197,Sierra Leone,c08,Fibreboard,84.5555555555556,NA
 201,Somalia,c08,Fibreboard,84.5555555555556,NA
 202,South Africa,c08,Fibreboard,84.5555555555556,NA
-205,Western Sahara,c08,Fibreboard,84.5555555555556,NA
-209,Eswatini,c08,Fibreboard,84.5555555555556,NA
 215,United Republic of Tanzania,c08,Fibreboard,84.5555555555556,NA
 217,Togo,c08,Fibreboard,84.5555555555556,NA
 219,Tonga,c08,Fibreboard,84.5555555555556,NA
@@ -55,7 +49,6 @@ area_code,area,com_code,item,wood,literature
 238,Ethiopia,c08,Fibreboard,84.5555555555556,NA
 250,Democratic Republic of the Congo,c08,Fibreboard,84.5555555555556,NA
 251,Zambia,c08,Fibreboard,84.5555555555556,NA
-270,Mayotte,c08,Fibreboard,84.5555555555556,NA
 276,Sudan,c08,Fibreboard,84.5555555555556,NA
 277,South Sudan,c08,Fibreboard,84.5555555555556,NA
 1,Armenia,c08,Fibreboard,85,NA
@@ -91,21 +84,19 @@ area_code,area,com_code,item,wood,literature
 132,Maldives,c08,Fibreboard,85,NA
 141,Mongolia,c08,Fibreboard,85,NA
 149,Nepal,c08,Fibreboard,85,NA
-164,Pacific Islands Trust Territory,c08,Fibreboard,85,NA
 165,Pakistan,c08,Fibreboard,85,NA
 171,Philippines,c08,Fibreboard,85,NA
 176,Timor-Leste,c08,Fibreboard,85,NA
 179,Qatar,c08,Fibreboard,85,NA
+185,Russian Federation,c08,Fibreboard,85,NA
 194,Saudi Arabia,c08,Fibreboard,85,NA
 200,Singapore,c08,Fibreboard,85,NA
 208,Tajikistan,c08,Fibreboard,85,NA
 212,Syrian Arab Republic,c08,Fibreboard,85,NA
 213,Turkmenistan,c08,Fibreboard,85,NA
-214,"China, Taiwan Province of",c08,Fibreboard,85,NA
 216,Thailand,c08,Fibreboard,85,NA
 221,Oman,c08,Fibreboard,85,NA
 225,United Arab Emirates,c08,Fibreboard,85,NA
-228,USSR,c08,Fibreboard,85,NA
 235,Uzbekistan,c08,Fibreboard,85,NA
 237,Viet Nam,c08,Fibreboard,85,NA
 249,Yemen,c08,Fibreboard,85,NA
@@ -116,11 +107,9 @@ area_code,area,com_code,item,wood,literature
 15,Belgium-Luxembourg,c08,Fibreboard,85.6666666666667,NA
 27,Bulgaria,c08,Fibreboard,85.6666666666667,NA
 50,Cyprus,c08,Fibreboard,85.6666666666667,NA
-51,Czechoslovakia,c08,Fibreboard,85.6666666666667,NA
 54,Denmark,c08,Fibreboard,85.6666666666667,NA
 57,Belarus,c08,Fibreboard,85.6666666666667,NA
 63,Estonia,c08,Fibreboard,85.6666666666667,NA
-64,Faroe Islands,c08,Fibreboard,85.6666666666667,NA
 67,Finland,c08,Fibreboard,85.6666666666667,NA
 68,France,c08,Fibreboard,87.3333333333333,NA
 79,Germany,c08,Fibreboard,85.6666666666667,NA
@@ -128,14 +117,12 @@ area_code,area,com_code,item,wood,literature
 82,Gibraltar,c08,Fibreboard,85.6666666666667,NA
 84,Greece,c08,Fibreboard,85.6666666666667,NA
 85,Greenland,c08,Fibreboard,85.6666666666667,NA
-94,Holy See,c08,Fibreboard,85.6666666666667,NA
 97,Hungary,c08,Fibreboard,85.6666666666667,NA
 98,Croatia,c08,Fibreboard,85.6666666666667,NA
 99,Iceland,c08,Fibreboard,85.6666666666667,NA
 104,Ireland,c08,Fibreboard,85,NA
 106,Italy,c08,Fibreboard,85.6666666666667,NA
 119,Latvia,c08,Fibreboard,85.6666666666667,NA
-125,Liechtenstein,c08,Fibreboard,85.6666666666667,NA
 126,Lithuania,c08,Fibreboard,85.6666666666667,NA
 134,Malta,c08,Fibreboard,85.6666666666667,NA
 146,Republic of Moldova,c08,Fibreboard,85.6666666666667,NA
@@ -146,7 +133,6 @@ area_code,area,com_code,item,wood,literature
 173,Poland,c08,Fibreboard,85.3333333333333,NA
 174,Portugal,c08,Fibreboard,85,NA
 183,Romania,c08,Fibreboard,85.6666666666667,NA
-185,Russian Federation,c08,Fibreboard,85.6666666666667,NA
 186,Serbia and Montenegro,c08,Fibreboard,85.6666666666667,NA
 192,San Marino,c08,Fibreboard,85.6666666666667,NA
 198,Slovenia,c08,Fibreboard,85.6666666666667,NA
@@ -157,12 +143,10 @@ area_code,area,com_code,item,wood,literature
 223,Turkey,c08,Fibreboard,85.6666666666667,NA
 229,United Kingdom,c08,Fibreboard,85.6666666666667,NA
 230,Ukraine,c08,Fibreboard,85.6666666666667,NA
-248,Yugoslav SFR,c08,Fibreboard,85.6666666666667,NA
 255,Belgium,c08,Fibreboard,85.6666666666667,NA
 256,Luxembourg,c08,Fibreboard,85.6666666666667,NA
 272,Serbia,c08,Fibreboard,85.6666666666667,NA
 273,Montenegro,c08,Fibreboard,85.6666666666667,NA
-8,Antigua and Barbuda,c08,Fibreboard,83,NA
 9,Argentina,c08,Fibreboard,83,NA
 12,Bahamas,c08,Fibreboard,83,NA
 14,Barbados,c08,Fibreboard,83,NA
@@ -181,15 +165,12 @@ area_code,area,com_code,item,wood,literature
 58,Ecuador,c08,Fibreboard,83,NA
 60,El Salvador,c08,Fibreboard,83,NA
 65,Falkland Islands (Malvinas),c08,Fibreboard,83,NA
-69,French Guyana,c08,Fibreboard,83,NA
 86,Grenada,c08,Fibreboard,83,NA
-87,Guadeloupe,c08,Fibreboard,83,NA
 89,Guatemala,c08,Fibreboard,83,NA
 91,Guyana,c08,Fibreboard,83,NA
 93,Haiti,c08,Fibreboard,83,NA
 95,Honduras,c08,Fibreboard,83,NA
 109,Jamaica,c08,Fibreboard,83,NA
-135,Martinique,c08,Fibreboard,83,NA
 138,Mexico,c08,Fibreboard,83,NA
 142,Montserrat,c08,Fibreboard,83,NA
 151,Netherlands Antilles,c08,Fibreboard,83,NA
@@ -208,11 +189,9 @@ area_code,area,com_code,item,wood,literature
 239,British Virgin Islands,c08,Fibreboard,83,NA
 258,Anguilla,c08,Fibreboard,83,NA
 279,Curaçao,c08,Fibreboard,83,NA
-281,Saint-Martin (French Part),c08,Fibreboard,83,NA
 33,Canada,c08,Fibreboard,84.5555555555556,NA
 190,Saint Pierre and Miquelon,c08,Fibreboard,84.5555555555556,NA
 231,United States of America,c08,Fibreboard,84.5555555555556,NA
-5,American Samoa,c08,Fibreboard,84.5555555555556,NA
 10,Australia,c08,Fibreboard,84.5555555555556,NA
 25,Solomon Islands,c08,Fibreboard,84.5555555555556,NA
 42,Christmas Island,c08,Fibreboard,84.5555555555556,NA
@@ -237,497 +216,446 @@ area_code,area,com_code,item,wood,literature
 180,Palau,c08,Fibreboard,84.5555555555556,NA
 218,Tokelau,c08,Fibreboard,84.5555555555556,NA
 227,Tuvalu,c08,Fibreboard,84.5555555555556,NA
-242,Wake Island,c08,Fibreboard,84.5555555555556,NA
 243,Wallis and Futuna Islands,c08,Fibreboard,84.5555555555556,NA
 244,Samoa,c08,Fibreboard,84.5555555555556,NA
 999,RoW,c08,Fibreboard,84.5555555555556,NA
-252,Unspecified Area,c08,Fibreboard,84.5555555555556,NA
-254,Others (adjustment),c08,Fibreboard,84.5555555555556,NA
-4,Algeria,c09,Particle board,82.5,Own calculations
-7,Angola,c09,Particle board,82.5,Own calculations
-20,Botswana,c09,Particle board,82.5,Own calculations
-29,Burundi,c09,Particle board,82.5,Own calculations
-32,Cameroon,c09,Particle board,82.5,Own calculations
-35,Cabo Verde,c09,Particle board,82.5,Own calculations
-37,Central African Republic,c09,Particle board,82.5,Own calculations
-39,Chad,c09,Particle board,82.5,Own calculations
-45,Comoros,c09,Particle board,82.5,Own calculations
-46,Congo,c09,Particle board,82.5,Own calculations
-53,Benin,c09,Particle board,82.5,Own calculations
-59,Egypt,c09,Particle board,82.5,Own calculations
-61,Equatorial Guinea,c09,Particle board,82.5,Own calculations
-72,Djibouti,c09,Particle board,82.5,Own calculations
-74,Gabon,c09,Particle board,82.5,Own calculations
-75,Gambia,c09,Particle board,82.5,Own calculations
-81,Ghana,c09,Particle board,82.5,Own calculations
-90,Guinea,c09,Particle board,82.5,Own calculations
-107,Cote d'Ivoire,c09,Particle board,82.5,Own calculations
-114,Kenya,c09,Particle board,82.5,Own calculations
-122,Lesotho,c09,Particle board,82.5,Own calculations
-123,Liberia,c09,Particle board,82.5,Own calculations
-124,Libya,c09,Particle board,82.5,Own calculations
-129,Madagascar,c09,Particle board,82.5,Own calculations
-130,Malawi,c09,Particle board,82.5,Own calculations
-133,Mali,c09,Particle board,82.5,Own calculations
-136,Mauritania,c09,Particle board,82.5,Own calculations
-137,Mauritius,c09,Particle board,82.5,Own calculations
-143,Morocco,c09,Particle board,82.5,Own calculations
-144,Mozambique,c09,Particle board,82.5,Own calculations
-147,Namibia,c09,Particle board,82.5,Own calculations
-158,Niger,c09,Particle board,82.5,Own calculations
-159,Nigeria,c09,Particle board,82.5,Own calculations
-175,Guinea-Bissau,c09,Particle board,82.5,Own calculations
-178,Eritrea,c09,Particle board,82.5,Own calculations
-181,Zimbabwe,c09,Particle board,82.5,Own calculations
-182,Reunion,c09,Particle board,82.5,Own calculations
-184,Rwanda,c09,Particle board,82.5,Own calculations
-187,"Saint Helena, Ascension and Tristan da Cunha",c09,Particle board,82.5,Own calculations
-193,Sao Tome and Principe,c09,Particle board,82.5,Own calculations
-195,Senegal,c09,Particle board,82.5,Own calculations
-196,Seychelles,c09,Particle board,82.5,Own calculations
-197,Sierra Leone,c09,Particle board,82.5,Own calculations
-201,Somalia,c09,Particle board,82.5,Own calculations
-202,South Africa,c09,Particle board,82.5,Own calculations
-205,Western Sahara,c09,Particle board,82.5,Own calculations
-209,Eswatini,c09,Particle board,82.5,Own calculations
-215,United Republic of Tanzania,c09,Particle board,82.5,Own calculations
-217,Togo,c09,Particle board,82.5,Own calculations
-219,Tonga,c09,Particle board,82.5,Own calculations
-222,Tunisia,c09,Particle board,82.5,Own calculations
-226,Uganda,c09,Particle board,82.5,Own calculations
-233,Burkina Faso,c09,Particle board,82.5,Own calculations
-238,Ethiopia,c09,Particle board,82.5,Own calculations
-250,Democratic Republic of the Congo,c09,Particle board,82.5,Own calculations
-251,Zambia,c09,Particle board,82.5,Own calculations
-270,Mayotte,c09,Particle board,82.5,Own calculations
-276,Sudan,c09,Particle board,82.5,Own calculations
-277,South Sudan,c09,Particle board,82.5,Own calculations
-1,Armenia,c09,Particle board,82,Own calculations
-2,Afghanistan,c09,Particle board,82,Own calculations
-13,Bahrain,c09,Particle board,82,Own calculations
-16,Bangladesh,c09,Particle board,82,Own calculations
-18,Bhutan,c09,Particle board,82,Own calculations
-24,British Indian Ocean Territory,c09,Particle board,82,Own calculations
-26,Brunei Darussalam,c09,Particle board,82,Own calculations
-28,Myanmar,c09,Particle board,82,Own calculations
-38,Sri Lanka,c09,Particle board,82,Own calculations
+4,Algeria,c09,Particle board,82.5,""
+7,Angola,c09,Particle board,82.5,""
+29,Burundi,c09,Particle board,82.5,""
+32,Cameroon,c09,Particle board,82.5,""
+35,Cabo Verde,c09,Particle board,82.5,""
+37,Central African Republic,c09,Particle board,82.5,""
+39,Chad,c09,Particle board,82.5,""
+45,Comoros,c09,Particle board,82.5,""
+46,Congo,c09,Particle board,82.5,""
+53,Benin,c09,Particle board,82.5,""
+59,Egypt,c09,Particle board,82.5,""
+61,Equatorial Guinea,c09,Particle board,82.5,""
+72,Djibouti,c09,Particle board,82.5,""
+74,Gabon,c09,Particle board,82.5,""
+75,Gambia,c09,Particle board,82.5,""
+81,Ghana,c09,Particle board,82.5,""
+90,Guinea,c09,Particle board,82.5,""
+107,Cote d'Ivoire,c09,Particle board,82.5,""
+114,Kenya,c09,Particle board,82.5,""
+123,Liberia,c09,Particle board,82.5,""
+124,Libya,c09,Particle board,82.5,""
+129,Madagascar,c09,Particle board,82.5,""
+130,Malawi,c09,Particle board,82.5,""
+133,Mali,c09,Particle board,82.5,""
+136,Mauritania,c09,Particle board,82.5,""
+137,Mauritius,c09,Particle board,82.5,""
+143,Morocco,c09,Particle board,82.5,""
+144,Mozambique,c09,Particle board,82.5,""
+158,Niger,c09,Particle board,82.5,""
+159,Nigeria,c09,Particle board,82.5,""
+175,Guinea-Bissau,c09,Particle board,82.5,""
+178,Eritrea,c09,Particle board,82.5,""
+181,Zimbabwe,c09,Particle board,82.5,""
+184,Rwanda,c09,Particle board,82.5,""
+187,"Saint Helena, Ascension and Tristan da Cunha",c09,Particle board,82.5,""
+193,Sao Tome and Principe,c09,Particle board,82.5,""
+195,Senegal,c09,Particle board,82.5,""
+196,Seychelles,c09,Particle board,82.5,""
+197,Sierra Leone,c09,Particle board,82.5,""
+201,Somalia,c09,Particle board,82.5,""
+202,South Africa,c09,Particle board,82.5,""
+215,United Republic of Tanzania,c09,Particle board,82.5,""
+217,Togo,c09,Particle board,82.5,""
+219,Tonga,c09,Particle board,82.5,""
+222,Tunisia,c09,Particle board,82.5,""
+226,Uganda,c09,Particle board,82.5,""
+233,Burkina Faso,c09,Particle board,82.5,""
+238,Ethiopia,c09,Particle board,82.5,""
+250,Democratic Republic of the Congo,c09,Particle board,82.5,""
+251,Zambia,c09,Particle board,82.5,""
+276,Sudan,c09,Particle board,82.5,""
+277,South Sudan,c09,Particle board,82.5,""
+1,Armenia,c09,Particle board,82,""
+2,Afghanistan,c09,Particle board,82,""
+13,Bahrain,c09,Particle board,82,""
+16,Bangladesh,c09,Particle board,82,""
+18,Bhutan,c09,Particle board,82,""
+24,British Indian Ocean Territory,c09,Particle board,82,""
+26,Brunei Darussalam,c09,Particle board,82,""
+28,Myanmar,c09,Particle board,82,""
+38,Sri Lanka,c09,Particle board,82,""
 41,"China, mainland",c09,Particle board,79,"FAO, ITTO and United Nations (2020)"
-52,Azerbaijan,c09,Particle board,82,Own calculations
-73,Georgia,c09,Particle board,82,Own calculations
-96,"China, Hong Kong SAR",c09,Particle board,82,Own calculations
-100,India,c09,Particle board,82,Own calculations
+52,Azerbaijan,c09,Particle board,82,""
+73,Georgia,c09,Particle board,82,""
+96,"China, Hong Kong SAR",c09,Particle board,82,""
+100,India,c09,Particle board,82,""
 101,Indonesia,c09,Particle board,82,"FAO, ITTO and United Nations (2020)"
-102,Iran (Islamic Republic of),c09,Particle board,82,Own calculations
-103,Iraq,c09,Particle board,82,Own calculations
-105,Israel,c09,Particle board,82,Own calculations
-108,Kazakhstan,c09,Particle board,82,Own calculations
-110,Japan,c09,Particle board,82,Own calculations
-112,Jordan,c09,Particle board,82,Own calculations
-113,Kyrgyzstan,c09,Particle board,82,Own calculations
-115,Cambodia,c09,Particle board,82,Own calculations
-116,Democratic People's Republic of Korea,c09,Particle board,82,Own calculations
-117,Republic of Korea,c09,Particle board,82,Own calculations
-118,Kuwait,c09,Particle board,82,Own calculations
-120,Lao People's Democratic Republic,c09,Particle board,82,Own calculations
-121,Lebanon,c09,Particle board,82,Own calculations
-128,"China, Macao SAR",c09,Particle board,82,Own calculations
+102,Iran (Islamic Republic of),c09,Particle board,82,""
+103,Iraq,c09,Particle board,82,""
+105,Israel,c09,Particle board,82,""
+108,Kazakhstan,c09,Particle board,82,""
+110,Japan,c09,Particle board,82,""
+112,Jordan,c09,Particle board,82,""
+113,Kyrgyzstan,c09,Particle board,82,""
+115,Cambodia,c09,Particle board,82,""
+116,Democratic People's Republic of Korea,c09,Particle board,82,""
+117,Republic of Korea,c09,Particle board,82,""
+118,Kuwait,c09,Particle board,82,""
+120,Lao People's Democratic Republic,c09,Particle board,82,""
+121,Lebanon,c09,Particle board,82,""
+128,"China, Macao SAR",c09,Particle board,82,""
 131,Malaysia,c09,Particle board,84,"FAO, ITTO and United Nations (2020)"
-132,Maldives,c09,Particle board,82,Own calculations
-141,Mongolia,c09,Particle board,82,Own calculations
-149,Nepal,c09,Particle board,82,Own calculations
-164,Pacific Islands Trust Territory,c09,Particle board,82,Own calculations
-165,Pakistan,c09,Particle board,82,Own calculations
-171,Philippines,c09,Particle board,82,Own calculations
-176,Timor-Leste,c09,Particle board,82,Own calculations
-179,Qatar,c09,Particle board,82,Own calculations
-194,Saudi Arabia,c09,Particle board,82,Own calculations
-200,Singapore,c09,Particle board,82,Own calculations
-208,Tajikistan,c09,Particle board,82,Own calculations
-212,Syrian Arab Republic,c09,Particle board,82,Own calculations
-213,Turkmenistan,c09,Particle board,82,Own calculations
-214,"China, Taiwan Province of",c09,Particle board,82,Own calculations
-216,Thailand,c09,Particle board,82,Own calculations
-221,Oman,c09,Particle board,82,Own calculations
-225,United Arab Emirates,c09,Particle board,82,Own calculations
-228,USSR,c09,Particle board,82,Own calculations
-235,Uzbekistan,c09,Particle board,82,Own calculations
-237,Viet Nam,c09,Particle board,82,Own calculations
-249,Yemen,c09,Particle board,82,Own calculations
-299,Palestine,c09,Particle board,82,Own calculations
-3,Albania,c09,Particle board,83,Own calculations
-6,Andorra,c09,Particle board,83,Own calculations
-11,Austria,c09,Particle board,83,Own calculations
-15,Belgium-Luxembourg,c09,Particle board,83,Own calculations
-27,Bulgaria,c09,Particle board,83,Own calculations
-50,Cyprus,c09,Particle board,83,Own calculations
-51,Czechoslovakia,c09,Particle board,83,Own calculations
-54,Denmark,c09,Particle board,83,Own calculations
-57,Belarus,c09,Particle board,83,Own calculations
-63,Estonia,c09,Particle board,83,Own calculations
-64,Faroe Islands,c09,Particle board,83,Own calculations
+132,Maldives,c09,Particle board,82,""
+141,Mongolia,c09,Particle board,82,""
+149,Nepal,c09,Particle board,82,""
+165,Pakistan,c09,Particle board,82,""
+171,Philippines,c09,Particle board,82,""
+176,Timor-Leste,c09,Particle board,82,""
+179,Qatar,c09,Particle board,82,""
+185,Russian Federation,c09,Particle board,82,""
+194,Saudi Arabia,c09,Particle board,82,""
+200,Singapore,c09,Particle board,82,""
+208,Tajikistan,c09,Particle board,82,""
+212,Syrian Arab Republic,c09,Particle board,82,""
+213,Turkmenistan,c09,Particle board,82,""
+216,Thailand,c09,Particle board,82,""
+221,Oman,c09,Particle board,82,""
+225,United Arab Emirates,c09,Particle board,82,""
+235,Uzbekistan,c09,Particle board,82,""
+237,Viet Nam,c09,Particle board,82,""
+249,Yemen,c09,Particle board,82,""
+299,Palestine,c09,Particle board,82,""
+3,Albania,c09,Particle board,83,""
+6,Andorra,c09,Particle board,83,""
+11,Austria,c09,Particle board,83,""
+15,Belgium-Luxembourg,c09,Particle board,83,""
+27,Bulgaria,c09,Particle board,83,""
+50,Cyprus,c09,Particle board,83,""
+54,Denmark,c09,Particle board,83,""
+57,Belarus,c09,Particle board,83,""
+63,Estonia,c09,Particle board,83,""
 67,Finland,c09,Particle board,79,"FAO, ITTO and United Nations (2020)"
 68,France,c09,Particle board,82,"FAO, ITTO and United Nations (2020)"
-79,Germany,c09,Particle board,83,Own calculations
-80,Bosnia and Herzegovina,c09,Particle board,83,Own calculations
-82,Gibraltar,c09,Particle board,83,Own calculations
-84,Greece,c09,Particle board,83,Own calculations
-85,Greenland,c09,Particle board,83,Own calculations
-94,Holy See,c09,Particle board,83,Own calculations
-97,Hungary,c09,Particle board,83,Own calculations
-98,Croatia,c09,Particle board,83,Own calculations
-99,Iceland,c09,Particle board,83,Own calculations
+79,Germany,c09,Particle board,83,""
+80,Bosnia and Herzegovina,c09,Particle board,83,""
+82,Gibraltar,c09,Particle board,83,""
+84,Greece,c09,Particle board,83,""
+85,Greenland,c09,Particle board,83,""
+97,Hungary,c09,Particle board,83,""
+98,Croatia,c09,Particle board,83,""
+99,Iceland,c09,Particle board,83,""
 104,Ireland,c09,Particle board,79,"FAO, ITTO and United Nations (2020)"
-106,Italy,c09,Particle board,83,Own calculations
-119,Latvia,c09,Particle board,83,Own calculations
-125,Liechtenstein,c09,Particle board,83,Own calculations
-126,Lithuania,c09,Particle board,83,Own calculations
-134,Malta,c09,Particle board,83,Own calculations
-146,Republic of Moldova,c09,Particle board,83,Own calculations
-150,Netherlands,c09,Particle board,83,Own calculations
-154,North Macedonia,c09,Particle board,83,Own calculations
+106,Italy,c09,Particle board,83,""
+119,Latvia,c09,Particle board,83,""
+126,Lithuania,c09,Particle board,83,""
+134,Malta,c09,Particle board,83,""
+146,Republic of Moldova,c09,Particle board,83,""
+150,Netherlands,c09,Particle board,83,""
+154,North Macedonia,c09,Particle board,83,""
 162,Norway,c09,Particle board,83,"FAO, ITTO and United Nations (2020)"
-167,Czechia,c09,Particle board,83,Own calculations
+167,Czechia,c09,Particle board,83,""
 173,Poland,c09,Particle board,85,"FAO, ITTO and United Nations (2020)"
 174,Portugal,c09,Particle board,83,"FAO, ITTO and United Nations (2020)"
-183,Romania,c09,Particle board,83,Own calculations
-185,Russian Federation,c09,Particle board,83,Own calculations
-186,Serbia and Montenegro,c09,Particle board,83,Own calculations
-192,San Marino,c09,Particle board,83,Own calculations
+183,Romania,c09,Particle board,83,""
+186,Serbia and Montenegro,c09,Particle board,83,""
+192,San Marino,c09,Particle board,83,""
 198,Slovenia,c09,Particle board,83,"FAO, ITTO and United Nations (2020)"
-199,Slovakia,c09,Particle board,83,Own calculations
-203,Spain,c09,Particle board,83,Own calculations
-210,Sweden,c09,Particle board,83,Own calculations
-211,Switzerland,c09,Particle board,83,Own calculations
-223,Turkey,c09,Particle board,83,Own calculations
-229,United Kingdom,c09,Particle board,83,Own calculations
+199,Slovakia,c09,Particle board,83,""
+203,Spain,c09,Particle board,83,""
+210,Sweden,c09,Particle board,83,""
+211,Switzerland,c09,Particle board,83,""
+223,Turkey,c09,Particle board,83,""
+229,United Kingdom,c09,Particle board,83,""
 230,Ukraine,c09,Particle board,88,"FAO, ITTO and United Nations (2020)"
-248,Yugoslav SFR,c09,Particle board,83,Own calculations
-255,Belgium,c09,Particle board,83,Own calculations
-256,Luxembourg,c09,Particle board,83,Own calculations
-272,Serbia,c09,Particle board,83,Own calculations
-273,Montenegro,c09,Particle board,83,Own calculations
-8,Antigua and Barbuda,c09,Particle board,81,Own calculations
-9,Argentina,c09,Particle board,81,Own calculations
-12,Bahamas,c09,Particle board,81,Own calculations
-14,Barbados,c09,Particle board,81,Own calculations
-17,Bermuda,c09,Particle board,81,Own calculations
-19,Bolivia (Plurinational State of),c09,Particle board,81,Own calculations
-21,Brazil,c09,Particle board,81,Own calculations
-22,Aruba,c09,Particle board,81,Own calculations
-23,Belize,c09,Particle board,81,Own calculations
-36,Cayman Islands,c09,Particle board,81,Own calculations
+255,Belgium,c09,Particle board,83,""
+256,Luxembourg,c09,Particle board,83,""
+272,Serbia,c09,Particle board,83,""
+273,Montenegro,c09,Particle board,83,""
+9,Argentina,c09,Particle board,81,""
+12,Bahamas,c09,Particle board,81,""
+14,Barbados,c09,Particle board,81,""
+17,Bermuda,c09,Particle board,81,""
+19,Bolivia (Plurinational State of),c09,Particle board,81,""
+21,Brazil,c09,Particle board,81,""
+22,Aruba,c09,Particle board,81,""
+23,Belize,c09,Particle board,81,""
+36,Cayman Islands,c09,Particle board,81,""
 40,Chile,c09,Particle board,84,"FAO, ITTO and United Nations (2020)"
-44,Colombia,c09,Particle board,81,Own calculations
-48,Costa Rica,c09,Particle board,81,Own calculations
-49,Cuba,c09,Particle board,81,Own calculations
-55,Dominica,c09,Particle board,81,Own calculations
-56,Dominican Republic,c09,Particle board,81,Own calculations
-58,Ecuador,c09,Particle board,81,Own calculations
-60,El Salvador,c09,Particle board,81,Own calculations
-65,Falkland Islands (Malvinas),c09,Particle board,81,Own calculations
-69,French Guyana,c09,Particle board,81,Own calculations
-86,Grenada,c09,Particle board,81,Own calculations
-87,Guadeloupe,c09,Particle board,81,Own calculations
-89,Guatemala,c09,Particle board,81,Own calculations
-91,Guyana,c09,Particle board,81,Own calculations
-93,Haiti,c09,Particle board,81,Own calculations
-95,Honduras,c09,Particle board,81,Own calculations
-109,Jamaica,c09,Particle board,81,Own calculations
-135,Martinique,c09,Particle board,81,Own calculations
+44,Colombia,c09,Particle board,81,""
+48,Costa Rica,c09,Particle board,81,""
+49,Cuba,c09,Particle board,81,""
+55,Dominica,c09,Particle board,81,""
+56,Dominican Republic,c09,Particle board,81,""
+58,Ecuador,c09,Particle board,81,""
+60,El Salvador,c09,Particle board,81,""
+65,Falkland Islands (Malvinas),c09,Particle board,81,""
+86,Grenada,c09,Particle board,81,""
+89,Guatemala,c09,Particle board,81,""
+91,Guyana,c09,Particle board,81,""
+93,Haiti,c09,Particle board,81,""
+95,Honduras,c09,Particle board,81,""
+109,Jamaica,c09,Particle board,81,""
 138,Mexico,c09,Particle board,77,"FAO, ITTO and United Nations (2020)"
-142,Montserrat,c09,Particle board,81,Own calculations
-151,Netherlands Antilles,c09,Particle board,81,Own calculations
-157,Nicaragua,c09,Particle board,81,Own calculations
-166,Panama,c09,Particle board,81,Own calculations
-169,Paraguay,c09,Particle board,81,Own calculations
-170,Peru,c09,Particle board,81,Own calculations
-188,Saint Kitts and Nevis,c09,Particle board,81,Own calculations
-189,Saint Lucia,c09,Particle board,81,Own calculations
-191,Saint Vincent and the Grenadines,c09,Particle board,81,Own calculations
-207,Suriname,c09,Particle board,81,Own calculations
-220,Trinidad and Tobago,c09,Particle board,81,Own calculations
-224,Turks and Caicos Islands,c09,Particle board,81,Own calculations
-234,Uruguay,c09,Particle board,81,Own calculations
-236,Venezuela (Bolivarian Republic of),c09,Particle board,81,Own calculations
-239,British Virgin Islands,c09,Particle board,81,Own calculations
-258,Anguilla,c09,Particle board,81,Own calculations
-279,Curaçao,c09,Particle board,81,Own calculations
-281,Saint-Martin (French Part),c09,Particle board,81,Own calculations
-33,Canada,c09,Particle board,84,Own calculations
-190,Saint Pierre and Miquelon,c09,Particle board,84,Own calculations
+142,Montserrat,c09,Particle board,81,""
+151,Netherlands Antilles,c09,Particle board,81,""
+157,Nicaragua,c09,Particle board,81,""
+166,Panama,c09,Particle board,81,""
+169,Paraguay,c09,Particle board,81,""
+170,Peru,c09,Particle board,81,""
+188,Saint Kitts and Nevis,c09,Particle board,81,""
+189,Saint Lucia,c09,Particle board,81,""
+191,Saint Vincent and the Grenadines,c09,Particle board,81,""
+207,Suriname,c09,Particle board,81,""
+220,Trinidad and Tobago,c09,Particle board,81,""
+224,Turks and Caicos Islands,c09,Particle board,81,""
+234,Uruguay,c09,Particle board,81,""
+236,Venezuela (Bolivarian Republic of),c09,Particle board,81,""
+239,British Virgin Islands,c09,Particle board,81,""
+258,Anguilla,c09,Particle board,81,""
+279,Curaçao,c09,Particle board,81,""
+33,Canada,c09,Particle board,84,""
+190,Saint Pierre and Miquelon,c09,Particle board,84,""
 231,United States of America,c09,Particle board,84,"FAO, ITTO and United Nations (2020)"
-5,American Samoa,c09,Particle board,82.5,Own calculations
-10,Australia,c09,Particle board,82.5,Own calculations
-25,Solomon Islands,c09,Particle board,82.5,Own calculations
-42,Christmas Island,c09,Particle board,82.5,Own calculations
-43,Cocos (Keeling) Islands,c09,Particle board,82.5,Own calculations
-47,Cook Islands,c09,Particle board,82.5,Own calculations
-66,Fiji,c09,Particle board,82.5,Own calculations
-70,French Polynesia,c09,Particle board,82.5,Own calculations
-71,French Southern and Antarctic Territories,c09,Particle board,82.5,Own calculations
-83,Kiribati,c09,Particle board,82.5,Own calculations
-88,Guam,c09,Particle board,82.5,Own calculations
-127,Marshall Islands,c09,Particle board,82.5,Own calculations
-145,Micronesia (Federated States of),c09,Particle board,82.5,Own calculations
-148,Nauru,c09,Particle board,82.5,Own calculations
-153,New Caledonia,c09,Particle board,82.5,Own calculations
-155,Vanuatu,c09,Particle board,82.5,Own calculations
-156,New Zealand,c09,Particle board,82.5,Own calculations
-160,Niue,c09,Particle board,82.5,Own calculations
-161,Norfolk Island,c09,Particle board,82.5,Own calculations
-163,Northern Mariana Islands,c09,Particle board,82.5,Own calculations
-168,Papua New Guinea,c09,Particle board,82.5,Own calculations
-172,Pitcairn Islands,c09,Particle board,82.5,Own calculations
-180,Palau,c09,Particle board,82.5,Own calculations
-218,Tokelau,c09,Particle board,82.5,Own calculations
-227,Tuvalu,c09,Particle board,82.5,Own calculations
-242,Wake Island,c09,Particle board,82.5,Own calculations
-243,Wallis and Futuna Islands,c09,Particle board,82.5,Own calculations
-244,Samoa,c09,Particle board,82.5,Own calculations
-999,RoW,c09,Particle board,82.5,Own calculations
-252,Unspecified Area,c09,Particle board,82.5,Own calculations
-254,Others (adjustment),c09,Particle board,82.5,Own calculations
-4,Algeria,c10,OSB,88.6666666666667,Own calculations
-7,Angola,c10,OSB,88.6666666666667,Own calculations
-20,Botswana,c10,OSB,88.6666666666667,Own calculations
-29,Burundi,c10,OSB,88.6666666666667,Own calculations
-32,Cameroon,c10,OSB,88.6666666666667,Own calculations
-35,Cabo Verde,c10,OSB,88.6666666666667,Own calculations
-37,Central African Republic,c10,OSB,88.6666666666667,Own calculations
-39,Chad,c10,OSB,88.6666666666667,Own calculations
-45,Comoros,c10,OSB,88.6666666666667,Own calculations
-46,Congo,c10,OSB,88.6666666666667,Own calculations
-53,Benin,c10,OSB,88.6666666666667,Own calculations
-59,Egypt,c10,OSB,88.6666666666667,Own calculations
-61,Equatorial Guinea,c10,OSB,88.6666666666667,Own calculations
-72,Djibouti,c10,OSB,88.6666666666667,Own calculations
-74,Gabon,c10,OSB,88.6666666666667,Own calculations
-75,Gambia,c10,OSB,88.6666666666667,Own calculations
-81,Ghana,c10,OSB,88.6666666666667,Own calculations
-90,Guinea,c10,OSB,88.6666666666667,Own calculations
-107,Cote d'Ivoire,c10,OSB,88.6666666666667,Own calculations
-114,Kenya,c10,OSB,88.6666666666667,Own calculations
-122,Lesotho,c10,OSB,88.6666666666667,Own calculations
-123,Liberia,c10,OSB,88.6666666666667,Own calculations
-124,Libya,c10,OSB,88.6666666666667,Own calculations
-129,Madagascar,c10,OSB,88.6666666666667,Own calculations
-130,Malawi,c10,OSB,88.6666666666667,Own calculations
-133,Mali,c10,OSB,88.6666666666667,Own calculations
-136,Mauritania,c10,OSB,88.6666666666667,Own calculations
-137,Mauritius,c10,OSB,88.6666666666667,Own calculations
-143,Morocco,c10,OSB,88.6666666666667,Own calculations
-144,Mozambique,c10,OSB,88.6666666666667,Own calculations
-147,Namibia,c10,OSB,88.6666666666667,Own calculations
-158,Niger,c10,OSB,88.6666666666667,Own calculations
-159,Nigeria,c10,OSB,88.6666666666667,Own calculations
-175,Guinea-Bissau,c10,OSB,88.6666666666667,Own calculations
-178,Eritrea,c10,OSB,88.6666666666667,Own calculations
-181,Zimbabwe,c10,OSB,88.6666666666667,Own calculations
-182,Reunion,c10,OSB,88.6666666666667,Own calculations
-184,Rwanda,c10,OSB,88.6666666666667,Own calculations
-187,"Saint Helena, Ascension and Tristan da Cunha",c10,OSB,88.6666666666667,Own calculations
-193,Sao Tome and Principe,c10,OSB,88.6666666666667,Own calculations
-195,Senegal,c10,OSB,88.6666666666667,Own calculations
-196,Seychelles,c10,OSB,88.6666666666667,Own calculations
-197,Sierra Leone,c10,OSB,88.6666666666667,Own calculations
-201,Somalia,c10,OSB,88.6666666666667,Own calculations
-202,South Africa,c10,OSB,88.6666666666667,Own calculations
-205,Western Sahara,c10,OSB,88.6666666666667,Own calculations
-209,Eswatini,c10,OSB,88.6666666666667,Own calculations
-215,United Republic of Tanzania,c10,OSB,88.6666666666667,Own calculations
-217,Togo,c10,OSB,88.6666666666667,Own calculations
-219,Tonga,c10,OSB,88.6666666666667,Own calculations
-222,Tunisia,c10,OSB,88.6666666666667,Own calculations
-226,Uganda,c10,OSB,88.6666666666667,Own calculations
-233,Burkina Faso,c10,OSB,88.6666666666667,Own calculations
-238,Ethiopia,c10,OSB,88.6666666666667,Own calculations
-250,Democratic Republic of the Congo,c10,OSB,88.6666666666667,Own calculations
-251,Zambia,c10,OSB,88.6666666666667,Own calculations
-270,Mayotte,c10,OSB,88.6666666666667,Own calculations
-276,Sudan,c10,OSB,88.6666666666667,Own calculations
-277,South Sudan,c10,OSB,88.6666666666667,Own calculations
-1,Armenia,c10,OSB,90,Own calculations
-2,Afghanistan,c10,OSB,90,Own calculations
-13,Bahrain,c10,OSB,90,Own calculations
-16,Bangladesh,c10,OSB,90,Own calculations
-18,Bhutan,c10,OSB,90,Own calculations
-24,British Indian Ocean Territory,c10,OSB,90,Own calculations
-26,Brunei Darussalam,c10,OSB,90,Own calculations
-28,Myanmar,c10,OSB,90,Own calculations
-38,Sri Lanka,c10,OSB,90,Own calculations
+10,Australia,c09,Particle board,82.5,""
+25,Solomon Islands,c09,Particle board,82.5,""
+42,Christmas Island,c09,Particle board,82.5,""
+43,Cocos (Keeling) Islands,c09,Particle board,82.5,""
+47,Cook Islands,c09,Particle board,82.5,""
+66,Fiji,c09,Particle board,82.5,""
+70,French Polynesia,c09,Particle board,82.5,""
+71,French Southern and Antarctic Territories,c09,Particle board,82.5,""
+83,Kiribati,c09,Particle board,82.5,""
+88,Guam,c09,Particle board,82.5,""
+127,Marshall Islands,c09,Particle board,82.5,""
+145,Micronesia (Federated States of),c09,Particle board,82.5,""
+148,Nauru,c09,Particle board,82.5,""
+153,New Caledonia,c09,Particle board,82.5,""
+155,Vanuatu,c09,Particle board,82.5,""
+156,New Zealand,c09,Particle board,82.5,""
+160,Niue,c09,Particle board,82.5,""
+161,Norfolk Island,c09,Particle board,82.5,""
+163,Northern Mariana Islands,c09,Particle board,82.5,""
+168,Papua New Guinea,c09,Particle board,82.5,""
+172,Pitcairn Islands,c09,Particle board,82.5,""
+180,Palau,c09,Particle board,82.5,""
+218,Tokelau,c09,Particle board,82.5,""
+227,Tuvalu,c09,Particle board,82.5,""
+243,Wallis and Futuna Islands,c09,Particle board,82.5,""
+244,Samoa,c09,Particle board,82.5,""
+999,RoW,c09,Particle board,82.5,""
+4,Algeria,c10,OSB,88.6666666666667,""
+7,Angola,c10,OSB,88.6666666666667,""
+29,Burundi,c10,OSB,88.6666666666667,""
+32,Cameroon,c10,OSB,88.6666666666667,""
+35,Cabo Verde,c10,OSB,88.6666666666667,""
+37,Central African Republic,c10,OSB,88.6666666666667,""
+39,Chad,c10,OSB,88.6666666666667,""
+45,Comoros,c10,OSB,88.6666666666667,""
+46,Congo,c10,OSB,88.6666666666667,""
+53,Benin,c10,OSB,88.6666666666667,""
+59,Egypt,c10,OSB,88.6666666666667,""
+61,Equatorial Guinea,c10,OSB,88.6666666666667,""
+72,Djibouti,c10,OSB,88.6666666666667,""
+74,Gabon,c10,OSB,88.6666666666667,""
+75,Gambia,c10,OSB,88.6666666666667,""
+81,Ghana,c10,OSB,88.6666666666667,""
+90,Guinea,c10,OSB,88.6666666666667,""
+107,Cote d'Ivoire,c10,OSB,88.6666666666667,""
+114,Kenya,c10,OSB,88.6666666666667,""
+123,Liberia,c10,OSB,88.6666666666667,""
+124,Libya,c10,OSB,88.6666666666667,""
+129,Madagascar,c10,OSB,88.6666666666667,""
+130,Malawi,c10,OSB,88.6666666666667,""
+133,Mali,c10,OSB,88.6666666666667,""
+136,Mauritania,c10,OSB,88.6666666666667,""
+137,Mauritius,c10,OSB,88.6666666666667,""
+143,Morocco,c10,OSB,88.6666666666667,""
+144,Mozambique,c10,OSB,88.6666666666667,""
+158,Niger,c10,OSB,88.6666666666667,""
+159,Nigeria,c10,OSB,88.6666666666667,""
+175,Guinea-Bissau,c10,OSB,88.6666666666667,""
+178,Eritrea,c10,OSB,88.6666666666667,""
+181,Zimbabwe,c10,OSB,88.6666666666667,""
+184,Rwanda,c10,OSB,88.6666666666667,""
+187,"Saint Helena, Ascension and Tristan da Cunha",c10,OSB,88.6666666666667,""
+193,Sao Tome and Principe,c10,OSB,88.6666666666667,""
+195,Senegal,c10,OSB,88.6666666666667,""
+196,Seychelles,c10,OSB,88.6666666666667,""
+197,Sierra Leone,c10,OSB,88.6666666666667,""
+201,Somalia,c10,OSB,88.6666666666667,""
+202,South Africa,c10,OSB,88.6666666666667,""
+215,United Republic of Tanzania,c10,OSB,88.6666666666667,""
+217,Togo,c10,OSB,88.6666666666667,""
+219,Tonga,c10,OSB,88.6666666666667,""
+222,Tunisia,c10,OSB,88.6666666666667,""
+226,Uganda,c10,OSB,88.6666666666667,""
+233,Burkina Faso,c10,OSB,88.6666666666667,""
+238,Ethiopia,c10,OSB,88.6666666666667,""
+250,Democratic Republic of the Congo,c10,OSB,88.6666666666667,""
+251,Zambia,c10,OSB,88.6666666666667,""
+276,Sudan,c10,OSB,88.6666666666667,""
+277,South Sudan,c10,OSB,88.6666666666667,""
+1,Armenia,c10,OSB,90,""
+2,Afghanistan,c10,OSB,90,""
+13,Bahrain,c10,OSB,90,""
+16,Bangladesh,c10,OSB,90,""
+18,Bhutan,c10,OSB,90,""
+24,British Indian Ocean Territory,c10,OSB,90,""
+26,Brunei Darussalam,c10,OSB,90,""
+28,Myanmar,c10,OSB,90,""
+38,Sri Lanka,c10,OSB,90,""
 41,"China, mainland",c10,OSB,90,"FAO, ITTO and United Nations (2020)"
-52,Azerbaijan,c10,OSB,90,Own calculations
-73,Georgia,c10,OSB,90,Own calculations
-96,"China, Hong Kong SAR",c10,OSB,90,Own calculations
-100,India,c10,OSB,90,Own calculations
+52,Azerbaijan,c10,OSB,90,""
+73,Georgia,c10,OSB,90,""
+96,"China, Hong Kong SAR",c10,OSB,90,""
+100,India,c10,OSB,90,""
 101,Indonesia,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
-102,Iran (Islamic Republic of),c10,OSB,90,Own calculations
-103,Iraq,c10,OSB,90,Own calculations
-105,Israel,c10,OSB,90,Own calculations
-108,Kazakhstan,c10,OSB,90,Own calculations
-110,Japan,c10,OSB,90,Own calculations
-112,Jordan,c10,OSB,90,Own calculations
-113,Kyrgyzstan,c10,OSB,90,Own calculations
-115,Cambodia,c10,OSB,90,Own calculations
-116,Democratic People's Republic of Korea,c10,OSB,90,Own calculations
-117,Republic of Korea,c10,OSB,90,Own calculations
-118,Kuwait,c10,OSB,90,Own calculations
-120,Lao People's Democratic Republic,c10,OSB,90,Own calculations
-121,Lebanon,c10,OSB,90,Own calculations
-128,"China, Macao SAR",c10,OSB,90,Own calculations
+102,Iran (Islamic Republic of),c10,OSB,90,""
+103,Iraq,c10,OSB,90,""
+105,Israel,c10,OSB,90,""
+108,Kazakhstan,c10,OSB,90,""
+110,Japan,c10,OSB,90,""
+112,Jordan,c10,OSB,90,""
+113,Kyrgyzstan,c10,OSB,90,""
+115,Cambodia,c10,OSB,90,""
+116,Democratic People's Republic of Korea,c10,OSB,90,""
+117,Republic of Korea,c10,OSB,90,""
+118,Kuwait,c10,OSB,90,""
+120,Lao People's Democratic Republic,c10,OSB,90,""
+121,Lebanon,c10,OSB,90,""
+128,"China, Macao SAR",c10,OSB,90,""
 131,Malaysia,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
-132,Maldives,c10,OSB,90,Own calculations
-141,Mongolia,c10,OSB,90,Own calculations
-149,Nepal,c10,OSB,90,Own calculations
-164,Pacific Islands Trust Territory,c10,OSB,90,Own calculations
-165,Pakistan,c10,OSB,90,Own calculations
-171,Philippines,c10,OSB,90,Own calculations
-176,Timor-Leste,c10,OSB,90,Own calculations
-179,Qatar,c10,OSB,90,Own calculations
-194,Saudi Arabia,c10,OSB,90,Own calculations
-200,Singapore,c10,OSB,90,Own calculations
-208,Tajikistan,c10,OSB,90,Own calculations
-212,Syrian Arab Republic,c10,OSB,90,Own calculations
-213,Turkmenistan,c10,OSB,90,Own calculations
-214,"China, Taiwan Province of",c10,OSB,90,Own calculations
-216,Thailand,c10,OSB,90,Own calculations
-221,Oman,c10,OSB,90,Own calculations
-225,United Arab Emirates,c10,OSB,90,Own calculations
-228,USSR,c10,OSB,90,Own calculations
-235,Uzbekistan,c10,OSB,90,Own calculations
-237,Viet Nam,c10,OSB,90,Own calculations
-249,Yemen,c10,OSB,90,Own calculations
-299,Palestine,c10,OSB,90,Own calculations
-3,Albania,c10,OSB,86,Own calculations
-6,Andorra,c10,OSB,86,Own calculations
-11,Austria,c10,OSB,86,Own calculations
-15,Belgium-Luxembourg,c10,OSB,86,Own calculations
-27,Bulgaria,c10,OSB,86,Own calculations
-50,Cyprus,c10,OSB,86,Own calculations
-51,Czechoslovakia,c10,OSB,86,Own calculations
-54,Denmark,c10,OSB,86,Own calculations
-57,Belarus,c10,OSB,86,Own calculations
-63,Estonia,c10,OSB,86,Own calculations
-64,Faroe Islands,c10,OSB,86,Own calculations
-67,Finland,c10,OSB,86,Own calculations
+132,Maldives,c10,OSB,90,""
+141,Mongolia,c10,OSB,90,""
+149,Nepal,c10,OSB,90,""
+165,Pakistan,c10,OSB,90,""
+171,Philippines,c10,OSB,90,""
+176,Timor-Leste,c10,OSB,90,""
+179,Qatar,c10,OSB,90,""
+185,Russian Federation,c10,OSB,90,""
+194,Saudi Arabia,c10,OSB,90,""
+200,Singapore,c10,OSB,90,""
+208,Tajikistan,c10,OSB,90,""
+212,Syrian Arab Republic,c10,OSB,90,""
+213,Turkmenistan,c10,OSB,90,""
+216,Thailand,c10,OSB,90,""
+221,Oman,c10,OSB,90,""
+225,United Arab Emirates,c10,OSB,90,""
+235,Uzbekistan,c10,OSB,90,""
+237,Viet Nam,c10,OSB,90,""
+249,Yemen,c10,OSB,90,""
+299,Palestine,c10,OSB,90,""
+3,Albania,c10,OSB,86,""
+6,Andorra,c10,OSB,86,""
+11,Austria,c10,OSB,86,""
+15,Belgium-Luxembourg,c10,OSB,86,""
+27,Bulgaria,c10,OSB,86,""
+50,Cyprus,c10,OSB,86,""
+54,Denmark,c10,OSB,86,""
+57,Belarus,c10,OSB,86,""
+63,Estonia,c10,OSB,86,""
+67,Finland,c10,OSB,86,""
 68,France,c10,OSB,88,"FAO, ITTO and United Nations (2020)"
-79,Germany,c10,OSB,86,Own calculations
-80,Bosnia and Herzegovina,c10,OSB,86,Own calculations
-82,Gibraltar,c10,OSB,86,Own calculations
-84,Greece,c10,OSB,86,Own calculations
-85,Greenland,c10,OSB,86,Own calculations
-94,Holy See,c10,OSB,86,Own calculations
-97,Hungary,c10,OSB,86,Own calculations
-98,Croatia,c10,OSB,86,Own calculations
-99,Iceland,c10,OSB,86,Own calculations
+79,Germany,c10,OSB,86,""
+80,Bosnia and Herzegovina,c10,OSB,86,""
+82,Gibraltar,c10,OSB,86,""
+84,Greece,c10,OSB,86,""
+85,Greenland,c10,OSB,86,""
+97,Hungary,c10,OSB,86,""
+98,Croatia,c10,OSB,86,""
+99,Iceland,c10,OSB,86,""
 104,Ireland,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
-106,Italy,c10,OSB,86,Own calculations
-119,Latvia,c10,OSB,86,Own calculations
-125,Liechtenstein,c10,OSB,86,Own calculations
-126,Lithuania,c10,OSB,86,Own calculations
-134,Malta,c10,OSB,86,Own calculations
-146,Republic of Moldova,c10,OSB,86,Own calculations
-150,Netherlands,c10,OSB,86,Own calculations
-154,North Macedonia,c10,OSB,86,Own calculations
-162,Norway,c10,OSB,86,Own calculations
-167,Czechia,c10,OSB,86,Own calculations
+106,Italy,c10,OSB,86,""
+119,Latvia,c10,OSB,86,""
+126,Lithuania,c10,OSB,86,""
+134,Malta,c10,OSB,86,""
+146,Republic of Moldova,c10,OSB,86,""
+150,Netherlands,c10,OSB,86,""
+154,North Macedonia,c10,OSB,86,""
+162,Norway,c10,OSB,86,""
+167,Czechia,c10,OSB,86,""
 173,Poland,c10,OSB,80,"FAO, ITTO and United Nations (2020)"
-174,Portugal,c10,OSB,86,Own calculations
-183,Romania,c10,OSB,86,Own calculations
-185,Russian Federation,c10,OSB,86,Own calculations
-186,Serbia and Montenegro,c10,OSB,86,Own calculations
-192,San Marino,c10,OSB,86,Own calculations
-198,Slovenia,c10,OSB,86,Own calculations
-199,Slovakia,c10,OSB,86,Own calculations
-203,Spain,c10,OSB,86,Own calculations
-210,Sweden,c10,OSB,86,Own calculations
-211,Switzerland,c10,OSB,86,Own calculations
-223,Turkey,c10,OSB,86,Own calculations
-229,United Kingdom,c10,OSB,86,Own calculations
-230,Ukraine,c10,OSB,86,Own calculations
-248,Yugoslav SFR,c10,OSB,86,Own calculations
-255,Belgium,c10,OSB,86,Own calculations
-256,Luxembourg,c10,OSB,86,Own calculations
-272,Serbia,c10,OSB,86,Own calculations
-273,Montenegro,c10,OSB,86,Own calculations
-8,Antigua and Barbuda,c10,OSB,88.6666666666667,Own calculations
-9,Argentina,c10,OSB,88.6666666666667,Own calculations
-12,Bahamas,c10,OSB,88.6666666666667,Own calculations
-14,Barbados,c10,OSB,88.6666666666667,Own calculations
-17,Bermuda,c10,OSB,88.6666666666667,Own calculations
-19,Bolivia (Plurinational State of),c10,OSB,88.6666666666667,Own calculations
-21,Brazil,c10,OSB,88.6666666666667,Own calculations
-22,Aruba,c10,OSB,88.6666666666667,Own calculations
-23,Belize,c10,OSB,88.6666666666667,Own calculations
-36,Cayman Islands,c10,OSB,88.6666666666667,Own calculations
-40,Chile,c10,OSB,88.6666666666667,Own calculations
-44,Colombia,c10,OSB,88.6666666666667,Own calculations
-48,Costa Rica,c10,OSB,88.6666666666667,Own calculations
-49,Cuba,c10,OSB,88.6666666666667,Own calculations
-55,Dominica,c10,OSB,88.6666666666667,Own calculations
-56,Dominican Republic,c10,OSB,88.6666666666667,Own calculations
-58,Ecuador,c10,OSB,88.6666666666667,Own calculations
-60,El Salvador,c10,OSB,88.6666666666667,Own calculations
-65,Falkland Islands (Malvinas),c10,OSB,88.6666666666667,Own calculations
-69,French Guyana,c10,OSB,88.6666666666667,Own calculations
-86,Grenada,c10,OSB,88.6666666666667,Own calculations
-87,Guadeloupe,c10,OSB,88.6666666666667,Own calculations
-89,Guatemala,c10,OSB,88.6666666666667,Own calculations
-91,Guyana,c10,OSB,88.6666666666667,Own calculations
-93,Haiti,c10,OSB,88.6666666666667,Own calculations
-95,Honduras,c10,OSB,88.6666666666667,Own calculations
-109,Jamaica,c10,OSB,88.6666666666667,Own calculations
-135,Martinique,c10,OSB,88.6666666666667,Own calculations
-138,Mexico,c10,OSB,88.6666666666667,Own calculations
-142,Montserrat,c10,OSB,88.6666666666667,Own calculations
-151,Netherlands Antilles,c10,OSB,88.6666666666667,Own calculations
-157,Nicaragua,c10,OSB,88.6666666666667,Own calculations
-166,Panama,c10,OSB,88.6666666666667,Own calculations
-169,Paraguay,c10,OSB,88.6666666666667,Own calculations
-170,Peru,c10,OSB,88.6666666666667,Own calculations
-188,Saint Kitts and Nevis,c10,OSB,88.6666666666667,Own calculations
-189,Saint Lucia,c10,OSB,88.6666666666667,Own calculations
-191,Saint Vincent and the Grenadines,c10,OSB,88.6666666666667,Own calculations
-207,Suriname,c10,OSB,88.6666666666667,Own calculations
-220,Trinidad and Tobago,c10,OSB,88.6666666666667,Own calculations
-224,Turks and Caicos Islands,c10,OSB,88.6666666666667,Own calculations
-234,Uruguay,c10,OSB,88.6666666666667,Own calculations
-236,Venezuela (Bolivarian Republic of),c10,OSB,88.6666666666667,Own calculations
-239,British Virgin Islands,c10,OSB,88.6666666666667,Own calculations
-258,Anguilla,c10,OSB,88.6666666666667,Own calculations
-279,Curaçao,c10,OSB,88.6666666666667,Own calculations
-281,Saint-Martin (French Part),c10,OSB,88.6666666666667,Own calculations
-33,Canada,c10,OSB,90,Own calculations
-190,Saint Pierre and Miquelon,c10,OSB,90,Own calculations
+174,Portugal,c10,OSB,86,""
+183,Romania,c10,OSB,86,""
+186,Serbia and Montenegro,c10,OSB,86,""
+192,San Marino,c10,OSB,86,""
+198,Slovenia,c10,OSB,86,""
+199,Slovakia,c10,OSB,86,""
+203,Spain,c10,OSB,86,""
+210,Sweden,c10,OSB,86,""
+211,Switzerland,c10,OSB,86,""
+223,Turkey,c10,OSB,86,""
+229,United Kingdom,c10,OSB,86,""
+230,Ukraine,c10,OSB,86,""
+255,Belgium,c10,OSB,86,""
+256,Luxembourg,c10,OSB,86,""
+272,Serbia,c10,OSB,86,""
+273,Montenegro,c10,OSB,86,""
+9,Argentina,c10,OSB,88.6666666666667,""
+12,Bahamas,c10,OSB,88.6666666666667,""
+14,Barbados,c10,OSB,88.6666666666667,""
+17,Bermuda,c10,OSB,88.6666666666667,""
+19,Bolivia (Plurinational State of),c10,OSB,88.6666666666667,""
+21,Brazil,c10,OSB,88.6666666666667,""
+22,Aruba,c10,OSB,88.6666666666667,""
+23,Belize,c10,OSB,88.6666666666667,""
+36,Cayman Islands,c10,OSB,88.6666666666667,""
+40,Chile,c10,OSB,88.6666666666667,""
+44,Colombia,c10,OSB,88.6666666666667,""
+48,Costa Rica,c10,OSB,88.6666666666667,""
+49,Cuba,c10,OSB,88.6666666666667,""
+55,Dominica,c10,OSB,88.6666666666667,""
+56,Dominican Republic,c10,OSB,88.6666666666667,""
+58,Ecuador,c10,OSB,88.6666666666667,""
+60,El Salvador,c10,OSB,88.6666666666667,""
+65,Falkland Islands (Malvinas),c10,OSB,88.6666666666667,""
+86,Grenada,c10,OSB,88.6666666666667,""
+89,Guatemala,c10,OSB,88.6666666666667,""
+91,Guyana,c10,OSB,88.6666666666667,""
+93,Haiti,c10,OSB,88.6666666666667,""
+95,Honduras,c10,OSB,88.6666666666667,""
+109,Jamaica,c10,OSB,88.6666666666667,""
+138,Mexico,c10,OSB,88.6666666666667,""
+142,Montserrat,c10,OSB,88.6666666666667,""
+151,Netherlands Antilles,c10,OSB,88.6666666666667,""
+157,Nicaragua,c10,OSB,88.6666666666667,""
+166,Panama,c10,OSB,88.6666666666667,""
+169,Paraguay,c10,OSB,88.6666666666667,""
+170,Peru,c10,OSB,88.6666666666667,""
+188,Saint Kitts and Nevis,c10,OSB,88.6666666666667,""
+189,Saint Lucia,c10,OSB,88.6666666666667,""
+191,Saint Vincent and the Grenadines,c10,OSB,88.6666666666667,""
+207,Suriname,c10,OSB,88.6666666666667,""
+220,Trinidad and Tobago,c10,OSB,88.6666666666667,""
+224,Turks and Caicos Islands,c10,OSB,88.6666666666667,""
+234,Uruguay,c10,OSB,88.6666666666667,""
+236,Venezuela (Bolivarian Republic of),c10,OSB,88.6666666666667,""
+239,British Virgin Islands,c10,OSB,88.6666666666667,""
+258,Anguilla,c10,OSB,88.6666666666667,""
+279,Curaçao,c10,OSB,88.6666666666667,""
+33,Canada,c10,OSB,90,""
+190,Saint Pierre and Miquelon,c10,OSB,90,""
 231,United States of America,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
-5,American Samoa,c10,OSB,88.6666666666667,Own calculations
-10,Australia,c10,OSB,88.6666666666667,Own calculations
-25,Solomon Islands,c10,OSB,88.6666666666667,Own calculations
-42,Christmas Island,c10,OSB,88.6666666666667,Own calculations
-43,Cocos (Keeling) Islands,c10,OSB,88.6666666666667,Own calculations
-47,Cook Islands,c10,OSB,88.6666666666667,Own calculations
-66,Fiji,c10,OSB,88.6666666666667,Own calculations
-70,French Polynesia,c10,OSB,88.6666666666667,Own calculations
-71,French Southern and Antarctic Territories,c10,OSB,88.6666666666667,Own calculations
-83,Kiribati,c10,OSB,88.6666666666667,Own calculations
-88,Guam,c10,OSB,88.6666666666667,Own calculations
-127,Marshall Islands,c10,OSB,88.6666666666667,Own calculations
-145,Micronesia (Federated States of),c10,OSB,88.6666666666667,Own calculations
-148,Nauru,c10,OSB,88.6666666666667,Own calculations
-153,New Caledonia,c10,OSB,88.6666666666667,Own calculations
-155,Vanuatu,c10,OSB,88.6666666666667,Own calculations
-156,New Zealand,c10,OSB,88.6666666666667,Own calculations
-160,Niue,c10,OSB,88.6666666666667,Own calculations
-161,Norfolk Island,c10,OSB,88.6666666666667,Own calculations
-163,Northern Mariana Islands,c10,OSB,88.6666666666667,Own calculations
-168,Papua New Guinea,c10,OSB,88.6666666666667,Own calculations
-172,Pitcairn Islands,c10,OSB,88.6666666666667,Own calculations
-180,Palau,c10,OSB,88.6666666666667,Own calculations
-218,Tokelau,c10,OSB,88.6666666666667,Own calculations
-227,Tuvalu,c10,OSB,88.6666666666667,Own calculations
-242,Wake Island,c10,OSB,88.6666666666667,Own calculations
-243,Wallis and Futuna Islands,c10,OSB,88.6666666666667,Own calculations
-244,Samoa,c10,OSB,88.6666666666667,Own calculations
-999,RoW,c10,OSB,88.6666666666667,Own calculations
-252,Unspecified Area,c10,OSB,88.6666666666667,Own calculations
-254,Others (adjustment),c10,OSB,88.6666666666667,Own calculations
+10,Australia,c10,OSB,88.6666666666667,""
+25,Solomon Islands,c10,OSB,88.6666666666667,""
+42,Christmas Island,c10,OSB,88.6666666666667,""
+43,Cocos (Keeling) Islands,c10,OSB,88.6666666666667,""
+47,Cook Islands,c10,OSB,88.6666666666667,""
+66,Fiji,c10,OSB,88.6666666666667,""
+70,French Polynesia,c10,OSB,88.6666666666667,""
+71,French Southern and Antarctic Territories,c10,OSB,88.6666666666667,""
+83,Kiribati,c10,OSB,88.6666666666667,""
+88,Guam,c10,OSB,88.6666666666667,""
+127,Marshall Islands,c10,OSB,88.6666666666667,""
+145,Micronesia (Federated States of),c10,OSB,88.6666666666667,""
+148,Nauru,c10,OSB,88.6666666666667,""
+153,New Caledonia,c10,OSB,88.6666666666667,""
+155,Vanuatu,c10,OSB,88.6666666666667,""
+156,New Zealand,c10,OSB,88.6666666666667,""
+160,Niue,c10,OSB,88.6666666666667,""
+161,Norfolk Island,c10,OSB,88.6666666666667,""
+163,Northern Mariana Islands,c10,OSB,88.6666666666667,""
+168,Papua New Guinea,c10,OSB,88.6666666666667,""
+172,Pitcairn Islands,c10,OSB,88.6666666666667,""
+180,Palau,c10,OSB,88.6666666666667,""
+218,Tokelau,c10,OSB,88.6666666666667,""
+227,Tuvalu,c10,OSB,88.6666666666667,""
+243,Wallis and Futuna Islands,c10,OSB,88.6666666666667,""
+244,Samoa,c10,OSB,88.6666666666667,""
+999,RoW,c10,OSB,88.6666666666667,""
