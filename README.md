@@ -58,12 +58,13 @@ Scripts are saved in folder "R". This is the order in which scripts should be ru
 - `10_mrio.R` for building multi-regional input-output tables
 - `11_leontief_inverse.R` for applying Leontief inverse (footprint)
 
+- `12_extensions.R` for building the environmental extensions table
 - `13_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
 
 The following scripts should be ignored for now (work in progress):
 - `01_tidy_iea.R`
 - `06_carbon_conversion.R`
-- `12_extensions.R`
+
 
 ## Acknowledgement
 This project gratefully acknowledges financial support from Austria Science Fund (FWF) as part of the [MF-Globe](https://www.wu.ac.at/mfglobe) project and the ERC as part of the [FINEPRINT](https://www.fineprint.global/) project.
