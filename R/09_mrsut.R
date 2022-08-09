@@ -11,7 +11,7 @@ use <- readRDS("data/use_final.rds")
 use_fd <- readRDS("data/use_fd_final.rds")
 
 years <- seq(1997, 2017)
-areas <- sort(regions$area_code[regions$baci==T])
+areas <- sort(regions$area_code[regions$forbio==T])
 processes <- sort(unique(sup$proc_code))
 commodities <- sort(unique(sup$com_code))
 

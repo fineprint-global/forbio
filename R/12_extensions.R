@@ -7,14 +7,17 @@ source("R/01_tidy_functions.R")
 processes <- fread("inst/processes.csv")
 cf_carbon <- fread("inst/cf_carbon_tidy.csv")
 years <- 1997:2017
+regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
 
 
 # Create environmental extensions "env_ext" table in carbon units -------------------------------------
 
 sup_reported <- readRDS("data/sup_reported.rds")
-sup_bal <- readRDS("data/sup_bal.rds")
-sup <- readRDS("data/sup.rds")
+# sup_bal <- readRDS("data/sup_bal.rds")
+# sup <- readRDS("data/sup.rds")
+sup_bal <- readRDS("data/sup_bal_final.rds")
+sup <- readRDS("data/sup_final.rds")
 
 
 # Create environmental extensions table
@@ -42,7 +45,7 @@ overreported <- overreported %>%
   summarize(production = na_sum(production))
 overreported <- as.data.table(overreported)
 
-# Allocate overreports in env_ext
+# Allocate overreported flows in env_ext
 env_ext <- merge(env_ext, overreported[, .(area_code, area, year, proc_code, process, production)], 
                  by = c("area_code", "area", "year", "proc_code", "process"),
                  all = T)
@@ -51,44 +54,38 @@ env_ext[, `:=`(production = NULL)]
 
 rm(overreported)
 
-# Aggregate gaps supplied by pxy (in sup_bal)
-gap <- sup_bal[proc_code == "pxy"]
-gap <- merge(gap, cf_carbon[, .(area_code, area, com_code, item, cf)],
-             by = c("area_code", "area", "com_code", "item"))
-gap[, `:=`(production = production * cf)]
-gap[, `:=`(cf = NULL)]
-gap <- gap %>%
-  group_by(area_code, area, year, proc_code, process) %>%
-  summarize(production = na_sum(production))
-gap <- as.data.table(gap)
-
-# Allocate pxy from sup_bal to "Unknown source"
-env_ext <- merge(env_ext, gap[, .(area_code, area, year, proc_code, process, production)],
-                 by = c("area_code", "area", "year", "proc_code", "process"),
-                 all = T)
-env_ext <- env_ext[origin == "Unknown source", value := production]
-env_ext[, `:=`(production = NULL)]
-env_ext <- env_ext[!(year %nin% years), ]
-
-rm(cf, cf_carbon, origin, gap, sup_bal_prod, shares, sup_structure)
-
-
-# Store results 
-
-saveRDS(env_ext, "data/env_ext.rds")
+# # Aggregate gaps supplied by pxy (in sup_bal)
+# gap <- sup_bal[proc_code == "pxy"]
+# gap <- merge(gap, cf_carbon[, .(area_code, area, com_code, item, cf)],
+#              by = c("area_code", "area", "com_code", "item"))
+# gap[, `:=`(production = production * cf)]
+# gap[, `:=`(cf = NULL)]
+# gap <- gap %>%
+#   group_by(area_code, area, year, proc_code, process) %>%
+#   summarize(production = na_sum(production))
+# gap <- as.data.table(gap)
+# 
+# # Allocate pxy from sup_bal to "Unknown source"
+# env_ext <- merge(env_ext, gap[, .(area_code, area, year, proc_code, process, production)],
+#                  by = c("area_code", "area", "year", "proc_code", "process"),
+#                  all = T)
+# env_ext <- env_ext[origin == "Unknown source", value := production]
+# env_ext[, `:=`(production = NULL)]
+# env_ext <- env_ext[!(year %nin% years), ]
+# 
+# rm(cf, cf_carbon, origin, gap, sup_bal_prod, shares, sup_structure)
+# 
+# 
+# # Store results 
+# 
+# saveRDS(env_ext, "data/env_ext.rds")
 
 
 # Allocate figures from use ------------------------------------------
 
-# Read files
-sup_bal <- readRDS("data/sup_bal_final.rds")
-sup <- readRDS("data/sup_final.rds")
-
-cf_carbon <- fread("inst/cf_carbon_tidy.csv")
-
-
 # Allocate pxy (use gaps) to "Unknown source"
-gap <- merge(sup_bal_proc, cf_carbon[, .(area_code, area, com_code, item, cf)],
+sup_bal <- sup_bal[proc_code == "pxy"]
+gap <- merge(sup_bal, cf_carbon[, .(area_code, area, com_code, item, cf)],
              by = c("area_code", "area", "com_code", "item"))
 gap[, `:=`(production = production * cf)]
 gap[, `:=`(cf = NULL)]
@@ -102,6 +99,7 @@ env_ext <- merge(env_ext, gap[, .(area_code, area, year, proc_code, process, pro
                  all = T)
 env_ext <- env_ext[origin == "Unknown source", value := na_sum(value, production)]
 env_ext[, `:=`(production = NULL)]
+
 
 # Allocate primary processes to "Nature"
 nat <- sup[proc_code %in% c("p01", "p02", "p03", "p11c")]
@@ -137,10 +135,14 @@ env_ext <- merge(env_ext, socioeco[, .(area_code, area, year, proc_code, process
 env_ext <- env_ext[origin == "Socioeconomy", value := production]
 env_ext[, `:=`(production = NULL)]
 
-env_ext[, value := round(value)]
+env_ext[, value := round(value, 2)]
+env_ext <- env_ext[year %in% years]
 
-rm(gap, nat, socioeco, source_use)
+rm(cf_carbon, gap, nat, socioeco, sup, sup_bal, sup_reported)
+
+
+# Store 
 
 saveRDS(env_ext, "data/env_ext_final.rds")
 
-saveRDS(E, file="/mnt/nfs_fineprint/tmp/forbio/E.rds")
+saveRDS(env_ext, file="/mnt/nfs_fineprint/tmp/forbio/E.rds")
