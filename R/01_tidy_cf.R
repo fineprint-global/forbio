@@ -667,7 +667,7 @@ rm(cf_missing, cf_osb, cf_postconwood, cf_use_prep)
 
 # CF CARBON -------------------------------------------------------------------------------------------------------------
 
-cat("\nBuild CF carbon based on cf_pdensity, cf_wdensity, cf_shipping_weight and other values.\n")
+cat("\nBuild CF carbon based on cf_pdensity, cf_wdensity, cf_shipping_weight and other factors.\n")
 
 # Read main file
 cf_raw <- fread("inst/cf_raw.csv")
