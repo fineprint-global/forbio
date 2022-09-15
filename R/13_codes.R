@@ -3,6 +3,7 @@ library(tidyverse)
 
 regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
+regions <- regions[order(regions$area_code),]
 items <- fread("inst/products.csv")
 items <- items[-c(10), ]
 processes <- fread("inst/processes.csv")
@@ -29,4 +30,4 @@ fwrite(io_codes, file="/mnt/nfs_fineprint/tmp/forbio/io_codes.csv")
 fwrite(su_codes, file="/mnt/nfs_fineprint/tmp/forbio/su_codes.csv")
 fwrite(items, file="/mnt/nfs_fineprint/tmp/forbio/items.csv")
 fwrite(processes, file="/mnt/nfs_fineprint/tmp/forbio/processes.csv")
-fwrite(regions[forbio==TRUE, .(area_code,area,iso3c,continent,baci_code)], file="/mnt/nfs_fineprint/tmp/forbio/regions.csv")
+fwrite(regions[, .(area_code,area,iso3c,continent,baci_code)], file="/mnt/nfs_fineprint/tmp/forbio/regions.csv")
