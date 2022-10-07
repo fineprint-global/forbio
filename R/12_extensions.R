@@ -143,6 +143,4 @@ rm(cf_carbon, gap, nat, socioeco, sup, sup_bal, sup_reported)
 
 # Store 
 
-saveRDS(env_ext, "data/env_ext_final.rds")
-
 saveRDS(env_ext, file="/mnt/nfs_fineprint/tmp/forbio/E.rds")

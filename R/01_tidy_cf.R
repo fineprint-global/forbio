@@ -1318,7 +1318,7 @@ cf_carbon_prep <- cf_carbon_prep[order(cf_carbon_prep$com_code, cf_carbon_prep$a
 rm(cf_wbp, wbp_wood)
 
 
-cat("\nStep 9: Build wood basic density of sawnwood C, sawnwood NC, veneer and plywood based on their shippingweight.\n")
+cat("\nStep 9: Build wood basic density of sawnwood C, sawnwood NC, veneer and plywood based on their shipping weight.\n")
 
 # Build structure to calculate wbd
 wbd <- cf_carbon_prep[com_code %in% c("c04", "c05", "c06", "c07")]
