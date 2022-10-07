@@ -1,7 +1,7 @@
 # The Forestry Biomass Input-Output database
 
 FORBIO provides a set of multi-regional physical supply-use and input-output tables covering the global forestry sector. The work is based on mostly freely available data from FAOSTAT and BACI.
-FORBIO currently covers 219 countries/territories + 1 RoW, 20 processes and 24 commodities for 1997-2017.
+FORBIO currently covers 219 countries/territories + 1 RoW, 20 processes and 23 commodities for the time period 1997-2017.
 
 This repository provides all scripts and auxiliary data used to generate the beta version of the FORBIO database.
 The documentation is work in progress.
@@ -59,11 +59,11 @@ Scripts are saved in folder "R". This is the order in which scripts should be ru
 - `11_leontief_inverse.R` for applying Leontief inverse (footprint)
 
 - `12_extensions.R` for building the environmental extensions table
-- `13_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
+- `14_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
 
 The following scripts should be ignored for now (work in progress):
 - `01_tidy_iea.R`
-- `06_carbon_conversion.R`
+- `13_carbon_conversion.R`
 
 
 ## Acknowledgement
