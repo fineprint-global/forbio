@@ -7,27 +7,23 @@ p07;Plywood production;c01;Industrial roundwood, coniferous;1;cf_cnc
 p07;Plywood production;c02;Industrial roundwood, non-coniferous;1;cf_cnc
 p08;Fibreboard production;c01;Industrial roundwood, coniferous;0.05;cf_board
 p08;Fibreboard production;c02;Industrial roundwood, non-coniferous;0.05;cf_board
-p08;Fibreboard production;c17;Wood chips and particles;0.425;cf_board
-p08;Fibreboard production;c18;Wood residues;0.425;cf_board
+p08;Fibreboard production;c17;Wood chips and particles;0.475;cf_board
+p08;Fibreboard production;c18;Wood residues;0.475;cf_board
 p09;Particle board production;c01;Industrial roundwood, coniferous;0.05;cf_board
 p09;Particle board production;c02;Industrial roundwood, non-coniferous;0.05;cf_board
-p09;Particle board production;c17;Wood chips and particles;0.425;cf_board
-p09;Particle board production;c18;Wood residues;0.425;cf_board
+p09;Particle board production;c17;Wood chips and particles;0.475;cf_board
+p09;Particle board production;c18;Wood residues;0.475;cf_board
 p09;Particle board production;c19;Post-consumer wood;1;cf_board
 p10;OSB production;c01;Industrial roundwood, coniferous;1;cf_cnc
 p10;OSB production;c02;Industrial roundwood, non-coniferous;1;cf_cnc
 p11a;Chemical pulp production;c01;Industrial roundwood, coniferous;0.666666667;cf_pulp
 p11a;Chemical pulp production;c02;Industrial roundwood, non-coniferous;0.666666667;cf_pulp
 p11a;Chemical pulp production;c17;Wood chips and particles;0.333333333;cf_pulp
-p11a;Chemical pulp production;c18;Wood residues;0;cf_pulp
 p11b;Mechanical and semi-chemical pulp production;c01;Industrial roundwood, coniferous;0.666666667;cf_pulp
-p11b;Mechanical and semi-chemical pulp production;c02;Industrial roundwood, non-coniferous;0.666666667;cf_pulp
 p11b;Mechanical and semi-chemical pulp production;c17;Wood chips and particles;0.333333333;cf_pulp
-p11b;Mechanical and semi-chemical pulp production;c18;Wood residues;0;cf_pulp
 p11d;Dissolving pulp production;c01;Industrial roundwood, coniferous;0.666666667;cf_pulp
 p11d;Dissolving pulp production;c02;Industrial roundwood, non-coniferous;0.666666667;cf_pulp
 p11d;Dissolving pulp production;c17;Wood chips and particles;0.333333333;cf_pulp
-p11d;Dissolving pulp production;c18;Wood residues;0;cf_pulp
 p13;Recovered pulp production;c12;Recovered paper;1;cf
 p14;Paper and paperboard production;c11a;Chemical wood pulp;1;100%
 p14;Paper and paperboard production;c11b;Mechanical and semi-chemical wood pulp;1;100%

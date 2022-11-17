@@ -27,7 +27,7 @@ data2 <- data2[, list(production = sum(production, na.rm = TRUE)), by = c("area_
 data2[, `:=`(item = "Black liquor", item_code = 9999, imports = 0, exports = 0, production = production * 1.75)]
 # Merge two lists
 data <- merge(data1, data2, by = c("area_code", "area", "year", "unit", "item", "item_code", "imports", "exports"))
-data <- data[,`:=`(production = production.x + production.y)]
+data <- data[,`:=`(production = na_sum(production.x, production.y))]
 data <- data[,`:=`(production.x = NULL, production.y = NULL)]
 
 fore <- rbind(fore[!grepl("sulphate", item)], data)
