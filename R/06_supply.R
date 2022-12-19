@@ -30,9 +30,25 @@ sup <- merge(
   sup_structure[com_code %in% unique(cbs$com_code)],
   by = c("com_code", "item"), all = TRUE, allow.cartesian = TRUE)
 
+# Downscale double-counted black liquor production ---------------------------------------------
+cat("Calculate supply shares of black liquor for multi-output processes.\n")
 
-# Downscale double-counted production -----------------------------------------
-cat("Calculate supply shares for multi-output processes.\n")
+# calculate black liquor from dissolving pulp production
+data_p11d <- sup[proc_code == "p11d" & com_code == "c11d"]
+data_p11d[, `:=`(com_code = "c20", item = "Black liquor", production = production * 1.75)]
+
+# calculate black liquor from chem. wood pulp production
+data_p11a <- sup[proc_code == "p11a" & com_code == "c20"]
+
+data_p11a <- merge(data_p11a, data_p11d[, .(production, area_code, year)], by = c("area_code", "year"))
+data_p11a[, `:=`(production.x = na_sum(production.x, - production.y))]
+
+data_p11a[, `:=`(production.y = NULL)]
+data_p11a <- data_p11a %>%
+  rename(production = production.x)
+
+# Downscale double-counted chips and residues production -----------------------------------------
+cat("Calculate supply shares of chips and residues for multi-output processes.\n")
 
 shares <- merge(shares, cbs[, .(area_code, year, com_code, production)],
   by = c("area_code", "com_code"), allow.cartesian = TRUE)

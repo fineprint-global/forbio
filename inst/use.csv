@@ -1,6 +1,6 @@
 proc_code;process;com_code;item;share;type
-p04;Sawnmill industry, coniferous;c01;Industrial roundwood, coniferous;1;cf
-p05;Sawnmill industry, non-coniferous;c02;Industrial roundwood, non-coniferous;1;cf
+p04;Sawmill industry, coniferous;c01;Industrial roundwood, coniferous;1;cf
+p05;Sawmill industry, non-coniferous;c02;Industrial roundwood, non-coniferous;1;cf
 p06;Veneer production;c01;Industrial roundwood, coniferous;1;cf_cnc
 p06;Veneer production;c02;Industrial roundwood, non-coniferous;1;cf_cnc
 p07;Plywood production;c01;Industrial roundwood, coniferous;1;cf_cnc

@@ -2,12 +2,12 @@ proc_code;process;com_code;item;type
 p01;Industrial roundwood production, coniferous;c01;Industrial roundwood, coniferous;100%
 p02;Industrial roundwood production, non-coniferous;c02;Industrial roundwood, non-coniferous;100%
 p03;Wood fuel production;c03;Wood fuel;100%
-p04;Sawnmill industry, coniferous;c04;Sawnwood, coniferous;100%
-p04;Sawnmill industry, coniferous;c17;Wood chips and particles;cf
-p04;Sawnmill industry, coniferous;c18;Wood residues;cf
-p05;Sawnmill industry, non-coniferous;c05;Sawnwood, non-coniferous all;100%
-p05;Sawnmill industry, non-coniferous all;c17;Wood chips and particles;cf
-p05;Sawnmill industry, non-coniferous all;c18;Wood residues;cf
+p04;Sawmill industry, coniferous;c04;Sawnwood, coniferous;100%
+p04;Sawmill industry, coniferous;c17;Wood chips and particles;cf
+p04;Sawmill industry, coniferous;c18;Wood residues;cf
+p05;Sawmill industry, non-coniferous;c05;Sawnwood, non-coniferous all;100%
+p05;Sawmill industry, non-coniferous all;c17;Wood chips and particles;cf
+p05;Sawmill industry, non-coniferous all;c18;Wood residues;cf
 p06;Veneer production;c06;Veneer sheets;100%
 p06;Veneer production;c17;Wood chips and particles;cf
 p06;Veneer production;c18;Wood residues;cf

@@ -26,9 +26,10 @@ data2 <- data2[, list(production = sum(production, na.rm = TRUE)), by = c("area_
 # 1.75 tonnes of 'black liquor solids' per dissolving wood pulp (based on Clay 2008)
 data2[, `:=`(item = "Black liquor", item_code = 9999, imports = 0, exports = 0, production = production * 1.75)]
 # Merge two lists
-data <- merge(data1, data2, by = c("area_code", "area", "year", "unit", "item", "item_code", "imports", "exports"))
+data <- merge(data1, data2, by = c("area_code", "area", "year", "unit", "item", "item_code", "imports", "exports"), all = TRUE)
 data <- data[,`:=`(production = na_sum(production.x, production.y))]
 data <- data[,`:=`(production.x = NULL, production.y = NULL)]
+# data <- merge(data, regions[,.(area_code,forbio)], by="area_code")
 
 fore <- rbind(fore[!grepl("sulphate", item)], data)
 fore[, `:=`(com_code = items$com_code[match(fore$item_code, items$item_code)],
