@@ -41,30 +41,29 @@ Scripts are saved in folder "R". This is the order in which scripts should be ru
 - `00_prep_trade.R` for FAOSTAT Forestry Trade and BACI data preparation
 
 - `01_tidy_cf.R` for tidying forestry conversion factors 
-- `01_tidy_fao.R` for tidying FAOSTAT Production and Trade data (from now on CBS) 
+- `01_tidy_fao.R` for tidying FAOSTAT Production and Trade data (from now on FBS) 
 - `01_tidy_functions.R` for tidying functions
 - `01_tidy_trade.R` for tidying FAOSTAT Forestry Trade Flows and BACI data (from now on BTD) 
 
-- `02_build_btd.R` for building BTD (biletaral trade data)
-- `03_build_cbs.R` for building CBS (commodity balance sheets)
+- `02_build_btd.R` for building BTD (bilateral trade data)
+- `03_build_fbs.R` for building FBS (forestry balance sheets)
 - `04_estimate_btd.R` for building own estimations of BTD 
 - `05_balance_btd.R` for balancing final BTD
 
-- `06_supply.R` for building national supply tables including balancing CBS
-- `07_re-exports.R` for calculating re-exports
-- `08_use.R` for building national use tables including balancing CBS
+- `06_supply.R` for building national supply tables including balancing FBS
+- `07_use.R` for building national use tables including balancing FBS
 
+- `08_re-exports.R` for calculating re-exports
 - `09_mrsut.R` for trade-linking of national supply and use tables
 - `10_mrio.R` for building multi-regional input-output tables
 - `11_leontief_inverse.R` for applying Leontief inverse (footprint)
 
 - `12_extensions.R` for building the environmental extensions table
-- `14_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
+- `13_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
 
 The following scripts should be ignored for now (work in progress):
 - `01_tidy_iea.R`
-- `13_carbon_conversion.R`
 
 
 ## Acknowledgement
-This project gratefully acknowledges financial support from Austria Science Fund (FWF) as part of the [MF-Globe](https://www.wu.ac.at/mfglobe) project and the ERC as part of the [FINEPRINT](https://www.fineprint.global/) project.
+This project gratefully acknowledges financial support from Austria Science Fund (FWF) as part of the [MF-Globe](https://www.wu.ac.at/mfglobe) project, the ERC as part of the [FINEPRINT](https://www.fineprint.global/) project and the European Union’s Horizon Europe research and innovation programme under grant agreement No. 101059379 as part of the [BAMBOO] (https://bamboo-horizon.eu/index.html) project
