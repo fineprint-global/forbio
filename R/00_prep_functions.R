@@ -96,11 +96,15 @@ fa_extract <- function(
   if(stack) {
     if(v) cat("Stacking CSV files via data.table::rbindlist()\n")
     rds <- data.table::rbindlist(rds)
-  } 
+    saveRDS(rds, paste0(path_out, paste(name, collapse = "+"), ".rds"))
+  } else {
+    for(i in seq_along(csv)) {
+      saveRDS(rds[[i]], paste0(path_out,name[i], ".rds"))
+    }
+  }
 
   if(rm) file.remove(csv)
 
-  rds
 }
 
 

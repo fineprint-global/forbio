@@ -97,7 +97,7 @@ fore_prod[unit == "1000 US$", `:=`(value = value * 1000, unit = "usd")]
 
 fore_prod[, imex := factor(gsub("^(Import|Export) (.*)$", "\\1", element))]
 
-# Get this in the format of CBS
+# Get this in the format of FBS (Forestry Balance Sheet)
 fore_prod <- data.table::dcast(fore_prod[unit != "usd"],
   area_code + area + item_code + item + year + unit ~ imex, value.var = "value")
 fore_prod <- dt_rename(fore_prod, rename, drop = FALSE)
@@ -112,6 +112,9 @@ fore_trad <- readRDS("input/fore_trad.rds")
 items_trade <- fread("inst/items_trade.csv")
 
 fore_trad <- dt_rename(fore_trad, rename)
+
+# remove 252 Unspecified Area and 254 Others (adjustment)
+fore_trad <- fore_trad[!partner_code %in% c(252,254),]
 
 # Country / Area adjustments
 for(col in c("reporter_code", "partner_code")) {

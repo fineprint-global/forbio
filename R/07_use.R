@@ -10,10 +10,10 @@ items <- fread("inst/products.csv")
 items <- items[-c(10), ]
 years <- 1997:2017
 
-cbs <- readRDS("data/cbs_bal.rds")
-cbs[, processing := dom_supply]
+fbs <- readRDS("data/fbs_bal.rds")
+fbs[, processing := dom_supply]
 sup <- readRDS("data/sup.rds")
-use_items <- fread("inst/use.csv")
+feedstock <- fread("inst/use.csv")
 source_use <- fread("inst/source_use.csv")
 
 
@@ -21,24 +21,21 @@ source_use <- fread("inst/source_use.csv")
 
 # Create long use table
 use <- data.table(expand.grid(area_code = c(regions$area_code, 999), year = years, 
-  com_code = unique(use_items$com_code)))
+  com_code = unique(feedstock$com_code)))
 use[, `:=`(area = regions$area[match(use$area_code, regions$area_code)],
   item = items$item[match(use$com_code, items$com_code)])]
-use[, area := ifelse(area_code == 999, "RoW", area)]
+# use[, area := ifelse(area_code == 999, "RoW", area)]
 use <- merge(
   use[, .(area_code, area, year, com_code, item)],
-  use_items[, .(proc_code, process, com_code, item, type)],
+  feedstock[, .(proc_code, process, com_code, item, type)],
   all = TRUE, allow.cartesian = TRUE)
 use[, use := NA_real_]
 
-
-# CF ---------------------------------------------------------------------
-
-cat("Allocating part of the CF commodities to CF use. Applies to items:\n\t",
-  paste0(unique(use[type %in% c("cf", "cf_cnc", "cf_pellets", "cf_board", "cf_pulp"), item]), 
-    collapse = "; "), "\nused for processes \n\t",
-  paste0(unique(use[type %in% c("cf", "cf_cnc", "cf_pellets", "cf_board", "cf_pulp"), process]), 
-    collapse = "; "), ".\n", sep = "")
+cat("Step 1: Build CFs for each input-output combination. Applies to items:\n\t",
+    paste0(unique(use[type %in% c("cf", "cf_cnc", "cf_pellets", "cf_board", "cf_pulp"), item]), 
+           collapse = "; "), "\n...used for processes... \n\t",
+    paste0(unique(use[type %in% c("cf", "cf_cnc", "cf_pellets", "cf_board", "cf_pulp"), process]), 
+           collapse = "; "), ".\n", sep = "")
 
 # Read conversion factors
 cf <- fread("inst/cf_use_tidy.csv")
@@ -67,7 +64,6 @@ cf_pellets[, `:=`(unit = "m3p/tonne", cf_in = NULL, cf_out = NULL, type = NULL,
 cf <- rbind(cf[!item %in% cf_pellets$item], cf_pellets)
 
 # Conversion factors for pulp
-cf_use <- fread("inst/cf_use_tidy.csv")
 cf_out <- cf_use[grepl("c11", com_code)]
 cf_in <- cf_use[com_code %in% source_use[type=="cf_pulp", source_code]]
 cf_in[unit=="m3rw/m3p", `:=`(cf = 1 / cf, unit = "m3p/m3sw")]
@@ -84,7 +80,6 @@ cf_pulp[, `:=`(unit = "m3p/tonne", cf_in = NULL, cf_out = NULL, type = NULL,
 cf <- rbind(cf[!item %in% cf_pulp$item], cf_pulp)
 
 # Conversion factors for boards
-cf_use <- fread("inst/cf_use_tidy.csv")
 cf_out <- cf_use[com_code %in% c("c08","c09")]
 cf_in <- cf_use[com_code %in% source_use[type=="cf_board", source_code]]
 cf_in[unit=="m3rw/m3p", `:=`(cf = 1 / cf, unit = "m3p/m3sw")]
@@ -102,8 +97,11 @@ cf_board[, `:=`(unit = "m3p/m3p", cf_in = NULL, cf_out = NULL, type = NULL,
 cf_board[source_code =="c19", `:=`(unit = "tonne/m3p")]
 cf <- rbind(cf[!item %in% cf_board$item], cf_board)
 
-cf_codes <- list(sort(unique(cbs$area_code[cbs$area_code %in% cf$area_code])), sort(unique(cf$com_code)),
+cf_codes <- list(sort(unique(fbs$area_code[fbs$area_code %in% cf$area_code])), sort(unique(cf$com_code)),
   sort(unique(cf$source_code)))
+
+
+cat("\nStep 2: Calculate hypothetical inputs.\n")
 
 # Create cf matrices for each country
 Cs <- lapply(cf_codes[[1]], function(x) {
@@ -116,7 +114,7 @@ Cs <- lapply(Cs, `dimnames<-`, list(cf_codes[[2]], cf_codes[[3]]))
 names(Cs) <- cf_codes[[1]]
 
 # Get all relevant input and output data
-cf_data <- cbs[area_code %in% cf_codes[[1]] &
+cf_data <- fbs[area_code %in% cf_codes[[1]] &
   (com_code %in% cf_codes[[2]] | com_code %in% cf_codes[[3]]),
   .(year, area_code, com_code, production, processing)]
 setkey(cf_data, year, area_code, com_code)
@@ -163,6 +161,9 @@ results <- results[paste(com_code,com_code_proc) %in%
 results[, `:=`(proc_code =
   source_use[match(results$com_code_proc, source_use$com_code), proc_code])]
 
+
+cat("\nStep 3: Apply feedstock composition.\n")
+
 # Estimate feedstock composition for pulp production
 pulp <- fread("inst/pulp_feedstock_tidy.csv")
 results <- merge(results, pulp[, .(area_code, proc_code, roundwood, chips)],
@@ -198,8 +199,10 @@ results[proc_code == "p09" & com_code != "c19" & year>= 2017 & !is.na(primary), 
 results[, `:=`(recycled_fibre = NULL, primary = NULL)]
 results[com_code == "c19" & year< 2017, `:=`(value = 0)]
 
-# Redistribute c/nc use according to availability 
-# for c06 veneer, c07 plywood, c08 fibreboard, c09 particle board, c10 osb, c11 pulp
+
+cat("\nStep 4: Redistribute c/nc use according to availability.\n")
+
+# Do this for c06 veneer, c07 plywood, c08 fibreboard, c09 particle board, c10 osb, c11 pulp
 data <- merge(results[com_code %in% c("c01","c02"),], 
   source_use[, .(com_code=source_code, com_code_proc = com_code, type)], 
   by=c("com_code", "com_code_proc"))
@@ -208,7 +211,7 @@ data <- merge(results[com_code %in% c("c01","c02"),],
 data <- data[, list(value = sum(value, na.rm = TRUE)), 
   by = c("com_code", "year", "area_code", "type")]
 data <- spread(data, type, value)
-data <- merge(data, cbs[, .(area_code, com_code, year, processing = na_sum(processing, bal_byprod, bal_prod))],
+data <- merge(data, fbs[, .(area_code, com_code, year, processing = na_sum(processing, bal_byprod, bal_prod))],
   by = c("area_code", "com_code", "year"))
 data[, `:=`(rest = processing - cf, demand = na_sum(cf_board, cf_cnc, cf_pulp), cf = NULL)]
 data[, `:=`(rest = ifelse(rest < 0, 0, rest))]
@@ -228,23 +231,24 @@ results <- merge(results, source_use[, .(com_code=source_code, com_code_proc = c
 results[type!="cf" & com_code %in% c("c01","c02"), `:=`(value = round(value * share))]
 results[, share := NULL]
 
+
+cat("\nStep 5: Redistribute input use for pellets production.\n")
+
 # Redistribute input use for pellets production
 data <- results[type=="cf_pellets", .(com_code, year, area_code, value)]
-data <- merge(data, cbs[, .(area_code, com_code, year, processing = na_sum(processing, bal_byprod, bal_prod))],
+data <- merge(data, fbs[, .(area_code, com_code, year, processing)],
   by = c("area_code", "com_code", "year"))
 data <- merge(data, data[com_code=="c18", .(year, area_code, share = processing / value)],
   by = c("year", "area_code"), all.x = TRUE)
-data[!is.finite(share), share := 0]
 data[share > 1, share := 1]
 data[com_code=="c18" & share < 1, value := processing]
-data[com_code=="c18" & share == 0, value := 0]
+data[!is.finite(share), share := 0]
 data[com_code %in% c("c03","c17"), value := value * (1 - share)]
 
 data <- merge(data, cf_pellets[, .(area_code, com_code = source_code, cf)],
   by = c("area_code", "com_code"))
 data[, potential := processing / cf]
-data <- merge(data, cbs[com_code=="c15", .(year, area_code, 
-  production = na_sum(production, bal_prod, bal_byprod))],
+data <- merge(data, fbs[com_code=="c15", .(year, area_code, production)],
   by = c("year", "area_code"))
 data <- merge(data, data[com_code=="c18", .(year, area_code, pellets_from_residues = value / cf)], 
   by = c("year", "area_code"), all.x = TRUE)
@@ -260,54 +264,116 @@ data[com_code %in% c("c03","c17"), value := use]
 results <- rbind(results[type != "cf_pellets"], 
   data[, .(com_code, com_code_proc = "c15", year, area_code, value, proc_code = "p15", type = "cf_pellets")])
 
-# Add to use (per item and process)
-use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
-  by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
-use[!is.na(value), `:=`(use = value)]
-use[, value := NULL]
-
 rm(wbp_recyc)
 
-# 100% processes ------------------------------------------------------
 
-cat("Allocating items going directly to a process.\n\t",
+cat("Step 6: Allocate items going directly to a process.\n\t",
     paste0(unique(use[type %in% c("100%","cf_fill"), item]), collapse = "; "),
     ".\n", sep = "")
 use <- merge(use,
-  cbs[, .(area_code, area, year, com_code, item, processing)],
-  by = c("area_code", "area", "year", "com_code", "item"), all.x = TRUE)
+             fbs[, .(area_code, area, year, com_code, item, processing)],
+             by = c("area_code", "area", "year", "com_code", "item"), all.x = TRUE)
 use[type %in% c("100%","cf_fill"), use := processing]
 use[, processing := NULL]
 use <- use[!is.na(use) & use != 0]
 
 
-# CF fill ------------------------------------------------------
-# we have allocated all remaining recovered paper to p14 paper production
+cat("\nStep 7: Apply carbon balancing for first group of processes.\n")
+
+cf_carbon <- fread("inst/cf_carbon_tidy.csv")
+cf_carbon <- rbind(cf_carbon[subcom_code %in% c("c01_1","c02_1"),], cf_carbon[! com_code %in% c("c01","c02"),])
+
+# Select and convert carbon inflows
+carbon <- merge(results[proc_code %in% c("p04", "p05", "p06", "p07", "p15")], 
+                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+                by = c("area_code","com_code"), all.x = TRUE)
+carbon[, carbon_value := value * carbon_content]
+carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+
+# Select and convert carbon outflows
+carbon <- merge(sup[proc_code %in% c("p04", "p05", "p06", "p07", "p15")], 
+                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+                by = c("area_code","com_code"), all.x = TRUE)
+carbon[, carbon_value := production * carbon_content]
+carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+
+# Compare inflows and outflows
+carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
+carbon[is.na(cout), cout := 0]
+carbon[, diff := 1 + ((cout - cin) / cin)]
+results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
+
+# Adjust value after creating balancing item bal_C
+results[!is.na(diff), bal_C := (value - (value * diff))]
+results[!is.na(diff), value := round(value * diff, 8)]
+
+# Add to use (per item and process)
+use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
+             by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
+use[!is.na(value), `:=`(use = value)]
+use[, value := NULL]
 
 
-# Update CBS ------------------------------------------------------------
+cat("\nStep 8: Apply carbon balancing for second group of processes.\n")
 
-# Subtract from cbs processing (per item) 
-cbs <- merge(cbs, use[, list(use = na_sum(use)), 
+cf_carbon <- fread("inst/cf_carbon_tidy.csv")
+cf_carbon <- rbind(cf_carbon[subcom_code %in% c("c01_2","c02_2"),], cf_carbon[! com_code %in% c("c01","c02"),])
+
+# Select and convert carbon inflows
+carbon <- merge(results[proc_code %in% c("p08", "p09", "p10")], 
+                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+                by = c("area_code","com_code"), all.x = TRUE)
+carbon[, carbon_value := value * carbon_content]
+carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+
+# Select and convert carbon outflows
+carbon <- merge(sup[proc_code %in% c("p08", "p09", "p10")], 
+                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+                by = c("area_code","com_code"), all.x = TRUE)
+carbon[, carbon_value := production * carbon_content]
+carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+
+# Compare inflows and outflows and adjust
+carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
+carbon[is.na(cout), cout := 0]
+carbon[, diff := 1 + ((cout - cin) / cin)]
+
+results[, bal_C := round(value*diff - value, 8)]
+
+results[!is.na(diff), value := round(value * diff, 8)]
+
+results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
+
+
+# Update FBS and supply tables, allocation of final demand-----------------------------------
+
+cat("\nStep 9: Update FBS.\n")
+
+# Subtract from fbs processing (per item) 
+fbs <- merge(fbs, use[, list(use = na_sum(use)), 
   by = c("area_code", "area", "year", "com_code", "item")],
   by = c("area_code", "area", "year", "com_code", "item"), all = TRUE)
-cbs[, processing := na_sum(processing, -use)]
-cbs[, use := NULL]
+fbs[, processing := na_sum(processing, -use)]
+fbs[, use := NULL]
 
 rm(cf, cf_codes, cf_data, areas, out, data, pulp, cf_board, cf_pellets, cf_pulp,
    cf_in, cf_out, cf_use, results, Cs, input, output, input_x, output_x, input_y, output_y)
 
 
-# Balance supply and use ------------------------------------------------------
+cat("\nStep 10: Allocate final demand.\n")
 
 # Allocate energy use
-cbs[, energy := 0]
-cbs[com_code %in% c("c03","c15","c16","c17","c18","c19","c20") & processing > 0, `:=`(energy = processing, processing = 0)]
+fbs[, energy := 0]
+fbs[com_code %in% c("c03","c15","c16","c17","c18","c19","c20") & processing > 0,
+    `:=`(energy = processing, processing = 0)]
+
+
+cat("\nStep 11: Calculate final balances.\n")
 
 # Balance processing
-cbs[, bal_processing := 0]
-cbs[processing < 0, `:=`(bal_processing = -processing, processing = 0)]
-cbs[, `:=`(dom_supply = na_sum(dom_supply, bal_processing), total_supply = na_sum(total_supply, bal_processing))]
+fbs[, bal_processing := 0]
+fbs[processing < 0, `:=`(bal_processing = -processing, processing = 0)]
+fbs[, `:=`(dom_supply = na_sum(dom_supply, bal_processing), total_supply = na_sum(total_supply, bal_processing))]
 
 # Add supply from unknown sources (bal_processing)
 # to supply_bal
@@ -315,8 +381,8 @@ sup_structure <- fread("inst/sup.csv")
 sup_bal <- readRDS("data/sup_bal.rds")
 
 sup_bal_proc <- merge(
-  cbs[, .(area_code, area, year, com_code, item, production = bal_processing)],
-  unique(sup_structure[com_code %in% unique(cbs$com_code),
+  fbs[, .(area_code, area, year, com_code, item, production = bal_processing)],
+  unique(sup_structure[com_code %in% unique(fbs$com_code),
   .(proc_code = "pxy", process = "Unknown source", com_code, item, type = NA)]),
   by = c("com_code", "item"), all.x = TRUE)
 sup_bal_proc <- sup_bal_proc[production != 0 & !is.na(production)]
@@ -331,32 +397,32 @@ sup <- sup[, list(production = na_sum(production)),
                    by = c("area_code", "area", "year", "com_code", "item", "proc_code", "process", "type")]
 
 # Check supply and use balances
-sup_total <- merge(cbs[, .(area_code, com_code, year, 
-  cbs_prod = na_sum(production, bal_prod, bal_byprod, bal_processing),
-  cbs_sup = dom_supply)],
+sup_total <- merge(fbs[, .(area_code, com_code, year, 
+  fbs_prod = na_sum(production, bal_prod, bal_byprod, bal_processing),
+  fbs_sup = dom_supply)],
   sup[, list(sup_prod = na_sum(production)), 
   by = c("area_code", "com_code", "year")],
   by = c("area_code", "com_code", "year"), all = TRUE)
-use_total <- merge(cbs[, .(area_code, com_code, year, 
-  cbs_use = processing, cbs_energy = energy)],
+use_total <- merge(fbs[, .(area_code, com_code, year, 
+  fbs_use = processing, fbs_energy = energy)],
   use[, list(use = na_sum(use)), 
   by = c("area_code", "com_code", "year")],
   by = c("area_code", "com_code", "year"), all = TRUE)
-use_total[, total_use := na_sum(use, cbs_use, cbs_energy)]
+use_total[, total_use := na_sum(use, fbs_use, fbs_energy)]
 
 totals <- merge(sup_total, use_total, all = TRUE)
 totals <- totals[year %in% years]
-totals[, `:=`(diff = na_sum(cbs_sup, -total_use))]
+totals[, `:=`(diff = na_sum(fbs_sup, -total_use))]
 cat(paste("There are", totals[diff > 0, .N], "cases, where supply > use and", 
   totals[diff < 0, .N], "cases, where use > supply."))
 
 # Remove unnecessary variables and rename material and energetic final use
-totals[, `:=`(material_use = cbs_use, energy_use = cbs_energy)]
-totals[, `:=`(cbs_prod = NULL, cbs_sup = NULL, sup_prod = NULL, diff = NULL, 
-  cbs_use = NULL, use = NULL, total_use = NULL, cbs_energy = NULL)]
+totals[, `:=`(material_use = fbs_use, energy_use = fbs_energy)]
+totals[, `:=`(fbs_prod = NULL, fbs_sup = NULL, sup_prod = NULL, diff = NULL, 
+  fbs_use = NULL, use = NULL, total_use = NULL, fbs_energy = NULL)]
 
 
-# Allocate final demand ------------------------------------------------------
+# Tidy
 totals[, area := regions$area[match(totals$area_code, regions$area_code)]]
 totals[area_code==999, area := "RoW"]
 totals[, item := items$item[match(totals$com_code, items$com_code)]]
@@ -371,10 +437,9 @@ sup <- sup[, c("year", "area_code", "area", "com_code", "item",
   "proc_code", "process", "production")]
 
 
-
 # Store results ------------------------------------------------------
 
-saveRDS(cbs, "data/cbs_final.rds")
+saveRDS(fbs, "data/fbs_final.rds")
 saveRDS(use, "data/use_final.rds")
 saveRDS(use_fd, "data/use_fd_final.rds")
 saveRDS(sup_bal, "data/sup_bal_final.rds")

@@ -425,21 +425,20 @@ rm(cf_use_NA)
 cat("\nStep 5: Last final adjustments and write cf_use_tidy .\n")
 
 # Give units consistent names
-cf_use_prep <- cf_use_prep[com_code %in% c("c17", "c18"), `:=`(unit = "m3p/m3sw")]
 cf_use_prep <- cf_use_prep[com_code == "c13", `:=`(unit = "tonne/tonne")]
 
-# Adding missing commodities
+# Add missing commodities
 # Create CF for c10 osb as output of c01 industrial roundwood coniferous and c02 industrial roundwood non-coniferous
 cf_use_prep[com_code=="c10", `:=`(source = products$item[products$com_code=="c01"], source_code = "c01")]
 cf_osb <- cf_use_prep[com_code=="c10"]
 cf_osb[, `:=`(source = products$item[products$com_code=="c02"], source_code = "c02")]
 
 # Create CF for items where CF equals 1
-cf_missing <- unique(cf_raw[com_code %in% c("c01", "c02", "c03"),
+cf_missing <- unique(cf_raw[com_code %in% c("c01", "c02", "c03", "c17", "c18"),
                               .(area_code, area, com_code, item)])
 cf_missing[, `:=` (unit = "m3rw/m3p", cf = "1", cf_type = "cf_use")]
 
-# Create CFs for c19 from assumption CF is 1.5 m3sw/tonne
+# Create CFs for c19 from own assumption CF is 1.5 m3/tonne
 cf_postconswood <- unique(cf_raw[com_code == "c15",
                                  .(area_code, area, com_code, item, unit, cf_type)])
 cf_postconswood[, `:=` (cf = 1.5)]
@@ -600,7 +599,7 @@ cf_carbon_prep <- rbind(cf_carbon_prep, cf_average, fill = TRUE)
 rm(cf_average)
 
 
-cat("\nStep 2: Build weighted averages wood density CF for c03 wood fuel.\n")
+cat("\nStep 3: Build weighted averages wood density CF for c03 wood fuel.\n")
 
 # Read file
 share_cnc <- fread("inst/share_cnc.csv")
@@ -667,7 +666,7 @@ cf_carbon_prep <- rbind(cf_carbon_prep, cf_average, fill = TRUE)
 rm(cf_average)
 
 
-cat("\nStep 3: Build weighted average shipping weight CFs for c03 wood fuel, c06 veneer sheets and c07 plywood.\n")
+cat("\nStep 4: Build weighted average shipping weight CFs for c03 wood fuel, c06 veneer sheets and c07 plywood.\n")
 
 # Read file
 share_cnc <- fread("inst/share_cnc.csv")
@@ -752,7 +751,7 @@ cf_carbon_prep <- rbind(cf_carbon_prep, cf_average, fill = TRUE)
 rm(cf_average, cf_raw)
 
 
-cat("\nStep 4: Build weighted average CFs for c08 fibreboard.\n")
+cat("\nStep 5: Build weighted average CFs for c08 fibreboard.\n")
 
 # Read file
 share_fb <- fread("inst/share_fb.csv")
@@ -848,86 +847,73 @@ cf_carbon_prep <- rbind(cf_carbon_prep, cf_average, fill = TRUE)
 rm(cf_average)
 
 
-cat("\nStep 5: Build  cf_wdensity [odmt/m3p] for c17 wood chips and particles and c18 wood residues.\n")
+cat("\nStep 6: Build averages of c18 wood residues subitems.\n")
 
-# Read file
-cf_use <- fread("inst/cf_use_tidy.csv")
-cf_use_byprod <- cf_use[com_code %in% c("c17", "c18")]
-cf_use_byprod <- cf_use_byprod %>% rename(cf_use = cf)
+cf_residues <- cf_carbon_prep[com_code == "c18"]
 
-# Calculate continental average CFs (of type cf_use_odmt)
-cf_odmt <- cf_carbon_prep[com_code %in% c("c17","c18")]
-cf_odmt <- merge(cf_odmt, regions[, .(area_code, continent)],
-                   by = "area_code",
-                   all.x = TRUE)
-cf_cont <- cf_odmt %>%
-  group_by(continent, com_code, item, cf_type, subcom_code, unit) %>%
-  summarize(cf = mean(cf, na.rm = TRUE)) %>%
-  ungroup()
-setnames(cf_cont,c("continent"),c("area"))
-setDT(cf_cont)
-cf_cont <- cf_cont[!area=='ROW' & !is.na(area)]
+# Prepare structure to calculate average CFs
+cf_average <- unique(cf_residues[subcom_code == "c18_1",
+                                    .(area_code, area, com_code, item, subcom_code = NA, subitem = NA, 
+                                      unit, description, cf_type, cf)])
+cf_average <- merge(cf_average,
+                    cf_residues[subcom_code == "c18_2", .(area_code, area, cf_type, cf)],
+                    by = c("area_code", "area", "cf_type"))
+cf_average[, `:=` (cf = NA, literature = NA)]
+cf_average <- cf_average[, `:=`(cf = as.numeric(cf), literature = as.character(literature))]
 
-# Apply continental average CF where no country-specific value available
-cf_odmt <- merge(cf_odmt, cf_cont[, .(continent = area, com_code, cf_type, c_cf = cf, subcom_code)],
-                   by = c("continent", "com_code", "cf_type", "subcom_code"), all.x = TRUE)
-cf_odmt[is.na(cf), `:=`(cf = c_cf, literature = "Continental average based on FAO, ITTO and United Nations (2020)")]
-cf_odmt[, `:=`(c_cf = NULL)]
+# Calculate average CFs
+cf_average[!is.na(cf.x) & !is.na(cf.y),
+           `:=`(cf = (cf.x + cf.y)/2, 
+                literature = "Average based on FAO, ITTO and United Nations (2020)")]
+cf_average[!is.na(cf.x) & is.na(cf.y),
+           `:=`(cf = cf.x, literature = "FAO, ITTO and United Nations (2020)")]
+cf_average[is.na(cf.x) & !is.na(cf.y),
+           `:=`(cf = cf.y, literature = "FAO, ITTO and United Nations (2020)")]
 
-# Apply world average CF where no continental average available
-cf_wrld <- cf_cont %>% 
-  group_by(com_code, cf_type, subcom_code) %>% 
-  summarize(w_cf = mean(cf, na.rm = TRUE)) %>% 
-  ungroup()
-cf_odmt <- merge(cf_odmt, cf_wrld,
-                   by = c("com_code", "cf_type", "subcom_code"), all.x = TRUE)
-cf_odmt[is.na(cf), `:=`(cf = w_cf, literature = "World average based on FAO, ITTO and United Nations (2020)")]
-cf_odmt[, `:=`(w_cf = NULL, continent = NULL)]
-rm(cf_cont, cf_wrld)
-cf_odmt <- cf_odmt %>% rename(cf_odmt = cf)
-
-# Prepare structure to calculate CFs
-cf_byprod <- unique(cf_carbon_prep[com_code %in% c("c17", "c18"),
-                                     .(area_code, area, com_code, item)])
-cf_byprod[, `:=` (cf = NA, unit = "odmt/m3p", cf_type = "cf_wdensity", literature = "Based on FAO, ITTO and United Nations (2020)")]
-cf_byprod <- cf_byprod[, `:=`(cf = as.numeric(cf))]
-cf_byprod <- merge(cf_byprod,
-                     cf_use_byprod[, .(area_code, area, com_code, item, cf_use, cf_use_unit = unit)],
-                     by = c("area_code", "area", "com_code", "item"),all.x = TRUE)
-cf_byprod <- merge(cf_byprod,
-                    cf_odmt[, .(area_code, area, com_code, item, cf_odmt, cf_odmt_unit = unit)],
-                    by = c("area_code", "area", "com_code", "item"),
+# Recalculate continental average CFs and apply where no country-specific value available
+cf_average <- merge(cf_average, regions[, .(area_code, continent)],
+                    by = "area_code",
                     all.x = TRUE)
-rm(cf_odmt, cf_use_byprod, cf_use)
-
-# Calculate wood density CF
-cf_byprod[, `:=`(cf = 1 / (cf_odmt * cf_use))]
-cf_byprod[, `:=`(cf_use = NULL, cf_use_unit = NULL, cf_odmt = NULL, cf_odmt_unit = NULL)]
-cf_byprod <- cf_byprod[!is.na(area_code)]
-cf_byprod <- merge(cf_byprod, regions[, .(area_code, continent)],
-                 by = "area_code",
-                 all.x = TRUE)
-cf_cont <- cf_byprod %>%
+cf_cont <- cf_average %>%
   group_by(continent, com_code, item, cf_type, unit) %>%
   summarize(cf = mean(cf, na.rm = TRUE)) %>%
   ungroup()
 setnames(cf_cont,c("continent"),c("area"))
 setDT(cf_cont)
 cf_cont <- cf_cont[!area=='ROW' & !is.na(area)]
-cf_byprod[, `:=`(continent = NULL)]
-cf_byprod <- rbind(cf_byprod, cf_cont, fill=TRUE)
-cf_byprod <- cf_byprod[is.na(literature), `:=`(literature = "Based on FAO, ITTO and United Nations (2020)")]
-rm(cf_cont)
+cf_average <- cf_average[!is.na(area_code)]
+cf_average <- rbind(cf_average, cf_cont, fill=TRUE)
+
+cf_average <- merge(cf_average, cf_cont[, .(continent = area, com_code, cf_type, c_cf = cf)],
+                    by = c("continent", "com_code", "cf_type"), all.x = TRUE)
+cf_average[is.na(cf), `:=`(cf = c_cf, literature = "Continental average based on FAO, ITTO and United Nations (2020)")]
+cf_average[, `:=`(c_cf = NULL)]
+
+# Apply world average CF where no continental average available
+cf_wrld <- cf_cont %>% 
+  group_by(com_code, cf_type) %>% 
+  summarize(w_cf = mean(cf, na.rm = TRUE)) %>% 
+  ungroup()
+cf_average <- merge(cf_average, cf_wrld,
+                    by = c("com_code", "cf_type"), all.x = TRUE)
+cf_average[is.na(cf), `:=`(cf = w_cf, literature = "World average based on FAO, ITTO and United Nations (2020)")]
+cf_average[cf== "NaN", `:=`(cf = w_cf, literature = "World average based on FAO, ITTO and United Nations (2020)")]
+cf_average[, `:=`(w_cf = NULL, continent = NULL, cf.x = NULL, cf.y = NULL)]
+cf_average <- cf_average[is.na(literature), `:=`(literature = "Continental average based on FAO, ITTO and United Nations (2020)")]
+cf_average <- cf_average[unit == "mt/odmt" , `:=`(description = "average delivered tonne/odmt")]
+cf_average <- cf_average[unit == "m3sw/odmt", `:=`(description = "green swe to oven-dry tonne")]
+
+rm(cf_cont, cf_wrld)
 
 # Update cf_carbon_prep
-cf_carbon_prep <- cf_carbon_prep[com_code %nin% c("c17", "c18")]
-cf_carbon_prep <- rbind(cf_carbon_prep, cf_byprod, fill = TRUE)
-rm(cf_byprod)
+cf_carbon_prep <- cf_carbon_prep[com_code != "c18"]
+cf_carbon_prep <- rbind(cf_carbon_prep, cf_average, fill = TRUE)
+rm(cf_residues, cf_average)
 
 
-cat("\nStep 6: Tidy the rest of cf_carbon_prep.\n")
+cat("\nStep 7: Tidy the rest of cf_carbon_prep.\n")
 
-cf_carbon_NA <- cf_carbon_prep[com_code %in% c("c04", "c05", "c09", "c10")]
+cf_carbon_NA <- cf_carbon_prep[com_code %in% c("c04", "c05", "c09", "c10", "c17")]
 
 # Calculate continental average CFs
 cf_carbon_NA <- merge(cf_carbon_NA, regions[, .(area_code, continent)],
@@ -959,7 +945,7 @@ cf_carbon_NA[, `:=`(w_cf = NULL, continent = NULL)]
 rm(cf_cont, cf_wrld)
 
 # Update cf_carbon_prep
-cf_carbon_prep <- cf_carbon_prep[com_code %nin% c("c04", "c05", "c09", "c10")]
+cf_carbon_prep <- cf_carbon_prep[com_code %nin% c("c04", "c05", "c09", "c10", "c17")]
 cf_carbon_prep <- rbind(cf_carbon_prep, cf_carbon_NA)
 rm(cf_carbon_NA)
 
@@ -969,19 +955,22 @@ cf_carbon_prep[unit %in% c("kg/m3", "kg/m3sw"), cf := cf / 1000]
 cf_carbon_prep[unit == "kg/m3", `:=` (unit = "tonne/m3")]
 cf_carbon_prep[unit == "kg/m3sw", `:=` (unit = "tonne/m3sw")]
 
-# Write cf file for converting (bilateral data) items from tonnes to volume
-# to be used in another script
-cf_btd <- cf_carbon_prep[com_code %in% c("c03", "c09", "c10") & unit %in% c("tonne/m3", "m3rw/tonne")]
-
+# Side step for BTD: Write cf file for converting (bilateral data) from tonnes to volume
+cf_btd <- cf_carbon_prep[com_code %in% c("c03", "c09", "c10") 
+                         & cf_type %in% c("cf_shipping_weight", "cf_pdensity")]
 cf_btd <- cf_btd[com_code %in% c("c09", "c10"), `:=` (cf = 1 / cf)]
 cf_btd <- cf_btd[com_code %in% c("c09", "c10"), `:=` (unit = "m3/tonne")]
 cf_btd <- cf_btd[, `:=`(subitem = NULL, subcom_code = NULL)]
 
-# Apply factor of 1.5 to c18 wood residues (UNECE and FAO, 2010)
-cf_residues <- unique(cf_carbon_prep[com_code == "c18",
-                      .(area_code, area, com_code, item)])
-cf_residues[, `:=`(cf = 1.5, unit = "m3/tonne", cf_type = "cf_density", description = "volumen to weight",
-                   literature = "UNECE and FAO (2010)")]
+cf_residues <- unique(cf_carbon_prep[com_code == "c18" & cf_type == "cf_wdensity",
+                                 .(area_code, area, com_code, item, cf, cf_type, description)])
+cf_residues <- merge(cf_residues,
+                    cf_carbon_prep[com_code == "c18" & cf_type == "cf_pdensity", .(area_code, area, cf)],
+                    by = c("area_code", "area"))
+cf_residues[, `:=` (unit = "m3/tonne", cf = NA, literature = NA)]
+cf_residues <- cf_residues[, `:=`(cf = as.numeric(cf), literature = as.character(literature))]
+cf_residues[,`:=`(cf = cf.x/cf.y, literature = "Based on FAO, ITTO and United Nations (2020)")]
+
 cf_btd <- rbind(cf_btd, cf_residues, fill = TRUE)
 cf_btd <- cf_btd[!is.na(area_code)]
 
@@ -989,31 +978,24 @@ fwrite(cf_btd, "inst/cf_btd_tidy.csv")
 rm(cf_residues, cf_btd)
 
 
-cat("\nStep 7: Build wood basic density of sawnwood C, sawnwood NC, veneer and plywood based on their shipping weight.\n")
+cat("\nStep 8: Build wood basic density based on their shipping weight.\n")
 
 # Build structure to calculate wbd
 wbd <- cf_carbon_prep[com_code %in% c("c04", "c05", "c06", "c07")]
 wbd <- wbd[!is.na(area_code)]
 
-# Assumption of shrinkage for all "0.5"
-wbd <- wbd[, `:=` (shrinkage = "0.5")]
-wbd <- wbd[, `:=`(shrinkage = as.numeric(shrinkage))]
 
-# Calculate for each item based on specific assumption
-# Calculate basic density for c04 (standard moisture content 15%)
-wbd[com_code %in% c("c04"),
-   `:=`(cf = cf * (100 - shrinkage) / (100 + 10))]
-# calculate basic density for c05 (standard moisture content 12%)
-wbd[com_code %in% c("c05"),
-   `:=`(cf = cf * (100 - shrinkage) / (100 + 15))]
-# calculate basic density for c06 and c07 (standard moisture content average between sawnwood C and NC, e.g. 12.5)
-wbd[com_code %in% c("c06", "c07"),
-   `:=`(cf = cf * (100 - shrinkage) / (100 + 12.5))]
+# Calculate basic density with assummption 
+# and item-specific shrinkage based on examples in FAO, ITTO and United Nations, 2020: 11)
+# and moisture content based on same and Einsenmenger et al. (2011)
+
+wbd[com_code %in% c("c04"), `:=`(cf = cf * (100 - 10) / (100 + 15))]
+wbd[com_code %in% c("c05"), `:=`(cf = cf * (100 - 15) / (100 + 15))]
+wbd[com_code %in% c("c06", "c07"), `:=`(cf = cf * (100 - 10) / (100 + 15))]
 
 wbd <- wbd[, `:=` (cf_type = "cf_wdensity", 
                    description = "wood basic density", 
-                   literature = "Based on FAO, ITTO, United Nations (2020) and own assumption", 
-                   shrinkage = NULL)]
+                   literature = "Based on FAO, ITTO, United Nations (2020), Eisenmenger et al (2011) and own assumption")]
 
 # Update cf_carbon_prep
 cf_carbon_prep <- cf_carbon_prep[com_code %nin% c("c04", "c05", "c06", "c07")]
@@ -1023,7 +1005,7 @@ rm(wbd)
 cf_carbon_prep <- cf_carbon_prep[order(cf_carbon_prep$com_code, cf_carbon_prep$area_code),]
 
 
-cat("\nStep 8: Complete with missing items.\n")
+cat("\nStep 9: Complete with missing items.\n")
 
 # Add missing items c11a, c11b, c11c, c11d, c12, c13, c15, c16, c19, c20
 # There are reported in tonnes. Assumption: 10% mc (based on IPCC 2019)
@@ -1048,13 +1030,18 @@ rm(missing_items, cf_missing)
 
 # Write density_prep
 cf_density <- cf_carbon_prep[cf_type %in% c("cf_wdensity", "cf_pdensity", "cf_density")]
+cf_density <- cf_density[com_code %nin% c("c17","c18") | cf_type != "cf_pdensity"]
+cf_density <- cf_density[, `:=`(cf = as.numeric(cf))]
+cf_density <- cf_density[com_code %in% c("c17","c18"), `:=` (cf = 1/cf)]
+cf_density <- cf_density[com_code %in% c("c17","c18"), `:=`(unit = "odmt/m3")]
+
 cf_density <- cf_density[!is.na(area_code)]
 fwrite(cf_density, "inst/cf_density_tidy.csv")
 
 rm(cf_carbon_prep, cf_density)
 
 
-cat("\nLast step: Building CF carbon.\n")
+cat("\nStep 10: Building CF carbon.\n")
 
 # Upload files
 cf_density <- fread("inst/cf_density_tidy.csv")
@@ -1076,8 +1063,8 @@ cf_carbon <- cf_carbon[is.na(carbon_cf), `:=`(unit = "tC/m3", cf = cf * carbon_f
                                               literature = source)]
 
 # Tidy and save
-cf_carbon <- cf_carbon[, .(area_code, area, com_code, item, subcom_code, subitem, unit, cf, cf_type, description,
-                              literature, carbon_fraction = NULL, carbon_cf = NULL, source = NULL)]
+cf_carbon <- cf_carbon[, .(area_code, area, com_code, item, subcom_code, subitem, unit, cf, cf_type = "cf_carbon",
+                           description, literature, carbon_fraction = NULL, carbon_cf = NULL, source = NULL)]
 cf_carbon <- cf_carbon[order(cf_carbon$com_code, cf_carbon$area_code),]
 fwrite(cf_carbon, "inst/cf_carbon_tidy.csv")
 

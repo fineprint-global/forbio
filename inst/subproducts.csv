@@ -38,6 +38,7 @@ c14;Paper and paperboard;c14_3g;Other paper and paperboard, nes;1683;tonnes
 c15;Wood pellets and other agglomerates;NA;NA;NA;NA
 c16;Wood charcoal;NA;NA;NA;NA
 c17;Wood chips and particles;NA;NA;NA;NA
-c18;Wood residues;NA;NA;NA;NA
+c18;Wood residues;c18_1;Sawdust;NA;NA
+c18;Wood residues;c18_2;Shavings;NA;NA
 c19;Post-consumer wood;NA;NA;NA;NA
 c20;Black liquor;NA;NA;NA;NA

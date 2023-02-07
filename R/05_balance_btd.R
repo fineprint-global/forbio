@@ -12,10 +12,10 @@ years <- 1997:2017
 
 btd <- readRDS("data/btd.rds")
 btd_est <- readRDS("data/btd_est.rds")
-cbs <- readRDS("data/cbs.rds")
+fbs <- readRDS("data/fbs.rds")
 
-areas <- unique(cbs$area_code)
-items <- unique(cbs$com_code)
+areas <- unique(fbs$area_code)
+items <- unique(fbs$com_code)
 
 
 # Prepare for creating balanced BTD sheets --------------------------------
@@ -26,8 +26,8 @@ btd <- btd[unit %in% c("tonnes", "m3") & com_code %in% items &
 btd_est <- btd_est[year %in% years & com_code %in% items &
                      from_code %in% areas & to_code %in% areas, ]
 
-# Get info on target trade from CBS
-target <- cbs[year %in% years, c("year", "area_code", "com_code", "exports", "imports")]
+# Get info on target trade from FBS
+target <- fbs[year %in% years, c("year", "area_code", "com_code", "exports", "imports")]
 
 # Create a structure to map importers to exporters per item (+ targets)
 mapping_templ <- data.table(
@@ -123,20 +123,20 @@ btd_bal <- lapply(btd_bal, rbindlist)
 # One datatable
 btd_bal <- rbindlist(btd_bal)
 
-# Update imports and exports in CBS
+# Update imports and exports in FBS
 imports <- btd_bal %>% group_by(year, com_code, area_code = to_code) %>% 
   summarise(value = na_sum(value))
 exports <- btd_bal %>% group_by(year, com_code, area_code = from_code) %>% 
   summarise(value = na_sum(value))
-cbs <- merge(cbs, imports, by = c("year", "com_code", "area_code"), all.x = TRUE)
-cbs[!is.na(value), imports := value]
-cbs[, value := NULL]
-cbs <- merge(cbs, exports, by = c("year", "com_code", "area_code"), all.x = TRUE)
-cbs[!is.na(value), exports := value]
-cbs[, value := NULL]
+fbs <- merge(fbs, imports, by = c("year", "com_code", "area_code"), all.x = TRUE)
+fbs[!is.na(value), imports := value]
+fbs[, value := NULL]
+fbs <- merge(fbs, exports, by = c("year", "com_code", "area_code"), all.x = TRUE)
+fbs[!is.na(value), exports := value]
+fbs[, value := NULL]
 
 
 # Store the balanced sheets -----------------------------------------------
 
 saveRDS(btd_bal, "data/btd_bal.rds")
-saveRDS(cbs, "data/cbs_trade_bal.rds")
+saveRDS(fbs, "data/fbs_trade_bal.rds")

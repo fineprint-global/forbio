@@ -7,30 +7,30 @@ source("R/01_tidy_functions.R")
 
 # BTD ---------------------------------------------------------------------
 
-cat("\nEstimating BTD from CBS.\n")
+cat("\nEstimating BTD from FBS.\n")
 
 # Read file
-cbs <- readRDS("data/cbs.rds")
+fbs <- readRDS("data/fbs.rds")
 years <- 1997:2017
 
 # Cast import and export columns
-cbs_imp <- data.table::dcast(cbs[year %in% years, c("area_code", "year", "com_code", "imports")],
+fbs_imp <- data.table::dcast(fbs[year %in% years, c("area_code", "year", "com_code", "imports")],
   year + com_code ~ area_code, value.var = "imports", fun.aggregate = na_sum,
   fill = 0)
-cbs_exp <- data.table::dcast(cbs[year %in% years, c("area_code", "year", "com_code", "exports")],
+fbs_exp <- data.table::dcast(fbs[year %in% years, c("area_code", "year", "com_code", "exports")],
   year + com_code ~ area_code, value.var = "exports", fun.aggregate = na_sum,
   fill = 0)
 
-rm(cbs); gc()
+rm(fbs); gc()
 
 # Check equivalence of year, com_code and areas.
-stopifnot(all(cbs_exp[, c(1, 2)] == cbs_imp[, c(1, 2)]),
-  all(names(cbs_exp) == names(cbs_imp)))
-cbs_ids <- cbs_imp[, c("year", "com_code")]
+stopifnot(all(fbs_exp[, c(1, 2)] == fbs_imp[, c(1, 2)]),
+  all(names(fbs_exp) == names(fbs_imp)))
+fbs_ids <- fbs_imp[, c("year", "com_code")]
 
 # Use the Matrix package for efficient operations
-cbs_imp <- as(cbs_imp[, c(-1, -2)], "Matrix")
-cbs_exp <- as(cbs_exp[, c(-1, -2)], "Matrix")
+fbs_imp <- as(fbs_imp[, c(-1, -2)], "Matrix")
+fbs_exp <- as(fbs_exp[, c(-1, -2)], "Matrix")
 
 
 spread_trade <- function(x, split_matr, inp_matr) {
@@ -57,22 +57,22 @@ build_estimates <- function(name, list, ids, kick_0 = TRUE) {
 cat("\nPreparing to estimate trade shares.\n")
 
 # Spread exports according to import shares
-est_exp <- lapply(colnames(cbs_imp), spread_trade, cbs_imp, cbs_exp)
-names(est_exp) <- colnames(cbs_imp)
-est_exp <- lapply(colnames(cbs_imp), build_estimates, est_exp, cbs_ids)
+est_exp <- lapply(colnames(fbs_imp), spread_trade, fbs_imp, fbs_exp)
+names(est_exp) <- colnames(fbs_imp)
+est_exp <- lapply(colnames(fbs_imp), build_estimates, est_exp, fbs_ids)
 est_exp <- rbindlist(est_exp)
 est_exp <- est_exp[, .(year, com_code,
   to_code = area_code, from_code = inp_code, exp_spread = value)]
 
 # Spread imports according to export shares
-est_imp <- lapply(colnames(cbs_exp), spread_trade, cbs_exp, cbs_imp)
-names(est_imp) <- colnames(cbs_exp)
-est_imp <- lapply(colnames(cbs_exp), build_estimates, est_imp, cbs_ids)
+est_imp <- lapply(colnames(fbs_exp), spread_trade, fbs_exp, fbs_imp)
+names(est_imp) <- colnames(fbs_exp)
+est_imp <- lapply(colnames(fbs_exp), build_estimates, est_imp, fbs_ids)
 est_imp <- rbindlist(est_imp)
 est_imp <- est_imp[, .(year, com_code,
   from_code = area_code, to_code = inp_code, imp_spread = value)]
 
-rm(cbs_exp, cbs_imp, cbs_ids); gc()
+rm(fbs_exp, fbs_imp, fbs_ids); gc()
 
 # Merge import-share and export-share based estimates
 btd_est <- merge(est_exp, est_imp,
