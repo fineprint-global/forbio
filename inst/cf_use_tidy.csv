@@ -4179,446 +4179,446 @@ area_code,area,com_code,item,source_code,source,unit,cf,cf_type,description,lite
 279,Curaçao,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6,cf_use,"","Continental average based on FAO, ITTO and United Nations (2020)"
 299,Palestine,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.13333333333333,cf_use,"","Continental average based on FAO, ITTO and United Nations (2020)"
 999,RoW,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.04027777777778,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-1,Armenia,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-2,Afghanistan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-3,Albania,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-4,Algeria,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-6,Andorra,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-7,Angola,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-9,Argentina,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-10,Australia,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-11,Austria,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-12,Bahamas,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-13,Bahrain,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-14,Barbados,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-15,Belgium-Luxembourg,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-16,Bangladesh,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-17,Bermuda,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-18,Bhutan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-19,Bolivia (Plurinational State of),c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-21,Brazil,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-22,Aruba,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-23,Belize,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-24,British Indian Ocean Territory,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-25,Solomon Islands,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-26,Brunei Darussalam,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-27,Bulgaria,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-28,Myanmar,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-29,Burundi,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-32,Cameroon,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-33,Canada,c17,Wood chips and particles,"","",m3p/m3sw,3.04,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-35,Cabo Verde,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-36,Cayman Islands,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-37,Central African Republic,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-38,Sri Lanka,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-39,Chad,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-40,Chile,c17,Wood chips and particles,"","",m3p/m3sw,2.33,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-41,"China, mainland",c17,Wood chips and particles,"","",m3p/m3sw,3.05,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-42,Christmas Island,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-43,Cocos (Keeling) Islands,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-44,Colombia,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-45,Comoros,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-46,Congo,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-47,Cook Islands,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-48,Costa Rica,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-49,Cuba,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-50,Cyprus,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-52,Azerbaijan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-53,Benin,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-54,Denmark,c17,Wood chips and particles,"","",m3p/m3sw,2.7,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-55,Dominica,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-56,Dominican Republic,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-57,Belarus,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-58,Ecuador,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-59,Egypt,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-60,El Salvador,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-61,Equatorial Guinea,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-63,Estonia,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-65,Falkland Islands (Malvinas),c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-66,Fiji,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-67,Finland,c17,Wood chips and particles,"","",m3p/m3sw,2.55,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-68,France,c17,Wood chips and particles,"","",m3p/m3sw,2.5,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-70,French Polynesia,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-71,French Southern and Antarctic Territories,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-72,Djibouti,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-73,Georgia,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-74,Gabon,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-75,Gambia,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-79,Germany,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-80,Bosnia and Herzegovina,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-81,Ghana,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-82,Gibraltar,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-83,Kiribati,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-84,Greece,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-85,Greenland,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-86,Grenada,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-88,Guam,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-89,Guatemala,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-90,Guinea,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-91,Guyana,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-93,Haiti,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-95,Honduras,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-96,"China, Hong Kong SAR",c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-97,Hungary,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-98,Croatia,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-99,Iceland,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-100,India,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-101,Indonesia,c17,Wood chips and particles,"","",m3p/m3sw,2.8,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-102,Iran (Islamic Republic of),c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-103,Iraq,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-104,Ireland,c17,Wood chips and particles,"","",m3p/m3sw,2.7,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-105,Israel,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-106,Italy,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-107,Cote d'Ivoire,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-108,Kazakhstan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-109,Jamaica,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-110,Japan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-112,Jordan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-113,Kyrgyzstan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-114,Kenya,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-115,Cambodia,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-116,Democratic People's Republic of Korea,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-117,Republic of Korea,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-118,Kuwait,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-119,Latvia,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-120,Lao People's Democratic Republic,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-121,Lebanon,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-123,Liberia,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-124,Libya,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-126,Lithuania,c17,Wood chips and particles,"","",m3p/m3sw,2.78,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-127,Marshall Islands,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-128,"China, Macao SAR",c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-129,Madagascar,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-130,Malawi,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-131,Malaysia,c17,Wood chips and particles,"","",m3p/m3sw,2.8,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-132,Maldives,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-133,Mali,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-134,Malta,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-136,Mauritania,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-137,Mauritius,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-138,Mexico,c17,Wood chips and particles,"","",m3p/m3sw,2.86,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-141,Mongolia,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-142,Montserrat,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-143,Morocco,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-144,Mozambique,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-145,Micronesia (Federated States of),c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-146,Republic of Moldova,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-148,Nauru,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-149,Nepal,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-150,Netherlands,c17,Wood chips and particles,"","",m3p/m3sw,2.86,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-151,Netherlands Antilles,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-153,New Caledonia,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-154,North Macedonia,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-155,Vanuatu,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-156,New Zealand,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-157,Nicaragua,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-158,Niger,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-159,Nigeria,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-160,Niue,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-161,Norfolk Island,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-162,Norway,c17,Wood chips and particles,"","",m3p/m3sw,3.3,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-163,Northern Mariana Islands,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-165,Pakistan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-166,Panama,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-167,Czechia,c17,Wood chips and particles,"","",m3p/m3sw,2.88,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-168,Papua New Guinea,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-169,Paraguay,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-170,Peru,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-171,Philippines,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-172,Pitcairn Islands,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-173,Poland,c17,Wood chips and particles,"","",m3p/m3sw,2.86,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-174,Portugal,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-175,Guinea-Bissau,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-176,Timor-Leste,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-178,Eritrea,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-179,Qatar,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-180,Palau,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-181,Zimbabwe,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-183,Romania,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-184,Rwanda,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-185,Russian Federation,c17,Wood chips and particles,"","",m3p/m3sw,2.78,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-186,Serbia and Montenegro,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-187,"Saint Helena, Ascension and Tristan da Cunha",c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-188,Saint Kitts and Nevis,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-189,Saint Lucia,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-190,Saint Pierre and Miquelon,c17,Wood chips and particles,"","",m3p/m3sw,3.04,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-191,Saint Vincent and the Grenadines,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-192,San Marino,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-193,Sao Tome and Principe,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-194,Saudi Arabia,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-195,Senegal,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-196,Seychelles,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-197,Sierra Leone,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-198,Slovenia,c17,Wood chips and particles,"","",m3p/m3sw,3,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-199,Slovakia,c17,Wood chips and particles,"","",m3p/m3sw,3.38,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-200,Singapore,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-201,Somalia,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-202,South Africa,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-203,Spain,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-207,Suriname,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-208,Tajikistan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-210,Sweden,c17,Wood chips and particles,"","",m3p/m3sw,2.7,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-211,Switzerland,c17,Wood chips and particles,"","",m3p/m3sw,2.8,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-212,Syrian Arab Republic,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-213,Turkmenistan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-215,United Republic of Tanzania,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-216,Thailand,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-217,Togo,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-218,Tokelau,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-219,Tonga,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-220,Trinidad and Tobago,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-221,Oman,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-222,Tunisia,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-223,Turkey,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-224,Turks and Caicos Islands,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-225,United Arab Emirates,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-226,Uganda,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-227,Tuvalu,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-229,United Kingdom,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-230,Ukraine,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-231,United States of America,c17,Wood chips and particles,"","",m3p/m3sw,3.04,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-233,Burkina Faso,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-234,Uruguay,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-235,Uzbekistan,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-236,Venezuela (Bolivarian Republic of),c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-237,Viet Nam,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-238,Ethiopia,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-239,British Virgin Islands,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-243,Wallis and Futuna Islands,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-244,Samoa,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-249,Yemen,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-250,Democratic Republic of the Congo,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-251,Zambia,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-255,Belgium,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-256,Luxembourg,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-258,Anguilla,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-272,Serbia,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-273,Montenegro,c17,Wood chips and particles,"","",m3p/m3sw,2.84692307692308,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-276,Sudan,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-277,South Sudan,c17,Wood chips and particles,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-279,Curaçao,c17,Wood chips and particles,"","",m3p/m3sw,2.595,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-299,Palestine,c17,Wood chips and particles,"","",m3p/m3sw,2.8575,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-999,RoW,c17,Wood chips and particles,"","",m3p/m3sw,3.01988461538462,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-1,Armenia,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-2,Afghanistan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-3,Albania,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-4,Algeria,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-6,Andorra,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-7,Angola,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-9,Argentina,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-10,Australia,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-11,Austria,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-12,Bahamas,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-13,Bahrain,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-14,Barbados,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-15,Belgium-Luxembourg,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-16,Bangladesh,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-17,Bermuda,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-18,Bhutan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-19,Bolivia (Plurinational State of),c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-21,Brazil,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-22,Aruba,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-23,Belize,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-24,British Indian Ocean Territory,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-25,Solomon Islands,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-26,Brunei Darussalam,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-27,Bulgaria,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-28,Myanmar,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-29,Burundi,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-32,Cameroon,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-33,Canada,c18,Wood residues,"","",m3p/m3sw,3.04,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-35,Cabo Verde,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-36,Cayman Islands,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-37,Central African Republic,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-38,Sri Lanka,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-39,Chad,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-40,Chile,c18,Wood residues,"","",m3p/m3sw,3.23,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-41,"China, mainland",c18,Wood residues,"","",m3p/m3sw,3.05,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-42,Christmas Island,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-43,Cocos (Keeling) Islands,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-44,Colombia,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-45,Comoros,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-46,Congo,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-47,Cook Islands,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-48,Costa Rica,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-49,Cuba,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-50,Cyprus,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-52,Azerbaijan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-53,Benin,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-54,Denmark,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-55,Dominica,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-56,Dominican Republic,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-57,Belarus,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-58,Ecuador,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-59,Egypt,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-60,El Salvador,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-61,Equatorial Guinea,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-63,Estonia,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-65,Falkland Islands (Malvinas),c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-66,Fiji,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-67,Finland,c18,Wood residues,"","",m3p/m3sw,2.55,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-68,France,c18,Wood residues,"","",m3p/m3sw,3,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-70,French Polynesia,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-71,French Southern and Antarctic Territories,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-72,Djibouti,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-73,Georgia,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-74,Gabon,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-75,Gambia,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-79,Germany,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-80,Bosnia and Herzegovina,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-81,Ghana,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-82,Gibraltar,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-83,Kiribati,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-84,Greece,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-85,Greenland,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-86,Grenada,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-88,Guam,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-89,Guatemala,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-90,Guinea,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-91,Guyana,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-93,Haiti,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-95,Honduras,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-96,"China, Hong Kong SAR",c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-97,Hungary,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-98,Croatia,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-99,Iceland,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-100,India,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-101,Indonesia,c18,Wood residues,"","",m3p/m3sw,2.8,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-102,Iran (Islamic Republic of),c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-103,Iraq,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-104,Ireland,c18,Wood residues,"","",m3p/m3sw,2.7,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-105,Israel,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-106,Italy,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-107,Cote d'Ivoire,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-108,Kazakhstan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-109,Jamaica,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-110,Japan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-112,Jordan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-113,Kyrgyzstan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-114,Kenya,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-115,Cambodia,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-116,Democratic People's Republic of Korea,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-117,Republic of Korea,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-118,Kuwait,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-119,Latvia,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-120,Lao People's Democratic Republic,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-121,Lebanon,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-123,Liberia,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-124,Libya,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-126,Lithuania,c18,Wood residues,"","",m3p/m3sw,3.03,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-127,Marshall Islands,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-128,"China, Macao SAR",c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-129,Madagascar,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-130,Malawi,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-131,Malaysia,c18,Wood residues,"","",m3p/m3sw,2.8,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-132,Maldives,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-133,Mali,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-134,Malta,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-136,Mauritania,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-137,Mauritius,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-138,Mexico,c18,Wood residues,"","",m3p/m3sw,2.5,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-141,Mongolia,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-142,Montserrat,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-143,Morocco,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-144,Mozambique,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-145,Micronesia (Federated States of),c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-146,Republic of Moldova,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-148,Nauru,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-149,Nepal,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-150,Netherlands,c18,Wood residues,"","",m3p/m3sw,2.86,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-151,Netherlands Antilles,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-153,New Caledonia,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-154,North Macedonia,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-155,Vanuatu,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-156,New Zealand,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-157,Nicaragua,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-158,Niger,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-159,Nigeria,c18,Wood residues,"","",m3p/m3sw,2.36,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-160,Niue,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-161,Norfolk Island,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-162,Norway,c18,Wood residues,"","",m3p/m3sw,3.3,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-163,Northern Mariana Islands,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-165,Pakistan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-166,Panama,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-167,Czechia,c18,Wood residues,"","",m3p/m3sw,2.88,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-168,Papua New Guinea,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-169,Paraguay,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-170,Peru,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-171,Philippines,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-172,Pitcairn Islands,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-173,Poland,c18,Wood residues,"","",m3p/m3sw,2.86,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-174,Portugal,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-175,Guinea-Bissau,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-176,Timor-Leste,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-178,Eritrea,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-179,Qatar,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-180,Palau,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-181,Zimbabwe,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-183,Romania,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-184,Rwanda,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-185,Russian Federation,c18,Wood residues,"","",m3p/m3sw,3.03,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-186,Serbia and Montenegro,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-187,"Saint Helena, Ascension and Tristan da Cunha",c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-188,Saint Kitts and Nevis,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-189,Saint Lucia,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-190,Saint Pierre and Miquelon,c18,Wood residues,"","",m3p/m3sw,3.04,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-191,Saint Vincent and the Grenadines,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-192,San Marino,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-193,Sao Tome and Principe,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-194,Saudi Arabia,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-195,Senegal,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-196,Seychelles,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-197,Sierra Leone,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-198,Slovenia,c18,Wood residues,"","",m3p/m3sw,3,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-199,Slovakia,c18,Wood residues,"","",m3p/m3sw,3.38,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-200,Singapore,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-201,Somalia,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-202,South Africa,c18,Wood residues,"","",m3p/m3sw,3.76,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-203,Spain,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-207,Suriname,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-208,Tajikistan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-210,Sweden,c18,Wood residues,"","",m3p/m3sw,2.7,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-211,Switzerland,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-212,Syrian Arab Republic,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-213,Turkmenistan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-215,United Republic of Tanzania,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-216,Thailand,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-217,Togo,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-218,Tokelau,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-219,Tonga,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-220,Trinidad and Tobago,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-221,Oman,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-222,Tunisia,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-223,Turkey,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-224,Turks and Caicos Islands,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-225,United Arab Emirates,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-226,Uganda,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-227,Tuvalu,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-229,United Kingdom,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-230,Ukraine,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-231,United States of America,c18,Wood residues,"","",m3p/m3sw,3.04,cf_use,m3 loose to solid m3,"FAO, ITTO and United Nations (2020)"
-233,Burkina Faso,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-234,Uruguay,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-235,Uzbekistan,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-236,Venezuela (Bolivarian Republic of),c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-237,Viet Nam,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-238,Ethiopia,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-239,British Virgin Islands,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-243,Wallis and Futuna Islands,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-244,Samoa,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
-249,Yemen,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-250,Democratic Republic of the Congo,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-251,Zambia,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-255,Belgium,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-256,Luxembourg,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-258,Anguilla,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-272,Serbia,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-273,Montenegro,c18,Wood residues,"","",m3p/m3sw,2.93272727272727,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-276,Sudan,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-277,South Sudan,c18,Wood residues,"","",m3p/m3sw,3.06,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-279,Curaçao,c18,Wood residues,"","",m3p/m3sw,2.865,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-299,Palestine,c18,Wood residues,"","",m3p/m3sw,2.92,cf_use,m3 loose to solid m3,"Continental average based on FAO, ITTO and United Nations (2020)"
-999,RoW,c18,Wood residues,"","",m3p/m3sw,2.96354545454545,cf_use,m3 loose to solid m3,"World average based on FAO, ITTO and United Nations (2020)"
+1,Armenia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+2,Afghanistan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+3,Albania,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+4,Algeria,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+6,Andorra,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+7,Angola,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+9,Argentina,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+10,Australia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+11,Austria,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+12,Bahamas,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+13,Bahrain,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+14,Barbados,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+15,Belgium-Luxembourg,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+16,Bangladesh,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+17,Bermuda,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+18,Bhutan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+19,Bolivia (Plurinational State of),c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+21,Brazil,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+22,Aruba,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+23,Belize,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+24,British Indian Ocean Territory,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+25,Solomon Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+26,Brunei Darussalam,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+27,Bulgaria,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+28,Myanmar,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+29,Burundi,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+32,Cameroon,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+33,Canada,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+35,Cabo Verde,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+36,Cayman Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+37,Central African Republic,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+38,Sri Lanka,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+39,Chad,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+40,Chile,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+41,"China, mainland",c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+42,Christmas Island,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+43,Cocos (Keeling) Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+44,Colombia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+45,Comoros,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+46,Congo,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+47,Cook Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+48,Costa Rica,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+49,Cuba,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+50,Cyprus,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+52,Azerbaijan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+53,Benin,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+54,Denmark,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+55,Dominica,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+56,Dominican Republic,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+57,Belarus,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+58,Ecuador,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+59,Egypt,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+60,El Salvador,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+61,Equatorial Guinea,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+63,Estonia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+65,Falkland Islands (Malvinas),c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+66,Fiji,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+67,Finland,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+68,France,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+70,French Polynesia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+71,French Southern and Antarctic Territories,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+72,Djibouti,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+73,Georgia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+74,Gabon,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+75,Gambia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+79,Germany,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+80,Bosnia and Herzegovina,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+81,Ghana,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+82,Gibraltar,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+83,Kiribati,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+84,Greece,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+85,Greenland,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+86,Grenada,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+88,Guam,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+89,Guatemala,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+90,Guinea,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+91,Guyana,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+93,Haiti,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+95,Honduras,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+96,"China, Hong Kong SAR",c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+97,Hungary,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+98,Croatia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+99,Iceland,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+100,India,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+101,Indonesia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+102,Iran (Islamic Republic of),c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+103,Iraq,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+104,Ireland,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+105,Israel,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+106,Italy,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+107,Cote d'Ivoire,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+108,Kazakhstan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+109,Jamaica,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+110,Japan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+112,Jordan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+113,Kyrgyzstan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+114,Kenya,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+115,Cambodia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+116,Democratic People's Republic of Korea,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+117,Republic of Korea,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+118,Kuwait,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+119,Latvia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+120,Lao People's Democratic Republic,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+121,Lebanon,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+123,Liberia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+124,Libya,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+126,Lithuania,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+127,Marshall Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+128,"China, Macao SAR",c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+129,Madagascar,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+130,Malawi,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+131,Malaysia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+132,Maldives,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+133,Mali,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+134,Malta,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+136,Mauritania,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+137,Mauritius,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+138,Mexico,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+141,Mongolia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+142,Montserrat,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+143,Morocco,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+144,Mozambique,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+145,Micronesia (Federated States of),c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+146,Republic of Moldova,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+148,Nauru,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+149,Nepal,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+150,Netherlands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+151,Netherlands Antilles,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+153,New Caledonia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+154,North Macedonia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+155,Vanuatu,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+156,New Zealand,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+157,Nicaragua,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+158,Niger,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+159,Nigeria,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+160,Niue,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+161,Norfolk Island,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+162,Norway,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+163,Northern Mariana Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+165,Pakistan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+166,Panama,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+167,Czechia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+168,Papua New Guinea,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+169,Paraguay,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+170,Peru,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+171,Philippines,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+172,Pitcairn Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+173,Poland,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+174,Portugal,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+175,Guinea-Bissau,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+176,Timor-Leste,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+178,Eritrea,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+179,Qatar,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+180,Palau,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+181,Zimbabwe,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+183,Romania,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+184,Rwanda,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+185,Russian Federation,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+186,Serbia and Montenegro,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+187,"Saint Helena, Ascension and Tristan da Cunha",c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+188,Saint Kitts and Nevis,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+189,Saint Lucia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+190,Saint Pierre and Miquelon,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+191,Saint Vincent and the Grenadines,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+192,San Marino,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+193,Sao Tome and Principe,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+194,Saudi Arabia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+195,Senegal,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+196,Seychelles,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+197,Sierra Leone,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+198,Slovenia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+199,Slovakia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+200,Singapore,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+201,Somalia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+202,South Africa,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+203,Spain,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+207,Suriname,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+208,Tajikistan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+210,Sweden,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+211,Switzerland,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+212,Syrian Arab Republic,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+213,Turkmenistan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+215,United Republic of Tanzania,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+216,Thailand,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+217,Togo,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+218,Tokelau,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+219,Tonga,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+220,Trinidad and Tobago,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+221,Oman,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+222,Tunisia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+223,Turkey,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+224,Turks and Caicos Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+225,United Arab Emirates,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+226,Uganda,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+227,Tuvalu,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+229,United Kingdom,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+230,Ukraine,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+231,United States of America,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+233,Burkina Faso,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+234,Uruguay,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+235,Uzbekistan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+236,Venezuela (Bolivarian Republic of),c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+237,Viet Nam,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+238,Ethiopia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+239,British Virgin Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+243,Wallis and Futuna Islands,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+244,Samoa,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+249,Yemen,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+250,Democratic Republic of the Congo,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+251,Zambia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+255,Belgium,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+256,Luxembourg,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+258,Anguilla,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+272,Serbia,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+273,Montenegro,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+276,Sudan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+277,South Sudan,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+279,Curaçao,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+299,Palestine,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+999,RoW,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
+1,Armenia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+2,Afghanistan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+3,Albania,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+4,Algeria,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+6,Andorra,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+7,Angola,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+9,Argentina,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+10,Australia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+11,Austria,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+12,Bahamas,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+13,Bahrain,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+14,Barbados,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+15,Belgium-Luxembourg,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+16,Bangladesh,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+17,Bermuda,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+18,Bhutan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+19,Bolivia (Plurinational State of),c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+21,Brazil,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+22,Aruba,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+23,Belize,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+24,British Indian Ocean Territory,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+25,Solomon Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+26,Brunei Darussalam,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+27,Bulgaria,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+28,Myanmar,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+29,Burundi,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+32,Cameroon,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+33,Canada,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+35,Cabo Verde,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+36,Cayman Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+37,Central African Republic,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+38,Sri Lanka,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+39,Chad,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+40,Chile,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+41,"China, mainland",c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+42,Christmas Island,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+43,Cocos (Keeling) Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+44,Colombia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+45,Comoros,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+46,Congo,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+47,Cook Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+48,Costa Rica,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+49,Cuba,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+50,Cyprus,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+52,Azerbaijan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+53,Benin,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+54,Denmark,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+55,Dominica,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+56,Dominican Republic,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+57,Belarus,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+58,Ecuador,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+59,Egypt,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+60,El Salvador,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+61,Equatorial Guinea,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+63,Estonia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+65,Falkland Islands (Malvinas),c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+66,Fiji,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+67,Finland,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+68,France,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+70,French Polynesia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+71,French Southern and Antarctic Territories,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+72,Djibouti,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+73,Georgia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+74,Gabon,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+75,Gambia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+79,Germany,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+80,Bosnia and Herzegovina,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+81,Ghana,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+82,Gibraltar,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+83,Kiribati,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+84,Greece,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+85,Greenland,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+86,Grenada,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+88,Guam,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+89,Guatemala,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+90,Guinea,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+91,Guyana,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+93,Haiti,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+95,Honduras,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+96,"China, Hong Kong SAR",c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+97,Hungary,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+98,Croatia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+99,Iceland,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+100,India,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+101,Indonesia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+102,Iran (Islamic Republic of),c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+103,Iraq,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+104,Ireland,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+105,Israel,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+106,Italy,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+107,Cote d'Ivoire,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+108,Kazakhstan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+109,Jamaica,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+110,Japan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+112,Jordan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+113,Kyrgyzstan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+114,Kenya,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+115,Cambodia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+116,Democratic People's Republic of Korea,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+117,Republic of Korea,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+118,Kuwait,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+119,Latvia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+120,Lao People's Democratic Republic,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+121,Lebanon,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+123,Liberia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+124,Libya,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+126,Lithuania,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+127,Marshall Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+128,"China, Macao SAR",c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+129,Madagascar,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+130,Malawi,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+131,Malaysia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+132,Maldives,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+133,Mali,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+134,Malta,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+136,Mauritania,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+137,Mauritius,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+138,Mexico,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+141,Mongolia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+142,Montserrat,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+143,Morocco,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+144,Mozambique,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+145,Micronesia (Federated States of),c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+146,Republic of Moldova,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+148,Nauru,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+149,Nepal,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+150,Netherlands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+151,Netherlands Antilles,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+153,New Caledonia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+154,North Macedonia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+155,Vanuatu,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+156,New Zealand,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+157,Nicaragua,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+158,Niger,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+159,Nigeria,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+160,Niue,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+161,Norfolk Island,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+162,Norway,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+163,Northern Mariana Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+165,Pakistan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+166,Panama,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+167,Czechia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+168,Papua New Guinea,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+169,Paraguay,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+170,Peru,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+171,Philippines,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+172,Pitcairn Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+173,Poland,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+174,Portugal,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+175,Guinea-Bissau,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+176,Timor-Leste,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+178,Eritrea,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+179,Qatar,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+180,Palau,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+181,Zimbabwe,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+183,Romania,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+184,Rwanda,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+185,Russian Federation,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+186,Serbia and Montenegro,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+187,"Saint Helena, Ascension and Tristan da Cunha",c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+188,Saint Kitts and Nevis,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+189,Saint Lucia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+190,Saint Pierre and Miquelon,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+191,Saint Vincent and the Grenadines,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+192,San Marino,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+193,Sao Tome and Principe,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+194,Saudi Arabia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+195,Senegal,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+196,Seychelles,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+197,Sierra Leone,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+198,Slovenia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+199,Slovakia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+200,Singapore,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+201,Somalia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+202,South Africa,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+203,Spain,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+207,Suriname,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+208,Tajikistan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+210,Sweden,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+211,Switzerland,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+212,Syrian Arab Republic,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+213,Turkmenistan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+215,United Republic of Tanzania,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+216,Thailand,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+217,Togo,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+218,Tokelau,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+219,Tonga,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+220,Trinidad and Tobago,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+221,Oman,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+222,Tunisia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+223,Turkey,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+224,Turks and Caicos Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+225,United Arab Emirates,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+226,Uganda,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+227,Tuvalu,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+229,United Kingdom,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+230,Ukraine,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+231,United States of America,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+233,Burkina Faso,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+234,Uruguay,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+235,Uzbekistan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+236,Venezuela (Bolivarian Republic of),c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+237,Viet Nam,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+238,Ethiopia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+239,British Virgin Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+243,Wallis and Futuna Islands,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+244,Samoa,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+249,Yemen,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+250,Democratic Republic of the Congo,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+251,Zambia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+255,Belgium,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+256,Luxembourg,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+258,Anguilla,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+272,Serbia,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+273,Montenegro,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+276,Sudan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+277,South Sudan,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+279,Curaçao,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+299,Palestine,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
+999,RoW,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
 1,Armenia,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
 2,Afghanistan,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
 3,Albania,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
