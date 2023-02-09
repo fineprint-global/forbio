@@ -61,9 +61,6 @@ Scripts are saved in folder "R". This is the order in which scripts should be ru
 - `12_extensions.R` for building the environmental extensions table
 - `13_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
 
-The following scripts should be ignored for now (work in progress):
-- `01_tidy_iea.R`
-
 
 ## Acknowledgement
 This project gratefully acknowledges financial support from Austria Science Fund (FWF) as part of the [MF-Globe](https://www.wu.ac.at/mfglobe) project, the ERC as part of the [FINEPRINT](https://www.fineprint.global/) project and the European Union’s Horizon Europe research and innovation programme under grant agreement No. 101059379 as part of the [BAMBOO] (https://bamboo-horizon.eu/index.html) project
