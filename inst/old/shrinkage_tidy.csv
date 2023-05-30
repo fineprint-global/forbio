@@ -7,7 +7,6 @@ area_code,area,proc_code,process,shrinkage
 ,NAM,p04,"Sawmill industry, coniferous",3.96039603960396
 4,Algeria,p04,"Sawmill industry, coniferous",3
 7,Angola,p04,"Sawmill industry, coniferous",3
-20,Botswana,p04,"Sawmill industry, coniferous",3
 29,Burundi,p04,"Sawmill industry, coniferous",3
 32,Cameroon,p04,"Sawmill industry, coniferous",3
 35,Cabo Verde,p04,"Sawmill industry, coniferous",3
@@ -25,7 +24,6 @@ area_code,area,proc_code,process,shrinkage
 90,Guinea,p04,"Sawmill industry, coniferous",3
 107,Cote d'Ivoire,p04,"Sawmill industry, coniferous",3
 114,Kenya,p04,"Sawmill industry, coniferous",3
-122,Lesotho,p04,"Sawmill industry, coniferous",3
 123,Liberia,p04,"Sawmill industry, coniferous",3
 124,Libya,p04,"Sawmill industry, coniferous",3
 129,Madagascar,p04,"Sawmill industry, coniferous",3
@@ -35,13 +33,11 @@ area_code,area,proc_code,process,shrinkage
 137,Mauritius,p04,"Sawmill industry, coniferous",3
 143,Morocco,p04,"Sawmill industry, coniferous",3
 144,Mozambique,p04,"Sawmill industry, coniferous",3
-147,Namibia,p04,"Sawmill industry, coniferous",3
 158,Niger,p04,"Sawmill industry, coniferous",3
 159,Nigeria,p04,"Sawmill industry, coniferous",3
 175,Guinea-Bissau,p04,"Sawmill industry, coniferous",3
 178,Eritrea,p04,"Sawmill industry, coniferous",3
 181,Zimbabwe,p04,"Sawmill industry, coniferous",3
-182,Reunion,p04,"Sawmill industry, coniferous",3
 184,Rwanda,p04,"Sawmill industry, coniferous",3
 187,"Saint Helena, Ascension and Tristan da Cunha",p04,"Sawnmill industry, coniferous",3
 193,Sao Tome and Principe,p04,"Sawmill industry, coniferous",3
@@ -50,8 +46,6 @@ area_code,area,proc_code,process,shrinkage
 197,Sierra Leone,p04,"Sawmill industry, coniferous",3
 201,Somalia,p04,"Sawmill industry, coniferous",3
 202,South Africa,p04,"Sawmill industry, coniferous",3
-205,Western Sahara,p04,"Sawnmill industry, coniferous",3
-209,Eswatini,p04,"Sawmill industry, coniferous",3
 215,United Republic of Tanzania,p04,"Sawmill industry, coniferous",3
 217,Togo,p04,"Sawmill industry, coniferous",3
 219,Tonga,p04,"Sawmill industry, coniferous",3
@@ -61,7 +55,6 @@ area_code,area,proc_code,process,shrinkage
 238,Ethiopia,p04,"Sawmill industry, coniferous",3
 250,Democratic Republic of the Congo,p04,"Sawmill industry, coniferous",3
 251,Zambia,p04,"Sawmill industry, coniferous",3
-270,Mayotte,p04,"Sawmill industry, coniferous",3
 276,Sudan,p04,"Sawmill industry, coniferous",3
 277,South Sudan,p04,"Sawmill industry, coniferous",3
 1,Armenia,p04,"Sawmill industry, coniferous",4.95049504950495
@@ -97,21 +90,19 @@ area_code,area,proc_code,process,shrinkage
 132,Maldives,p04,"Sawmill industry, coniferous",4.95049504950495
 141,Mongolia,p04,"Sawmill industry, coniferous",4.95049504950495
 149,Nepal,p04,"Sawmill industry, coniferous",4.95049504950495
-164,Pacific Islands Trust Territory,p04,"Sawnmill industry, coniferous",4.95049504950495
 165,Pakistan,p04,"Sawmill industry, coniferous",4.95049504950495
 171,Philippines,p04,"Sawmill industry, coniferous",4.95049504950495
 176,Timor-Leste,p04,"Sawmill industry, coniferous",4.95049504950495
 179,Qatar,p04,"Sawmill industry, coniferous",4.95049504950495
+185,Russian Federation,p04,"Sawmill industry, coniferous",4.95049504950495
 194,Saudi Arabia,p04,"Sawmill industry, coniferous",4.95049504950495
 200,Singapore,p04,"Sawmill industry, coniferous",4.95049504950495
 208,Tajikistan,p04,"Sawmill industry, coniferous",4.95049504950495
 212,Syrian Arab Republic,p04,"Sawmill industry, coniferous",4.95049504950495
 213,Turkmenistan,p04,"Sawmill industry, coniferous",4.95049504950495
-214,"China, Taiwan Province of",p04,"Sawmill industry, coniferous",4.95049504950495
 216,Thailand,p04,"Sawmill industry, coniferous",4.95049504950495
 221,Oman,p04,"Sawmill industry, coniferous",4.95049504950495
 225,United Arab Emirates,p04,"Sawmill industry, coniferous",4.95049504950495
-228,USSR,p04,"Sawnmill industry, coniferous",4.95049504950495
 235,Uzbekistan,p04,"Sawmill industry, coniferous",4.95049504950495
 237,Viet Nam,p04,"Sawmill industry, coniferous",4.95049504950495
 249,Yemen,p04,"Sawmill industry, coniferous",4.95049504950495
@@ -122,11 +113,9 @@ area_code,area,proc_code,process,shrinkage
 15,Belgium-Luxembourg,p04,"Sawmill industry, coniferous",4.95049504950495
 27,Bulgaria,p04,"Sawmill industry, coniferous",4.95049504950495
 50,Cyprus,p04,"Sawmill industry, coniferous",4.95049504950495
-51,Czechoslovakia,p04,"Sawmill industry, coniferous",4.95049504950495
 54,Denmark,p04,"Sawmill industry, coniferous",2
 57,Belarus,p04,"Sawmill industry, coniferous",4.95049504950495
 63,Estonia,p04,"Sawmill industry, coniferous",4.95049504950495
-64,Faroe Islands,p04,"Sawmill industry, coniferous",4.95049504950495
 67,Finland,p04,"Sawmill industry, coniferous",5
 68,France,p04,"Sawmill industry, coniferous",4
 79,Germany,p04,"Sawmill industry, coniferous",2
@@ -134,14 +123,12 @@ area_code,area,proc_code,process,shrinkage
 82,Gibraltar,p04,"Sawmill industry, coniferous",4.95049504950495
 84,Greece,p04,"Sawmill industry, coniferous",4.95049504950495
 85,Greenland,p04,"Sawnmill industry, coniferous",4.95049504950495
-94,Holy See,p04,"Sawnmill industry, coniferous",4.95049504950495
 97,Hungary,p04,"Sawmill industry, coniferous",4.95049504950495
 98,Croatia,p04,"Sawmill industry, coniferous",4.95049504950495
 99,Iceland,p04,"Sawmill industry, coniferous",4.95049504950495
 104,Ireland,p04,"Sawmill industry, coniferous",1
 106,Italy,p04,"Sawmill industry, coniferous",4.95049504950495
 119,Latvia,p04,"Sawmill industry, coniferous",4.95049504950495
-125,Liechtenstein,p04,"Sawmill industry, coniferous",4.95049504950495
 126,Lithuania,p04,"Sawmill industry, coniferous",5
 134,Malta,p04,"Sawmill industry, coniferous",4.95049504950495
 146,Republic of Moldova,p04,"Sawmill industry, coniferous",4.95049504950495
@@ -152,7 +139,6 @@ area_code,area,proc_code,process,shrinkage
 173,Poland,p04,"Sawmill industry, coniferous",2
 174,Portugal,p04,"Sawmill industry, coniferous",5.43478260869565
 183,Romania,p04,"Sawmill industry, coniferous",4.95049504950495
-185,Russian Federation,p04,"Sawmill industry, coniferous",4.95049504950495
 186,Serbia and Montenegro,p04,"Sawmill industry, coniferous",4.95049504950495
 192,San Marino,p04,"Sawnmill industry, coniferous",4.95049504950495
 198,Slovenia,p04,"Sawmill industry, coniferous",5
@@ -163,12 +149,10 @@ area_code,area,proc_code,process,shrinkage
 223,Turkey,p04,"Sawmill industry, coniferous",4.95049504950495
 229,United Kingdom,p04,"Sawmill industry, coniferous",3
 230,Ukraine,p04,"Sawmill industry, coniferous",6.45161290322581
-248,Yugoslav SFR,p04,"Sawnmill industry, coniferous",4.95049504950495
 255,Belgium,p04,"Sawmill industry, coniferous",4.95049504950495
 256,Luxembourg,p04,"Sawmill industry, coniferous",4.95049504950495
 272,Serbia,p04,"Sawmill industry, coniferous",4.95049504950495
 273,Montenegro,p04,"Sawmill industry, coniferous",4.95049504950495
-8,Antigua and Barbuda,p04,"Sawnmill industry, coniferous",0
 9,Argentina,p04,"Sawmill industry, coniferous",0
 12,Bahamas,p04,"Sawmill industry, coniferous",0
 14,Barbados,p04,"Sawmill industry, coniferous",0
@@ -187,15 +171,12 @@ area_code,area,proc_code,process,shrinkage
 58,Ecuador,p04,"Sawmill industry, coniferous",0
 60,El Salvador,p04,"Sawmill industry, coniferous",0
 65,Falkland Islands (Malvinas),p04,"Sawmill industry, coniferous",0
-69,French Guyana,p04,"Sawmill industry, coniferous",0
 86,Grenada,p04,"Sawnmill industry, coniferous",0
-87,Guadeloupe,p04,"Sawmill industry, coniferous",0
 89,Guatemala,p04,"Sawmill industry, coniferous",0
 91,Guyana,p04,"Sawmill industry, coniferous",0
 93,Haiti,p04,"Sawmill industry, coniferous",0
 95,Honduras,p04,"Sawmill industry, coniferous",0
 109,Jamaica,p04,"Sawmill industry, coniferous",0
-135,Martinique,p04,"Sawmill industry, coniferous",0
 138,Mexico,p04,"Sawmill industry, coniferous",0
 142,Montserrat,p04,"Sawnmill industry, coniferous",0
 151,Netherlands Antilles,p04,"Sawmill industry, coniferous",0
@@ -214,11 +195,9 @@ area_code,area,proc_code,process,shrinkage
 239,British Virgin Islands,p04,"Sawmill industry, coniferous",0
 258,Anguilla,p04,"Sawnmill industry, coniferous",0
 279,Curaçao,p04,"Sawnmill industry, coniferous",0
-281,Saint-Martin (French Part),p04,"Sawnmill industry, coniferous",0
 33,Canada,p04,"Sawmill industry, coniferous",4
 190,Saint Pierre and Miquelon,p04,"Sawmill industry, coniferous",3.96039603960396
 231,United States of America,p04,"Sawmill industry, coniferous",4
-5,American Samoa,p04,"Sawnmill industry, coniferous",4.21417947446703
 10,Australia,p04,"Sawmill industry, coniferous",4.21417947446703
 25,Solomon Islands,p04,"Sawmill industry, coniferous",4.21417947446703
 42,Christmas Island,p04,"Sawmill industry, coniferous",4.21417947446703
@@ -243,12 +222,9 @@ area_code,area,proc_code,process,shrinkage
 180,Palau,p04,"Sawnmill industry, coniferous",4.21417947446703
 218,Tokelau,p04,"Sawnmill industry, coniferous",4.21417947446703
 227,Tuvalu,p04,"Sawnmill industry, coniferous",4.21417947446703
-242,Wake Island,p04,"Sawnmill industry, coniferous",4.21417947446703
 243,Wallis and Futuna Islands,p04,"Sawnmill industry, coniferous",4.21417947446703
 244,Samoa,p04,"Sawmill industry, coniferous",4.21417947446703
 999,RoW,p04,"Sawnmill industry, coniferous",4.21417947446703
-252,Unspecified Area,p04,"Sawnmill industry, coniferous",4.21417947446703
-254,Others (adjustment),p04,"Sawnmill industry, coniferous",4.21417947446703
 ,ASI,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 ,EUR,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 ,AFR,p05,"Sawmill industry, non-coniferous all",7
@@ -257,7 +233,6 @@ area_code,area,proc_code,process,shrinkage
 ,NAM,p05,"Sawmill industry, non-coniferous all",2.94117647058824
 4,Algeria,p05,"Sawmill industry, non-coniferous all",7
 7,Angola,p05,"Sawmill industry, non-coniferous all",7
-20,Botswana,p05,"Sawmill industry, non-coniferous all",7
 29,Burundi,p05,"Sawmill industry, non-coniferous all",7
 32,Cameroon,p05,"Sawmill industry, non-coniferous all",7
 35,Cabo Verde,p05,"Sawmill industry, non-coniferous all",7
@@ -275,7 +250,6 @@ area_code,area,proc_code,process,shrinkage
 90,Guinea,p05,"Sawmill industry, non-coniferous all",7
 107,Cote d'Ivoire,p05,"Sawmill industry, non-coniferous all",7
 114,Kenya,p05,"Sawmill industry, non-coniferous all",7
-122,Lesotho,p05,"Sawmill industry, non-coniferous all",7
 123,Liberia,p05,"Sawmill industry, non-coniferous all",7
 124,Libya,p05,"Sawmill industry, non-coniferous all",7
 129,Madagascar,p05,"Sawmill industry, non-coniferous all",7
@@ -285,13 +259,11 @@ area_code,area,proc_code,process,shrinkage
 137,Mauritius,p05,"Sawmill industry, non-coniferous all",7
 143,Morocco,p05,"Sawmill industry, non-coniferous all",7
 144,Mozambique,p05,"Sawmill industry, non-coniferous all",7
-147,Namibia,p05,"Sawmill industry, non-coniferous all",7
 158,Niger,p05,"Sawmill industry, non-coniferous all",7
 159,Nigeria,p05,"Sawmill industry, non-coniferous all",7
 175,Guinea-Bissau,p05,"Sawmill industry, non-coniferous all",7
 178,Eritrea,p05,"Sawmill industry, non-coniferous all",7
 181,Zimbabwe,p05,"Sawmill industry, non-coniferous all",7
-182,Reunion,p05,"Sawmill industry, non-coniferous all",7
 184,Rwanda,p05,"Sawmill industry, non-coniferous all",7
 187,"Saint Helena, Ascension and Tristan da Cunha",p05,"Sawnmill industry, non-coniferous all",7
 193,Sao Tome and Principe,p05,"Sawmill industry, non-coniferous all",7
@@ -300,8 +272,6 @@ area_code,area,proc_code,process,shrinkage
 197,Sierra Leone,p05,"Sawmill industry, non-coniferous all",7
 201,Somalia,p05,"Sawmill industry, non-coniferous all",7
 202,South Africa,p05,"Sawmill industry, non-coniferous all",7
-205,Western Sahara,p05,"Sawnmill industry, non-coniferous all",7
-209,Eswatini,p05,"Sawmill industry, non-coniferous all",7
 215,United Republic of Tanzania,p05,"Sawmill industry, non-coniferous all",7
 217,Togo,p05,"Sawmill industry, non-coniferous all",7
 219,Tonga,p05,"Sawmill industry, non-coniferous all",7
@@ -311,7 +281,6 @@ area_code,area,proc_code,process,shrinkage
 238,Ethiopia,p05,"Sawmill industry, non-coniferous all",7
 250,Democratic Republic of the Congo,p05,"Sawmill industry, non-coniferous all",7
 251,Zambia,p05,"Sawmill industry, non-coniferous all",7
-270,Mayotte,p05,"Sawmill industry, non-coniferous all",7
 276,Sudan,p05,"Sawmill industry, non-coniferous all",7
 277,South Sudan,p05,"Sawmill industry, non-coniferous all",7
 1,Armenia,p05,"Sawmill industry, non-coniferous all",5.94059405940594
@@ -347,21 +316,19 @@ area_code,area,proc_code,process,shrinkage
 132,Maldives,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 141,Mongolia,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 149,Nepal,p05,"Sawmill industry, non-coniferous all",5.94059405940594
-164,Pacific Islands Trust Territory,p05,"Sawnmill industry, non-coniferous all",5.94059405940594
 165,Pakistan,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 171,Philippines,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 176,Timor-Leste,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 179,Qatar,p05,"Sawmill industry, non-coniferous all",5.94059405940594
+185,Russian Federation,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 194,Saudi Arabia,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 200,Singapore,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 208,Tajikistan,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 212,Syrian Arab Republic,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 213,Turkmenistan,p05,"Sawmill industry, non-coniferous all",5.94059405940594
-214,"China, Taiwan Province of",p05,"Sawmill industry, non-coniferous all",5.94059405940594
 216,Thailand,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 221,Oman,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 225,United Arab Emirates,p05,"Sawmill industry, non-coniferous all",5.94059405940594
-228,USSR,p05,"Sawnmill industry, non-coniferous all",5.94059405940594
 235,Uzbekistan,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 237,Viet Nam,p05,"Sawmill industry, non-coniferous all",5.94059405940594
 249,Yemen,p05,"Sawmill industry, non-coniferous all",5.94059405940594
@@ -372,11 +339,9 @@ area_code,area,proc_code,process,shrinkage
 15,Belgium-Luxembourg,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 27,Bulgaria,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 50,Cyprus,p05,"Sawmill industry, non-coniferous all",4.95049504950495
-51,Czechoslovakia,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 54,Denmark,p05,"Sawmill industry, non-coniferous all",3
 57,Belarus,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 63,Estonia,p05,"Sawmill industry, non-coniferous all",4.95049504950495
-64,Faroe Islands,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 67,Finland,p05,"Sawmill industry, non-coniferous all",4.69387755102041
 68,France,p05,"Sawmill industry, non-coniferous all",3
 79,Germany,p05,"Sawmill industry, non-coniferous all",4.12371134020619
@@ -384,14 +349,12 @@ area_code,area,proc_code,process,shrinkage
 82,Gibraltar,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 84,Greece,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 85,Greenland,p05,"Sawnmill industry, non-coniferous all",4.95049504950495
-94,Holy See,p05,"Sawnmill industry, non-coniferous all",4.95049504950495
 97,Hungary,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 98,Croatia,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 99,Iceland,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 104,Ireland,p05,"Sawmill industry, non-coniferous all",1
 106,Italy,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 119,Latvia,p05,"Sawmill industry, non-coniferous all",4.95049504950495
-125,Liechtenstein,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 126,Lithuania,p05,"Sawmill industry, non-coniferous all",5
 134,Malta,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 146,Republic of Moldova,p05,"Sawmill industry, non-coniferous all",4.95049504950495
@@ -402,7 +365,6 @@ area_code,area,proc_code,process,shrinkage
 173,Poland,p05,"Sawmill industry, non-coniferous all",2
 174,Portugal,p05,"Sawmill industry, non-coniferous all",4.38775510204082
 183,Romania,p05,"Sawmill industry, non-coniferous all",4.95049504950495
-185,Russian Federation,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 186,Serbia and Montenegro,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 192,San Marino,p05,"Sawnmill industry, non-coniferous all",4.95049504950495
 198,Slovenia,p05,"Sawmill industry, non-coniferous all",4.95049504950495
@@ -413,12 +375,10 @@ area_code,area,proc_code,process,shrinkage
 223,Turkey,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 229,United Kingdom,p05,"Sawmill industry, non-coniferous all",6.12244897959184
 230,Ukraine,p05,"Sawmill industry, non-coniferous all",5
-248,Yugoslav SFR,p05,"Sawnmill industry, non-coniferous all",4.95049504950495
 255,Belgium,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 256,Luxembourg,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 272,Serbia,p05,"Sawmill industry, non-coniferous all",4.95049504950495
 273,Montenegro,p05,"Sawmill industry, non-coniferous all",4.95049504950495
-8,Antigua and Barbuda,p05,"Sawnmill industry, non-coniferous all",0
 9,Argentina,p05,"Sawmill industry, non-coniferous all",0
 12,Bahamas,p05,"Sawmill industry, non-coniferous all",0
 14,Barbados,p05,"Sawmill industry, non-coniferous all",0
@@ -437,15 +397,12 @@ area_code,area,proc_code,process,shrinkage
 58,Ecuador,p05,"Sawmill industry, non-coniferous all",0
 60,El Salvador,p05,"Sawmill industry, non-coniferous all",0
 65,Falkland Islands (Malvinas),p05,"Sawmill industry, non-coniferous all",0
-69,French Guyana,p05,"Sawmill industry, non-coniferous all",0
 86,Grenada,p05,"Sawnmill industry, non-coniferous all",0
-87,Guadeloupe,p05,"Sawmill industry, non-coniferous all",0
 89,Guatemala,p05,"Sawmill industry, non-coniferous all",0
 91,Guyana,p05,"Sawmill industry, non-coniferous all",5.32907051820075e-15
 93,Haiti,p05,"Sawmill industry, non-coniferous all",0
 95,Honduras,p05,"Sawmill industry, non-coniferous all",0
 109,Jamaica,p05,"Sawmill industry, non-coniferous all",0
-135,Martinique,p05,"Sawmill industry, non-coniferous all",0
 138,Mexico,p05,"Sawmill industry, non-coniferous all",0
 142,Montserrat,p05,"Sawnmill industry, non-coniferous all",0
 151,Netherlands Antilles,p05,"Sawmill industry, non-coniferous all",0
@@ -464,11 +421,9 @@ area_code,area,proc_code,process,shrinkage
 239,British Virgin Islands,p05,"Sawmill industry, non-coniferous all",0
 258,Anguilla,p05,"Sawnmill industry, non-coniferous all",0
 279,Curaçao,p05,"Sawnmill industry, non-coniferous all",0
-281,Saint-Martin (French Part),p05,"Sawnmill industry, non-coniferous all",0
 33,Canada,p05,"Sawmill industry, non-coniferous all",4
 190,Saint Pierre and Miquelon,p05,"Sawmill industry, non-coniferous all",2.94117647058824
 231,United States of America,p05,"Sawmill industry, non-coniferous all",2
-5,American Samoa,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
 10,Australia,p05,"Sawmill industry, non-coniferous all",5.14453699167075
 25,Solomon Islands,p05,"Sawmill industry, non-coniferous all",5.14453699167075
 42,Christmas Island,p05,"Sawmill industry, non-coniferous all",5.14453699167075
@@ -493,21 +448,17 @@ area_code,area,proc_code,process,shrinkage
 180,Palau,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
 218,Tokelau,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
 227,Tuvalu,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
-242,Wake Island,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
 243,Wallis and Futuna Islands,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
 244,Samoa,p05,"Sawmill industry, non-coniferous all",5.14453699167075
 999,RoW,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
-252,Unspecified Area,p05,"Sawnmill industry, non-coniferous all",5.14453699167075
-254,Others (adjustment),p05,"Sawnmill industry, non-coniferous all",5.14453699167075
 ,AFR,p06,Veneer production,4
-,ASI,p06,Veneer production,5.375
-,EUR,p06,Veneer production,6.76666666666667
+,ASI,p06,Veneer production,8.25
+,EUR,p06,Veneer production,5.32
 ,LAM,p06,Veneer production,9.3
 ,NAM,p06,Veneer production,4
-,OCE,p06,Veneer production,5.88833333333333
+,OCE,p06,Veneer production,6.174
 4,Algeria,p06,Veneer production,4
 7,Angola,p06,Veneer production,4
-20,Botswana,p06,Veneer production,4
 29,Burundi,p06,Veneer production,4
 32,Cameroon,p06,Veneer production,4
 35,Cabo Verde,p06,Veneer production,4
@@ -525,7 +476,6 @@ area_code,area,proc_code,process,shrinkage
 90,Guinea,p06,Veneer production,4
 107,Cote d'Ivoire,p06,Veneer production,4
 114,Kenya,p06,Veneer production,4
-122,Lesotho,p06,Veneer production,4
 123,Liberia,p06,Veneer production,4
 124,Libya,p06,Veneer production,4
 129,Madagascar,p06,Veneer production,4
@@ -535,13 +485,11 @@ area_code,area,proc_code,process,shrinkage
 137,Mauritius,p06,Veneer production,4
 143,Morocco,p06,Veneer production,4
 144,Mozambique,p06,Veneer production,4
-147,Namibia,p06,Veneer production,4
 158,Niger,p06,Veneer production,4
 159,Nigeria,p06,Veneer production,4
 175,Guinea-Bissau,p06,Veneer production,4
 178,Eritrea,p06,Veneer production,4
 181,Zimbabwe,p06,Veneer production,4
-182,Reunion,p06,Veneer production,4
 184,Rwanda,p06,Veneer production,4
 187,"Saint Helena, Ascension and Tristan da Cunha",p06,Veneer production,4
 193,Sao Tome and Principe,p06,Veneer production,4
@@ -550,8 +498,6 @@ area_code,area,proc_code,process,shrinkage
 197,Sierra Leone,p06,Veneer production,4
 201,Somalia,p06,Veneer production,4
 202,South Africa,p06,Veneer production,4
-205,Western Sahara,p06,Veneer production,4
-209,Eswatini,p06,Veneer production,4
 215,United Republic of Tanzania,p06,Veneer production,4
 217,Togo,p06,Veneer production,4
 219,Tonga,p06,Veneer production,4
@@ -561,114 +507,104 @@ area_code,area,proc_code,process,shrinkage
 238,Ethiopia,p06,Veneer production,4
 250,Democratic Republic of the Congo,p06,Veneer production,4
 251,Zambia,p06,Veneer production,4
-270,Mayotte,p06,Veneer production,4
 276,Sudan,p06,Veneer production,4
 277,South Sudan,p06,Veneer production,4
-1,Armenia,p06,Veneer production,5.375
-2,Afghanistan,p06,Veneer production,5.375
-13,Bahrain,p06,Veneer production,5.375
-16,Bangladesh,p06,Veneer production,5.375
-18,Bhutan,p06,Veneer production,5.375
-24,British Indian Ocean Territory,p06,Veneer production,5.375
-26,Brunei Darussalam,p06,Veneer production,5.375
-28,Myanmar,p06,Veneer production,5.375
-38,Sri Lanka,p06,Veneer production,5.375
+1,Armenia,p06,Veneer production,8.25
+2,Afghanistan,p06,Veneer production,8.25
+13,Bahrain,p06,Veneer production,8.25
+16,Bangladesh,p06,Veneer production,8.25
+18,Bhutan,p06,Veneer production,8.25
+24,British Indian Ocean Territory,p06,Veneer production,8.25
+26,Brunei Darussalam,p06,Veneer production,8.25
+28,Myanmar,p06,Veneer production,8.25
+38,Sri Lanka,p06,Veneer production,8.25
 41,"China, mainland",p06,Veneer production,2.75
-52,Azerbaijan,p06,Veneer production,5.375
-73,Georgia,p06,Veneer production,5.375
-96,"China, Hong Kong SAR",p06,Veneer production,5.375
-100,India,p06,Veneer production,5.375
-101,Indonesia,p06,Veneer production,5.375
-102,Iran (Islamic Republic of),p06,Veneer production,5.375
-103,Iraq,p06,Veneer production,5.375
-105,Israel,p06,Veneer production,5.375
-108,Kazakhstan,p06,Veneer production,5.375
-110,Japan,p06,Veneer production,5.375
-112,Jordan,p06,Veneer production,5.375
-113,Kyrgyzstan,p06,Veneer production,5.375
-115,Cambodia,p06,Veneer production,5.375
-116,Democratic People's Republic of Korea,p06,Veneer production,5.375
-117,Republic of Korea,p06,Veneer production,5.375
-118,Kuwait,p06,Veneer production,5.375
-120,Lao People's Democratic Republic,p06,Veneer production,5.375
-121,Lebanon,p06,Veneer production,5.375
-128,"China, Macao SAR",p06,Veneer production,5.375
+52,Azerbaijan,p06,Veneer production,8.25
+73,Georgia,p06,Veneer production,8.25
+96,"China, Hong Kong SAR",p06,Veneer production,8.25
+100,India,p06,Veneer production,8.25
+101,Indonesia,p06,Veneer production,8.25
+102,Iran (Islamic Republic of),p06,Veneer production,8.25
+103,Iraq,p06,Veneer production,8.25
+105,Israel,p06,Veneer production,8.25
+108,Kazakhstan,p06,Veneer production,8.25
+110,Japan,p06,Veneer production,8.25
+112,Jordan,p06,Veneer production,8.25
+113,Kyrgyzstan,p06,Veneer production,8.25
+115,Cambodia,p06,Veneer production,8.25
+116,Democratic People's Republic of Korea,p06,Veneer production,8.25
+117,Republic of Korea,p06,Veneer production,8.25
+118,Kuwait,p06,Veneer production,8.25
+120,Lao People's Democratic Republic,p06,Veneer production,8.25
+121,Lebanon,p06,Veneer production,8.25
+128,"China, Macao SAR",p06,Veneer production,8.25
 131,Malaysia,p06,Veneer production,8
-132,Maldives,p06,Veneer production,5.375
-141,Mongolia,p06,Veneer production,5.375
-149,Nepal,p06,Veneer production,5.375
-164,Pacific Islands Trust Territory,p06,Veneer production,5.375
-165,Pakistan,p06,Veneer production,5.375
-171,Philippines,p06,Veneer production,5.375
-176,Timor-Leste,p06,Veneer production,5.375
-179,Qatar,p06,Veneer production,5.375
-194,Saudi Arabia,p06,Veneer production,5.375
-200,Singapore,p06,Veneer production,5.375
-208,Tajikistan,p06,Veneer production,5.375
-212,Syrian Arab Republic,p06,Veneer production,5.375
-213,Turkmenistan,p06,Veneer production,5.375
-214,"China, Taiwan Province of",p06,Veneer production,5.375
-216,Thailand,p06,Veneer production,5.375
-221,Oman,p06,Veneer production,5.375
-225,United Arab Emirates,p06,Veneer production,5.375
-228,USSR,p06,Veneer production,5.375
-235,Uzbekistan,p06,Veneer production,5.375
-237,Viet Nam,p06,Veneer production,5.375
-249,Yemen,p06,Veneer production,5.375
-299,Palestine,p06,Veneer production,5.375
-3,Albania,p06,Veneer production,6.76666666666667
-6,Andorra,p06,Veneer production,6.76666666666667
-11,Austria,p06,Veneer production,6.76666666666667
-15,Belgium-Luxembourg,p06,Veneer production,6.76666666666667
-27,Bulgaria,p06,Veneer production,6.76666666666667
-50,Cyprus,p06,Veneer production,6.76666666666667
-51,Czechoslovakia,p06,Veneer production,6.76666666666667
-54,Denmark,p06,Veneer production,6.76666666666667
-57,Belarus,p06,Veneer production,6.76666666666667
-63,Estonia,p06,Veneer production,6.76666666666667
-64,Faroe Islands,p06,Veneer production,6.76666666666667
-67,Finland,p06,Veneer production,7.6
-68,France,p06,Veneer production,6.61579108124618
-79,Germany,p06,Veneer production,5.58032987171656
-80,Bosnia and Herzegovina,p06,Veneer production,6.76666666666667
-82,Gibraltar,p06,Veneer production,6.76666666666667
-84,Greece,p06,Veneer production,6.76666666666667
-85,Greenland,p06,Veneer production,6.76666666666667
-94,Holy See,p06,Veneer production,6.76666666666667
-97,Hungary,p06,Veneer production,6.76666666666667
-98,Croatia,p06,Veneer production,6.76666666666667
-99,Iceland,p06,Veneer production,6.76666666666667
-104,Ireland,p06,Veneer production,6.76666666666667
-106,Italy,p06,Veneer production,6.76666666666667
-119,Latvia,p06,Veneer production,6.76666666666667
-125,Liechtenstein,p06,Veneer production,6.76666666666667
-126,Lithuania,p06,Veneer production,6
-134,Malta,p06,Veneer production,6.76666666666667
-146,Republic of Moldova,p06,Veneer production,6.76666666666667
-150,Netherlands,p06,Veneer production,2
-154,North Macedonia,p06,Veneer production,6.76666666666667
-162,Norway,p06,Veneer production,6.76666666666667
-167,Czechia,p06,Veneer production,6.76666666666667
-173,Poland,p06,Veneer production,3
-174,Portugal,p06,Veneer production,6.76666666666667
-183,Romania,p06,Veneer production,6.76666666666667
+132,Maldives,p06,Veneer production,8.25
+141,Mongolia,p06,Veneer production,8.25
+149,Nepal,p06,Veneer production,8.25
+165,Pakistan,p06,Veneer production,8.25
+171,Philippines,p06,Veneer production,8.25
+176,Timor-Leste,p06,Veneer production,8.25
+179,Qatar,p06,Veneer production,8.25
 185,Russian Federation,p06,Veneer production,14
-186,Serbia and Montenegro,p06,Veneer production,6.76666666666667
-192,San Marino,p06,Veneer production,6.76666666666667
+194,Saudi Arabia,p06,Veneer production,8.25
+200,Singapore,p06,Veneer production,8.25
+208,Tajikistan,p06,Veneer production,8.25
+212,Syrian Arab Republic,p06,Veneer production,8.25
+213,Turkmenistan,p06,Veneer production,8.25
+216,Thailand,p06,Veneer production,8.25
+221,Oman,p06,Veneer production,8.25
+225,United Arab Emirates,p06,Veneer production,8.25
+235,Uzbekistan,p06,Veneer production,8.25
+237,Viet Nam,p06,Veneer production,8.25
+249,Yemen,p06,Veneer production,8.25
+299,Palestine,p06,Veneer production,8.25
+3,Albania,p06,Veneer production,5.32
+6,Andorra,p06,Veneer production,5.32
+11,Austria,p06,Veneer production,5.32
+15,Belgium-Luxembourg,p06,Veneer production,5.32
+27,Bulgaria,p06,Veneer production,5.32
+50,Cyprus,p06,Veneer production,5.32
+54,Denmark,p06,Veneer production,5.32
+57,Belarus,p06,Veneer production,5.32
+63,Estonia,p06,Veneer production,5.32
+67,Finland,p06,Veneer production,7.6
+68,France,p06,Veneer production,5.22885040530582
+79,Germany,p06,Veneer production,4.41046425939573
+80,Bosnia and Herzegovina,p06,Veneer production,5.32
+82,Gibraltar,p06,Veneer production,5.32
+84,Greece,p06,Veneer production,5.32
+85,Greenland,p06,Veneer production,5.32
+97,Hungary,p06,Veneer production,5.32
+98,Croatia,p06,Veneer production,5.32
+99,Iceland,p06,Veneer production,5.32
+104,Ireland,p06,Veneer production,5.32
+106,Italy,p06,Veneer production,5.32
+119,Latvia,p06,Veneer production,5.32
+126,Lithuania,p06,Veneer production,6
+134,Malta,p06,Veneer production,5.32
+146,Republic of Moldova,p06,Veneer production,5.32
+150,Netherlands,p06,Veneer production,2
+154,North Macedonia,p06,Veneer production,5.32
+162,Norway,p06,Veneer production,5.32
+167,Czechia,p06,Veneer production,5.32
+173,Poland,p06,Veneer production,3
+174,Portugal,p06,Veneer production,5.32
+183,Romania,p06,Veneer production,5.32
+186,Serbia and Montenegro,p06,Veneer production,5.32
+192,San Marino,p06,Veneer production,5.32
 198,Slovenia,p06,Veneer production,8
-199,Slovakia,p06,Veneer production,6.76666666666667
-203,Spain,p06,Veneer production,6.76666666666667
-210,Sweden,p06,Veneer production,6.76666666666667
-211,Switzerland,p06,Veneer production,6.76666666666667
-223,Turkey,p06,Veneer production,6.76666666666667
-229,United Kingdom,p06,Veneer production,6.76666666666667
-230,Ukraine,p06,Veneer production,6.76666666666667
-248,Yugoslav SFR,p06,Veneer production,6.76666666666667
-255,Belgium,p06,Veneer production,6.76666666666667
-256,Luxembourg,p06,Veneer production,6.76666666666667
-272,Serbia,p06,Veneer production,6.76666666666667
-273,Montenegro,p06,Veneer production,6.76666666666667
-8,Antigua and Barbuda,p06,Veneer production,9.3
+199,Slovakia,p06,Veneer production,5.32
+203,Spain,p06,Veneer production,5.32
+210,Sweden,p06,Veneer production,5.32
+211,Switzerland,p06,Veneer production,5.32
+223,Turkey,p06,Veneer production,5.32
+229,United Kingdom,p06,Veneer production,5.32
+230,Ukraine,p06,Veneer production,5.32
+255,Belgium,p06,Veneer production,5.32
+256,Luxembourg,p06,Veneer production,5.32
+272,Serbia,p06,Veneer production,5.32
+273,Montenegro,p06,Veneer production,5.32
 9,Argentina,p06,Veneer production,9.3
 12,Bahamas,p06,Veneer production,9.3
 14,Barbados,p06,Veneer production,9.3
@@ -687,15 +623,12 @@ area_code,area,proc_code,process,shrinkage
 58,Ecuador,p06,Veneer production,9.3
 60,El Salvador,p06,Veneer production,9.3
 65,Falkland Islands (Malvinas),p06,Veneer production,9.3
-69,French Guyana,p06,Veneer production,9.3
 86,Grenada,p06,Veneer production,9.3
-87,Guadeloupe,p06,Veneer production,9.3
 89,Guatemala,p06,Veneer production,9.3
 91,Guyana,p06,Veneer production,9.3
 93,Haiti,p06,Veneer production,9.3
 95,Honduras,p06,Veneer production,9.3
 109,Jamaica,p06,Veneer production,9.3
-135,Martinique,p06,Veneer production,9.3
 138,Mexico,p06,Veneer production,9.3
 142,Montserrat,p06,Veneer production,9.3
 151,Netherlands Antilles,p06,Veneer production,9.3
@@ -714,50 +647,44 @@ area_code,area,proc_code,process,shrinkage
 239,British Virgin Islands,p06,Veneer production,9.3
 258,Anguilla,p06,Veneer production,9.3
 279,Curaçao,p06,Veneer production,9.3
-281,Saint-Martin (French Part),p06,Veneer production,9.3
 33,Canada,p06,Veneer production,5
 190,Saint Pierre and Miquelon,p06,Veneer production,4
 231,United States of America,p06,Veneer production,3
-5,American Samoa,p06,Veneer production,5.88833333333333
-10,Australia,p06,Veneer production,5.88833333333333
-25,Solomon Islands,p06,Veneer production,5.88833333333333
-42,Christmas Island,p06,Veneer production,5.88833333333333
-43,Cocos (Keeling) Islands,p06,Veneer production,5.88833333333333
-47,Cook Islands,p06,Veneer production,5.88833333333333
-66,Fiji,p06,Veneer production,5.88833333333333
-70,French Polynesia,p06,Veneer production,5.88833333333333
-71,French Southern and Antarctic Territories,p06,Veneer production,5.88833333333333
-83,Kiribati,p06,Veneer production,5.88833333333333
-88,Guam,p06,Veneer production,5.88833333333333
-127,Marshall Islands,p06,Veneer production,5.88833333333333
-145,Micronesia (Federated States of),p06,Veneer production,5.88833333333333
-148,Nauru,p06,Veneer production,5.88833333333333
-153,New Caledonia,p06,Veneer production,5.88833333333333
-155,Vanuatu,p06,Veneer production,5.88833333333333
-156,New Zealand,p06,Veneer production,5.88833333333333
-160,Niue,p06,Veneer production,5.88833333333333
-161,Norfolk Island,p06,Veneer production,5.88833333333333
-163,Northern Mariana Islands,p06,Veneer production,5.88833333333333
-168,Papua New Guinea,p06,Veneer production,5.88833333333333
-172,Pitcairn Islands,p06,Veneer production,5.88833333333333
-180,Palau,p06,Veneer production,5.88833333333333
-218,Tokelau,p06,Veneer production,5.88833333333333
-227,Tuvalu,p06,Veneer production,5.88833333333333
-242,Wake Island,p06,Veneer production,5.88833333333333
-243,Wallis and Futuna Islands,p06,Veneer production,5.88833333333333
-244,Samoa,p06,Veneer production,5.88833333333333
-999,RoW,p06,Veneer production,5.88833333333333
-252,Unspecified Area,p06,Veneer production,5.88833333333333
-254,Others (adjustment),p06,Veneer production,5.88833333333333
+10,Australia,p06,Veneer production,6.174
+25,Solomon Islands,p06,Veneer production,6.174
+42,Christmas Island,p06,Veneer production,6.174
+43,Cocos (Keeling) Islands,p06,Veneer production,6.174
+47,Cook Islands,p06,Veneer production,6.174
+66,Fiji,p06,Veneer production,6.174
+70,French Polynesia,p06,Veneer production,6.174
+71,French Southern and Antarctic Territories,p06,Veneer production,6.174
+83,Kiribati,p06,Veneer production,6.174
+88,Guam,p06,Veneer production,6.174
+127,Marshall Islands,p06,Veneer production,6.174
+145,Micronesia (Federated States of),p06,Veneer production,6.174
+148,Nauru,p06,Veneer production,6.174
+153,New Caledonia,p06,Veneer production,6.174
+155,Vanuatu,p06,Veneer production,6.174
+156,New Zealand,p06,Veneer production,6.174
+160,Niue,p06,Veneer production,6.174
+161,Norfolk Island,p06,Veneer production,6.174
+163,Northern Mariana Islands,p06,Veneer production,6.174
+168,Papua New Guinea,p06,Veneer production,6.174
+172,Pitcairn Islands,p06,Veneer production,6.174
+180,Palau,p06,Veneer production,6.174
+218,Tokelau,p06,Veneer production,6.174
+227,Tuvalu,p06,Veneer production,6.174
+243,Wallis and Futuna Islands,p06,Veneer production,6.174
+244,Samoa,p06,Veneer production,6.174
+999,RoW,p06,Veneer production,6.174
 ,AFR,p07,Plywood production,4
-,ASI,p07,Plywood production,5.375
-,EUR,p07,Plywood production,6.76666666666667
+,ASI,p07,Plywood production,8.25
+,EUR,p07,Plywood production,5.32
 ,LAM,p07,Plywood production,9.3
 ,NAM,p07,Plywood production,4
-,OCE,p07,Plywood production,5.88833333333333
+,OCE,p07,Plywood production,6.174
 4,Algeria,p07,Plywood production,4
 7,Angola,p07,Plywood production,4
-20,Botswana,p07,Plywood production,4
 29,Burundi,p07,Plywood production,4
 32,Cameroon,p07,Plywood production,4
 35,Cabo Verde,p07,Plywood production,4
@@ -775,7 +702,6 @@ area_code,area,proc_code,process,shrinkage
 90,Guinea,p07,Plywood production,4
 107,Cote d'Ivoire,p07,Plywood production,4
 114,Kenya,p07,Plywood production,4
-122,Lesotho,p07,Plywood production,4
 123,Liberia,p07,Plywood production,4
 124,Libya,p07,Plywood production,4
 129,Madagascar,p07,Plywood production,4
@@ -785,13 +711,11 @@ area_code,area,proc_code,process,shrinkage
 137,Mauritius,p07,Plywood production,4
 143,Morocco,p07,Plywood production,4
 144,Mozambique,p07,Plywood production,4
-147,Namibia,p07,Plywood production,4
 158,Niger,p07,Plywood production,4
 159,Nigeria,p07,Plywood production,4
 175,Guinea-Bissau,p07,Plywood production,4
 178,Eritrea,p07,Plywood production,4
 181,Zimbabwe,p07,Plywood production,4
-182,Reunion,p07,Plywood production,4
 184,Rwanda,p07,Plywood production,4
 187,"Saint Helena, Ascension and Tristan da Cunha",p07,Plywood production,4
 193,Sao Tome and Principe,p07,Plywood production,4
@@ -800,8 +724,6 @@ area_code,area,proc_code,process,shrinkage
 197,Sierra Leone,p07,Plywood production,4
 201,Somalia,p07,Plywood production,4
 202,South Africa,p07,Plywood production,4
-205,Western Sahara,p07,Plywood production,4
-209,Eswatini,p07,Plywood production,4
 215,United Republic of Tanzania,p07,Plywood production,4
 217,Togo,p07,Plywood production,4
 219,Tonga,p07,Plywood production,4
@@ -811,114 +733,104 @@ area_code,area,proc_code,process,shrinkage
 238,Ethiopia,p07,Plywood production,4
 250,Democratic Republic of the Congo,p07,Plywood production,4
 251,Zambia,p07,Plywood production,4
-270,Mayotte,p07,Plywood production,4
 276,Sudan,p07,Plywood production,4
 277,South Sudan,p07,Plywood production,4
-1,Armenia,p07,Plywood production,5.375
-2,Afghanistan,p07,Plywood production,5.375
-13,Bahrain,p07,Plywood production,5.375
-16,Bangladesh,p07,Plywood production,5.375
-18,Bhutan,p07,Plywood production,5.375
-24,British Indian Ocean Territory,p07,Plywood production,5.375
-26,Brunei Darussalam,p07,Plywood production,5.375
-28,Myanmar,p07,Plywood production,5.375
-38,Sri Lanka,p07,Plywood production,5.375
+1,Armenia,p07,Plywood production,8.25
+2,Afghanistan,p07,Plywood production,8.25
+13,Bahrain,p07,Plywood production,8.25
+16,Bangladesh,p07,Plywood production,8.25
+18,Bhutan,p07,Plywood production,8.25
+24,British Indian Ocean Territory,p07,Plywood production,8.25
+26,Brunei Darussalam,p07,Plywood production,8.25
+28,Myanmar,p07,Plywood production,8.25
+38,Sri Lanka,p07,Plywood production,8.25
 41,"China, mainland",p07,Plywood production,2.75
-52,Azerbaijan,p07,Plywood production,5.375
-73,Georgia,p07,Plywood production,5.375
-96,"China, Hong Kong SAR",p07,Plywood production,5.375
-100,India,p07,Plywood production,5.375
-101,Indonesia,p07,Plywood production,5.375
-102,Iran (Islamic Republic of),p07,Plywood production,5.375
-103,Iraq,p07,Plywood production,5.375
-105,Israel,p07,Plywood production,5.375
-108,Kazakhstan,p07,Plywood production,5.375
-110,Japan,p07,Plywood production,5.375
-112,Jordan,p07,Plywood production,5.375
-113,Kyrgyzstan,p07,Plywood production,5.375
-115,Cambodia,p07,Plywood production,5.375
-116,Democratic People's Republic of Korea,p07,Plywood production,5.375
-117,Republic of Korea,p07,Plywood production,5.375
-118,Kuwait,p07,Plywood production,5.375
-120,Lao People's Democratic Republic,p07,Plywood production,5.375
-121,Lebanon,p07,Plywood production,5.375
-128,"China, Macao SAR",p07,Plywood production,5.375
+52,Azerbaijan,p07,Plywood production,8.25
+73,Georgia,p07,Plywood production,8.25
+96,"China, Hong Kong SAR",p07,Plywood production,8.25
+100,India,p07,Plywood production,8.25
+101,Indonesia,p07,Plywood production,8.25
+102,Iran (Islamic Republic of),p07,Plywood production,8.25
+103,Iraq,p07,Plywood production,8.25
+105,Israel,p07,Plywood production,8.25
+108,Kazakhstan,p07,Plywood production,8.25
+110,Japan,p07,Plywood production,8.25
+112,Jordan,p07,Plywood production,8.25
+113,Kyrgyzstan,p07,Plywood production,8.25
+115,Cambodia,p07,Plywood production,8.25
+116,Democratic People's Republic of Korea,p07,Plywood production,8.25
+117,Republic of Korea,p07,Plywood production,8.25
+118,Kuwait,p07,Plywood production,8.25
+120,Lao People's Democratic Republic,p07,Plywood production,8.25
+121,Lebanon,p07,Plywood production,8.25
+128,"China, Macao SAR",p07,Plywood production,8.25
 131,Malaysia,p07,Plywood production,8
-132,Maldives,p07,Plywood production,5.375
-141,Mongolia,p07,Plywood production,5.375
-149,Nepal,p07,Plywood production,5.375
-164,Pacific Islands Trust Territory,p07,Plywood production,5.375
-165,Pakistan,p07,Plywood production,5.375
-171,Philippines,p07,Plywood production,5.375
-176,Timor-Leste,p07,Plywood production,5.375
-179,Qatar,p07,Plywood production,5.375
-194,Saudi Arabia,p07,Plywood production,5.375
-200,Singapore,p07,Plywood production,5.375
-208,Tajikistan,p07,Plywood production,5.375
-212,Syrian Arab Republic,p07,Plywood production,5.375
-213,Turkmenistan,p07,Plywood production,5.375
-214,"China, Taiwan Province of",p07,Plywood production,5.375
-216,Thailand,p07,Plywood production,5.375
-221,Oman,p07,Plywood production,5.375
-225,United Arab Emirates,p07,Plywood production,5.375
-228,USSR,p07,Plywood production,5.375
-235,Uzbekistan,p07,Plywood production,5.375
-237,Viet Nam,p07,Plywood production,5.375
-249,Yemen,p07,Plywood production,5.375
-299,Palestine,p07,Plywood production,5.375
-3,Albania,p07,Plywood production,6.76666666666667
-6,Andorra,p07,Plywood production,6.76666666666667
-11,Austria,p07,Plywood production,6.76666666666667
-15,Belgium-Luxembourg,p07,Plywood production,6.76666666666667
-27,Bulgaria,p07,Plywood production,6.76666666666667
-50,Cyprus,p07,Plywood production,6.76666666666667
-51,Czechoslovakia,p07,Plywood production,6.76666666666667
-54,Denmark,p07,Plywood production,6.76666666666667
-57,Belarus,p07,Plywood production,6.76666666666667
-63,Estonia,p07,Plywood production,6.76666666666667
-64,Faroe Islands,p07,Plywood production,6.76666666666667
-67,Finland,p07,Plywood production,7.6
-68,France,p07,Plywood production,6.61579108124618
-79,Germany,p07,Plywood production,5.58032987171656
-80,Bosnia and Herzegovina,p07,Plywood production,6.76666666666667
-82,Gibraltar,p07,Plywood production,6.76666666666667
-84,Greece,p07,Plywood production,6.76666666666667
-85,Greenland,p07,Plywood production,6.76666666666667
-94,Holy See,p07,Plywood production,6.76666666666667
-97,Hungary,p07,Plywood production,6.76666666666667
-98,Croatia,p07,Plywood production,6.76666666666667
-99,Iceland,p07,Plywood production,6.76666666666667
-104,Ireland,p07,Plywood production,6.76666666666667
-106,Italy,p07,Plywood production,6.76666666666667
-119,Latvia,p07,Plywood production,6.76666666666667
-125,Liechtenstein,p07,Plywood production,6.76666666666667
-126,Lithuania,p07,Plywood production,6
-134,Malta,p07,Plywood production,6.76666666666667
-146,Republic of Moldova,p07,Plywood production,6.76666666666667
-150,Netherlands,p07,Plywood production,2
-154,North Macedonia,p07,Plywood production,6.76666666666667
-162,Norway,p07,Plywood production,6.76666666666667
-167,Czechia,p07,Plywood production,6.76666666666667
-173,Poland,p07,Plywood production,3
-174,Portugal,p07,Plywood production,6.76666666666667
-183,Romania,p07,Plywood production,6.76666666666667
+132,Maldives,p07,Plywood production,8.25
+141,Mongolia,p07,Plywood production,8.25
+149,Nepal,p07,Plywood production,8.25
+165,Pakistan,p07,Plywood production,8.25
+171,Philippines,p07,Plywood production,8.25
+176,Timor-Leste,p07,Plywood production,8.25
+179,Qatar,p07,Plywood production,8.25
 185,Russian Federation,p07,Plywood production,14
-186,Serbia and Montenegro,p07,Plywood production,6.76666666666667
-192,San Marino,p07,Plywood production,6.76666666666667
+194,Saudi Arabia,p07,Plywood production,8.25
+200,Singapore,p07,Plywood production,8.25
+208,Tajikistan,p07,Plywood production,8.25
+212,Syrian Arab Republic,p07,Plywood production,8.25
+213,Turkmenistan,p07,Plywood production,8.25
+216,Thailand,p07,Plywood production,8.25
+221,Oman,p07,Plywood production,8.25
+225,United Arab Emirates,p07,Plywood production,8.25
+235,Uzbekistan,p07,Plywood production,8.25
+237,Viet Nam,p07,Plywood production,8.25
+249,Yemen,p07,Plywood production,8.25
+299,Palestine,p07,Plywood production,8.25
+3,Albania,p07,Plywood production,5.32
+6,Andorra,p07,Plywood production,5.32
+11,Austria,p07,Plywood production,5.32
+15,Belgium-Luxembourg,p07,Plywood production,5.32
+27,Bulgaria,p07,Plywood production,5.32
+50,Cyprus,p07,Plywood production,5.32
+54,Denmark,p07,Plywood production,5.32
+57,Belarus,p07,Plywood production,5.32
+63,Estonia,p07,Plywood production,5.32
+67,Finland,p07,Plywood production,7.6
+68,France,p07,Plywood production,5.22885040530582
+79,Germany,p07,Plywood production,4.41046425939573
+80,Bosnia and Herzegovina,p07,Plywood production,5.32
+82,Gibraltar,p07,Plywood production,5.32
+84,Greece,p07,Plywood production,5.32
+85,Greenland,p07,Plywood production,5.32
+97,Hungary,p07,Plywood production,5.32
+98,Croatia,p07,Plywood production,5.32
+99,Iceland,p07,Plywood production,5.32
+104,Ireland,p07,Plywood production,5.32
+106,Italy,p07,Plywood production,5.32
+119,Latvia,p07,Plywood production,5.32
+126,Lithuania,p07,Plywood production,6
+134,Malta,p07,Plywood production,5.32
+146,Republic of Moldova,p07,Plywood production,5.32
+150,Netherlands,p07,Plywood production,2
+154,North Macedonia,p07,Plywood production,5.32
+162,Norway,p07,Plywood production,5.32
+167,Czechia,p07,Plywood production,5.32
+173,Poland,p07,Plywood production,3
+174,Portugal,p07,Plywood production,5.32
+183,Romania,p07,Plywood production,5.32
+186,Serbia and Montenegro,p07,Plywood production,5.32
+192,San Marino,p07,Plywood production,5.32
 198,Slovenia,p07,Plywood production,8
-199,Slovakia,p07,Plywood production,6.76666666666667
-203,Spain,p07,Plywood production,6.76666666666667
-210,Sweden,p07,Plywood production,6.76666666666667
-211,Switzerland,p07,Plywood production,6.76666666666667
-223,Turkey,p07,Plywood production,6.76666666666667
-229,United Kingdom,p07,Plywood production,6.76666666666667
-230,Ukraine,p07,Plywood production,6.76666666666667
-248,Yugoslav SFR,p07,Plywood production,6.76666666666667
-255,Belgium,p07,Plywood production,6.76666666666667
-256,Luxembourg,p07,Plywood production,6.76666666666667
-272,Serbia,p07,Plywood production,6.76666666666667
-273,Montenegro,p07,Plywood production,6.76666666666667
-8,Antigua and Barbuda,p07,Plywood production,9.3
+199,Slovakia,p07,Plywood production,5.32
+203,Spain,p07,Plywood production,5.32
+210,Sweden,p07,Plywood production,5.32
+211,Switzerland,p07,Plywood production,5.32
+223,Turkey,p07,Plywood production,5.32
+229,United Kingdom,p07,Plywood production,5.32
+230,Ukraine,p07,Plywood production,5.32
+255,Belgium,p07,Plywood production,5.32
+256,Luxembourg,p07,Plywood production,5.32
+272,Serbia,p07,Plywood production,5.32
+273,Montenegro,p07,Plywood production,5.32
 9,Argentina,p07,Plywood production,9.3
 12,Bahamas,p07,Plywood production,9.3
 14,Barbados,p07,Plywood production,9.3
@@ -937,15 +849,12 @@ area_code,area,proc_code,process,shrinkage
 58,Ecuador,p07,Plywood production,9.3
 60,El Salvador,p07,Plywood production,9.3
 65,Falkland Islands (Malvinas),p07,Plywood production,9.3
-69,French Guyana,p07,Plywood production,9.3
 86,Grenada,p07,Plywood production,9.3
-87,Guadeloupe,p07,Plywood production,9.3
 89,Guatemala,p07,Plywood production,9.3
 91,Guyana,p07,Plywood production,9.3
 93,Haiti,p07,Plywood production,9.3
 95,Honduras,p07,Plywood production,9.3
 109,Jamaica,p07,Plywood production,9.3
-135,Martinique,p07,Plywood production,9.3
 138,Mexico,p07,Plywood production,9.3
 142,Montserrat,p07,Plywood production,9.3
 151,Netherlands Antilles,p07,Plywood production,9.3
@@ -964,38 +873,33 @@ area_code,area,proc_code,process,shrinkage
 239,British Virgin Islands,p07,Plywood production,9.3
 258,Anguilla,p07,Plywood production,9.3
 279,Curaçao,p07,Plywood production,9.3
-281,Saint-Martin (French Part),p07,Plywood production,9.3
 33,Canada,p07,Plywood production,5
 190,Saint Pierre and Miquelon,p07,Plywood production,4
 231,United States of America,p07,Plywood production,3
-5,American Samoa,p07,Plywood production,5.88833333333333
-10,Australia,p07,Plywood production,5.88833333333333
-25,Solomon Islands,p07,Plywood production,5.88833333333333
-42,Christmas Island,p07,Plywood production,5.88833333333333
-43,Cocos (Keeling) Islands,p07,Plywood production,5.88833333333333
-47,Cook Islands,p07,Plywood production,5.88833333333333
-66,Fiji,p07,Plywood production,5.88833333333333
-70,French Polynesia,p07,Plywood production,5.88833333333333
-71,French Southern and Antarctic Territories,p07,Plywood production,5.88833333333333
-83,Kiribati,p07,Plywood production,5.88833333333333
-88,Guam,p07,Plywood production,5.88833333333333
-127,Marshall Islands,p07,Plywood production,5.88833333333333
-145,Micronesia (Federated States of),p07,Plywood production,5.88833333333333
-148,Nauru,p07,Plywood production,5.88833333333333
-153,New Caledonia,p07,Plywood production,5.88833333333333
-155,Vanuatu,p07,Plywood production,5.88833333333333
-156,New Zealand,p07,Plywood production,5.88833333333333
-160,Niue,p07,Plywood production,5.88833333333333
-161,Norfolk Island,p07,Plywood production,5.88833333333333
-163,Northern Mariana Islands,p07,Plywood production,5.88833333333333
-168,Papua New Guinea,p07,Plywood production,5.88833333333333
-172,Pitcairn Islands,p07,Plywood production,5.88833333333333
-180,Palau,p07,Plywood production,5.88833333333333
-218,Tokelau,p07,Plywood production,5.88833333333333
-227,Tuvalu,p07,Plywood production,5.88833333333333
-242,Wake Island,p07,Plywood production,5.88833333333333
-243,Wallis and Futuna Islands,p07,Plywood production,5.88833333333333
-244,Samoa,p07,Plywood production,5.88833333333333
-999,RoW,p07,Plywood production,5.88833333333333
-252,Unspecified Area,p07,Plywood production,5.88833333333333
-254,Others (adjustment),p07,Plywood production,5.88833333333333
+10,Australia,p07,Plywood production,6.174
+25,Solomon Islands,p07,Plywood production,6.174
+42,Christmas Island,p07,Plywood production,6.174
+43,Cocos (Keeling) Islands,p07,Plywood production,6.174
+47,Cook Islands,p07,Plywood production,6.174
+66,Fiji,p07,Plywood production,6.174
+70,French Polynesia,p07,Plywood production,6.174
+71,French Southern and Antarctic Territories,p07,Plywood production,6.174
+83,Kiribati,p07,Plywood production,6.174
+88,Guam,p07,Plywood production,6.174
+127,Marshall Islands,p07,Plywood production,6.174
+145,Micronesia (Federated States of),p07,Plywood production,6.174
+148,Nauru,p07,Plywood production,6.174
+153,New Caledonia,p07,Plywood production,6.174
+155,Vanuatu,p07,Plywood production,6.174
+156,New Zealand,p07,Plywood production,6.174
+160,Niue,p07,Plywood production,6.174
+161,Norfolk Island,p07,Plywood production,6.174
+163,Northern Mariana Islands,p07,Plywood production,6.174
+168,Papua New Guinea,p07,Plywood production,6.174
+172,Pitcairn Islands,p07,Plywood production,6.174
+180,Palau,p07,Plywood production,6.174
+218,Tokelau,p07,Plywood production,6.174
+227,Tuvalu,p07,Plywood production,6.174
+243,Wallis and Futuna Islands,p07,Plywood production,6.174
+244,Samoa,p07,Plywood production,6.174
+999,RoW,p07,Plywood production,6.174

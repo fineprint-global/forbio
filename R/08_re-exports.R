@@ -10,17 +10,17 @@ years <- 1997:2017
 # BTD ---------------------------------------------------------------------
 
 btd <- readRDS("data/btd_bal.rds")
-cbs <- readRDS("data/cbs_bal.rds")
+fbs <- readRDS("data/fbs_bal.rds")
 
-areas <- sort(unique(cbs$area_code))
-items <- sort(unique(cbs$com_code))
+areas <- sort(unique(fbs$area_code))
+items <- sort(unique(fbs$com_code))
 
 
 
 # Prepare reallocation of re-exports --------------------------------------
 
-cbs[, dom_use := dom_supply]
-cbs[, total_use := total_supply]
+fbs[, dom_use := dom_supply]
+fbs[, total_use := total_supply]
 
 # Create a structure to map importers to exporters per item (+ targets)
 mapping_templ <- data.table(
@@ -56,7 +56,7 @@ for(i in seq_along(years)) {
   # Run re-export reallocation per item
   for(j in items) {
     data <- merge(data.table(area_code = areas),
-                  cbs[year==y & com_code==j,
+                  fbs[year==y & com_code==j,
                       .(area_code, production, dom_use, total_use, dom_share = production / total_use)],
                   by = "area_code", all = TRUE)
     data[is.na(dom_use), dom_use := 0]

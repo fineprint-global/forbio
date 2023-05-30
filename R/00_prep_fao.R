@@ -3,7 +3,7 @@
 
 library("data.table")
 source("R/00_prep_functions.R")
-path_fao <- "input/"
+path_fao <- "./input/"
 
 
 # Settings ----------------------------------------------------------------
@@ -22,11 +22,11 @@ link <- "http://fenixservices.fao.org/faostat/static/bulkdownloads/"
 
 # Column types to possibly skip some
 col_types <- list(
-  "fore_prod" = c("numeric", "character", "numeric", "character", "numeric",
-    "character", "numeric", "numeric", "character", "numeric", "character"),
-  "fore_trad" = c("numeric", "character", "numeric", "character", "numeric",
-    "character", "numeric", "character", "numeric", "numeric", "character",
-    "numeric", "character")
+  "fore_prod" = c("numeric", "character", "character", "numeric", "character", 
+    "numeric", "character", "numeric", "numeric", "character", "numeric", "character"),
+  "fore_trad" = c("numeric", "character", "character", "numeric", "character", 
+    "character", "numeric", "character", "numeric", "character", "numeric", "numeric", 
+    "character", "numeric", "character")
 )
 
 

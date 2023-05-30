@@ -1,0 +1,661 @@
+area_code,area,com_code,item,wood,literature
+4,Algeria,c08,Fibreboard,84.5555555555556,NA
+7,Angola,c08,Fibreboard,84.5555555555556,NA
+29,Burundi,c08,Fibreboard,84.5555555555556,NA
+32,Cameroon,c08,Fibreboard,84.5555555555556,NA
+35,Cabo Verde,c08,Fibreboard,84.5555555555556,NA
+37,Central African Republic,c08,Fibreboard,84.5555555555556,NA
+39,Chad,c08,Fibreboard,84.5555555555556,NA
+45,Comoros,c08,Fibreboard,84.5555555555556,NA
+46,Congo,c08,Fibreboard,84.5555555555556,NA
+53,Benin,c08,Fibreboard,84.5555555555556,NA
+59,Egypt,c08,Fibreboard,84.5555555555556,NA
+61,Equatorial Guinea,c08,Fibreboard,84.5555555555556,NA
+72,Djibouti,c08,Fibreboard,84.5555555555556,NA
+74,Gabon,c08,Fibreboard,84.5555555555556,NA
+75,Gambia,c08,Fibreboard,84.5555555555556,NA
+81,Ghana,c08,Fibreboard,84.5555555555556,NA
+90,Guinea,c08,Fibreboard,84.5555555555556,NA
+107,Cote d'Ivoire,c08,Fibreboard,84.5555555555556,NA
+114,Kenya,c08,Fibreboard,84.5555555555556,NA
+123,Liberia,c08,Fibreboard,84.5555555555556,NA
+124,Libya,c08,Fibreboard,84.5555555555556,NA
+129,Madagascar,c08,Fibreboard,84.5555555555556,NA
+130,Malawi,c08,Fibreboard,84.5555555555556,NA
+133,Mali,c08,Fibreboard,84.5555555555556,NA
+136,Mauritania,c08,Fibreboard,84.5555555555556,NA
+137,Mauritius,c08,Fibreboard,84.5555555555556,NA
+143,Morocco,c08,Fibreboard,84.5555555555556,NA
+144,Mozambique,c08,Fibreboard,84.5555555555556,NA
+158,Niger,c08,Fibreboard,84.5555555555556,NA
+159,Nigeria,c08,Fibreboard,84.5555555555556,NA
+175,Guinea-Bissau,c08,Fibreboard,84.5555555555556,NA
+178,Eritrea,c08,Fibreboard,84.5555555555556,NA
+181,Zimbabwe,c08,Fibreboard,84.5555555555556,NA
+184,Rwanda,c08,Fibreboard,84.5555555555556,NA
+187,"Saint Helena, Ascension and Tristan da Cunha",c08,Fibreboard,84.5555555555556,NA
+193,Sao Tome and Principe,c08,Fibreboard,84.5555555555556,NA
+195,Senegal,c08,Fibreboard,84.5555555555556,NA
+196,Seychelles,c08,Fibreboard,84.5555555555556,NA
+197,Sierra Leone,c08,Fibreboard,84.5555555555556,NA
+201,Somalia,c08,Fibreboard,84.5555555555556,NA
+202,South Africa,c08,Fibreboard,84.5555555555556,NA
+215,United Republic of Tanzania,c08,Fibreboard,84.5555555555556,NA
+217,Togo,c08,Fibreboard,84.5555555555556,NA
+219,Tonga,c08,Fibreboard,84.5555555555556,NA
+222,Tunisia,c08,Fibreboard,84.5555555555556,NA
+226,Uganda,c08,Fibreboard,84.5555555555556,NA
+233,Burkina Faso,c08,Fibreboard,84.5555555555556,NA
+238,Ethiopia,c08,Fibreboard,84.5555555555556,NA
+250,Democratic Republic of the Congo,c08,Fibreboard,84.5555555555556,NA
+251,Zambia,c08,Fibreboard,84.5555555555556,NA
+276,Sudan,c08,Fibreboard,84.5555555555556,NA
+277,South Sudan,c08,Fibreboard,84.5555555555556,NA
+1,Armenia,c08,Fibreboard,85,NA
+2,Afghanistan,c08,Fibreboard,85,NA
+13,Bahrain,c08,Fibreboard,85,NA
+16,Bangladesh,c08,Fibreboard,85,NA
+18,Bhutan,c08,Fibreboard,85,NA
+24,British Indian Ocean Territory,c08,Fibreboard,85,NA
+26,Brunei Darussalam,c08,Fibreboard,85,NA
+28,Myanmar,c08,Fibreboard,85,NA
+38,Sri Lanka,c08,Fibreboard,85,NA
+41,"China, mainland",c08,Fibreboard,85,NA
+52,Azerbaijan,c08,Fibreboard,85,NA
+73,Georgia,c08,Fibreboard,85,NA
+96,"China, Hong Kong SAR",c08,Fibreboard,85,NA
+100,India,c08,Fibreboard,85,NA
+101,Indonesia,c08,Fibreboard,85,NA
+102,Iran (Islamic Republic of),c08,Fibreboard,85,NA
+103,Iraq,c08,Fibreboard,85,NA
+105,Israel,c08,Fibreboard,85,NA
+108,Kazakhstan,c08,Fibreboard,85,NA
+110,Japan,c08,Fibreboard,85,NA
+112,Jordan,c08,Fibreboard,85,NA
+113,Kyrgyzstan,c08,Fibreboard,85,NA
+115,Cambodia,c08,Fibreboard,85,NA
+116,Democratic People's Republic of Korea,c08,Fibreboard,85,NA
+117,Republic of Korea,c08,Fibreboard,85,NA
+118,Kuwait,c08,Fibreboard,85,NA
+120,Lao People's Democratic Republic,c08,Fibreboard,85,NA
+121,Lebanon,c08,Fibreboard,85,NA
+128,"China, Macao SAR",c08,Fibreboard,85,NA
+131,Malaysia,c08,Fibreboard,85,NA
+132,Maldives,c08,Fibreboard,85,NA
+141,Mongolia,c08,Fibreboard,85,NA
+149,Nepal,c08,Fibreboard,85,NA
+165,Pakistan,c08,Fibreboard,85,NA
+171,Philippines,c08,Fibreboard,85,NA
+176,Timor-Leste,c08,Fibreboard,85,NA
+179,Qatar,c08,Fibreboard,85,NA
+185,Russian Federation,c08,Fibreboard,85,NA
+194,Saudi Arabia,c08,Fibreboard,85,NA
+200,Singapore,c08,Fibreboard,85,NA
+208,Tajikistan,c08,Fibreboard,85,NA
+212,Syrian Arab Republic,c08,Fibreboard,85,NA
+213,Turkmenistan,c08,Fibreboard,85,NA
+216,Thailand,c08,Fibreboard,85,NA
+221,Oman,c08,Fibreboard,85,NA
+225,United Arab Emirates,c08,Fibreboard,85,NA
+235,Uzbekistan,c08,Fibreboard,85,NA
+237,Viet Nam,c08,Fibreboard,85,NA
+249,Yemen,c08,Fibreboard,85,NA
+299,Palestine,c08,Fibreboard,85,NA
+3,Albania,c08,Fibreboard,85.6666666666667,NA
+6,Andorra,c08,Fibreboard,85.6666666666667,NA
+11,Austria,c08,Fibreboard,85.6666666666667,NA
+15,Belgium-Luxembourg,c08,Fibreboard,85.6666666666667,NA
+27,Bulgaria,c08,Fibreboard,85.6666666666667,NA
+50,Cyprus,c08,Fibreboard,85.6666666666667,NA
+54,Denmark,c08,Fibreboard,85.6666666666667,NA
+57,Belarus,c08,Fibreboard,85.6666666666667,NA
+63,Estonia,c08,Fibreboard,85.6666666666667,NA
+67,Finland,c08,Fibreboard,85.6666666666667,NA
+68,France,c08,Fibreboard,87.3333333333333,NA
+79,Germany,c08,Fibreboard,85.6666666666667,NA
+80,Bosnia and Herzegovina,c08,Fibreboard,85.6666666666667,NA
+82,Gibraltar,c08,Fibreboard,85.6666666666667,NA
+84,Greece,c08,Fibreboard,85.6666666666667,NA
+85,Greenland,c08,Fibreboard,85.6666666666667,NA
+97,Hungary,c08,Fibreboard,85.6666666666667,NA
+98,Croatia,c08,Fibreboard,85.6666666666667,NA
+99,Iceland,c08,Fibreboard,85.6666666666667,NA
+104,Ireland,c08,Fibreboard,85,NA
+106,Italy,c08,Fibreboard,85.6666666666667,NA
+119,Latvia,c08,Fibreboard,85.6666666666667,NA
+126,Lithuania,c08,Fibreboard,85.6666666666667,NA
+134,Malta,c08,Fibreboard,85.6666666666667,NA
+146,Republic of Moldova,c08,Fibreboard,85.6666666666667,NA
+150,Netherlands,c08,Fibreboard,85.6666666666667,NA
+154,North Macedonia,c08,Fibreboard,85.6666666666667,NA
+162,Norway,c08,Fibreboard,85.6666666666667,NA
+167,Czechia,c08,Fibreboard,85.6666666666667,NA
+173,Poland,c08,Fibreboard,85.3333333333333,NA
+174,Portugal,c08,Fibreboard,85,NA
+183,Romania,c08,Fibreboard,85.6666666666667,NA
+186,Serbia and Montenegro,c08,Fibreboard,85.6666666666667,NA
+192,San Marino,c08,Fibreboard,85.6666666666667,NA
+198,Slovenia,c08,Fibreboard,85.6666666666667,NA
+199,Slovakia,c08,Fibreboard,85.6666666666667,NA
+203,Spain,c08,Fibreboard,85.6666666666667,NA
+210,Sweden,c08,Fibreboard,85.6666666666667,NA
+211,Switzerland,c08,Fibreboard,85.6666666666667,NA
+223,Turkey,c08,Fibreboard,85.6666666666667,NA
+229,United Kingdom,c08,Fibreboard,85.6666666666667,NA
+230,Ukraine,c08,Fibreboard,85.6666666666667,NA
+255,Belgium,c08,Fibreboard,85.6666666666667,NA
+256,Luxembourg,c08,Fibreboard,85.6666666666667,NA
+272,Serbia,c08,Fibreboard,85.6666666666667,NA
+273,Montenegro,c08,Fibreboard,85.6666666666667,NA
+9,Argentina,c08,Fibreboard,83,NA
+12,Bahamas,c08,Fibreboard,83,NA
+14,Barbados,c08,Fibreboard,83,NA
+17,Bermuda,c08,Fibreboard,83,NA
+19,Bolivia (Plurinational State of),c08,Fibreboard,83,NA
+21,Brazil,c08,Fibreboard,83,NA
+22,Aruba,c08,Fibreboard,83,NA
+23,Belize,c08,Fibreboard,83,NA
+36,Cayman Islands,c08,Fibreboard,83,NA
+40,Chile,c08,Fibreboard,83,NA
+44,Colombia,c08,Fibreboard,83,NA
+48,Costa Rica,c08,Fibreboard,83,NA
+49,Cuba,c08,Fibreboard,83,NA
+55,Dominica,c08,Fibreboard,83,NA
+56,Dominican Republic,c08,Fibreboard,83,NA
+58,Ecuador,c08,Fibreboard,83,NA
+60,El Salvador,c08,Fibreboard,83,NA
+65,Falkland Islands (Malvinas),c08,Fibreboard,83,NA
+86,Grenada,c08,Fibreboard,83,NA
+89,Guatemala,c08,Fibreboard,83,NA
+91,Guyana,c08,Fibreboard,83,NA
+93,Haiti,c08,Fibreboard,83,NA
+95,Honduras,c08,Fibreboard,83,NA
+109,Jamaica,c08,Fibreboard,83,NA
+138,Mexico,c08,Fibreboard,83,NA
+142,Montserrat,c08,Fibreboard,83,NA
+151,Netherlands Antilles,c08,Fibreboard,83,NA
+157,Nicaragua,c08,Fibreboard,83,NA
+166,Panama,c08,Fibreboard,83,NA
+169,Paraguay,c08,Fibreboard,83,NA
+170,Peru,c08,Fibreboard,83,NA
+188,Saint Kitts and Nevis,c08,Fibreboard,83,NA
+189,Saint Lucia,c08,Fibreboard,83,NA
+191,Saint Vincent and the Grenadines,c08,Fibreboard,83,NA
+207,Suriname,c08,Fibreboard,83,NA
+220,Trinidad and Tobago,c08,Fibreboard,83,NA
+224,Turks and Caicos Islands,c08,Fibreboard,83,NA
+234,Uruguay,c08,Fibreboard,83,NA
+236,Venezuela (Bolivarian Republic of),c08,Fibreboard,83,NA
+239,British Virgin Islands,c08,Fibreboard,83,NA
+258,Anguilla,c08,Fibreboard,83,NA
+279,Curaçao,c08,Fibreboard,83,NA
+33,Canada,c08,Fibreboard,84.5555555555556,NA
+190,Saint Pierre and Miquelon,c08,Fibreboard,84.5555555555556,NA
+231,United States of America,c08,Fibreboard,84.5555555555556,NA
+10,Australia,c08,Fibreboard,84.5555555555556,NA
+25,Solomon Islands,c08,Fibreboard,84.5555555555556,NA
+42,Christmas Island,c08,Fibreboard,84.5555555555556,NA
+43,Cocos (Keeling) Islands,c08,Fibreboard,84.5555555555556,NA
+47,Cook Islands,c08,Fibreboard,84.5555555555556,NA
+66,Fiji,c08,Fibreboard,84.5555555555556,NA
+70,French Polynesia,c08,Fibreboard,84.5555555555556,NA
+71,French Southern and Antarctic Territories,c08,Fibreboard,84.5555555555556,NA
+83,Kiribati,c08,Fibreboard,84.5555555555556,NA
+88,Guam,c08,Fibreboard,84.5555555555556,NA
+127,Marshall Islands,c08,Fibreboard,84.5555555555556,NA
+145,Micronesia (Federated States of),c08,Fibreboard,84.5555555555556,NA
+148,Nauru,c08,Fibreboard,84.5555555555556,NA
+153,New Caledonia,c08,Fibreboard,84.5555555555556,NA
+155,Vanuatu,c08,Fibreboard,84.5555555555556,NA
+156,New Zealand,c08,Fibreboard,84.5555555555556,NA
+160,Niue,c08,Fibreboard,84.5555555555556,NA
+161,Norfolk Island,c08,Fibreboard,84.5555555555556,NA
+163,Northern Mariana Islands,c08,Fibreboard,84.5555555555556,NA
+168,Papua New Guinea,c08,Fibreboard,84.5555555555556,NA
+172,Pitcairn Islands,c08,Fibreboard,84.5555555555556,NA
+180,Palau,c08,Fibreboard,84.5555555555556,NA
+218,Tokelau,c08,Fibreboard,84.5555555555556,NA
+227,Tuvalu,c08,Fibreboard,84.5555555555556,NA
+243,Wallis and Futuna Islands,c08,Fibreboard,84.5555555555556,NA
+244,Samoa,c08,Fibreboard,84.5555555555556,NA
+999,RoW,c08,Fibreboard,84.5555555555556,NA
+4,Algeria,c09,Particle board,82.5,""
+7,Angola,c09,Particle board,82.5,""
+29,Burundi,c09,Particle board,82.5,""
+32,Cameroon,c09,Particle board,82.5,""
+35,Cabo Verde,c09,Particle board,82.5,""
+37,Central African Republic,c09,Particle board,82.5,""
+39,Chad,c09,Particle board,82.5,""
+45,Comoros,c09,Particle board,82.5,""
+46,Congo,c09,Particle board,82.5,""
+53,Benin,c09,Particle board,82.5,""
+59,Egypt,c09,Particle board,82.5,""
+61,Equatorial Guinea,c09,Particle board,82.5,""
+72,Djibouti,c09,Particle board,82.5,""
+74,Gabon,c09,Particle board,82.5,""
+75,Gambia,c09,Particle board,82.5,""
+81,Ghana,c09,Particle board,82.5,""
+90,Guinea,c09,Particle board,82.5,""
+107,Cote d'Ivoire,c09,Particle board,82.5,""
+114,Kenya,c09,Particle board,82.5,""
+123,Liberia,c09,Particle board,82.5,""
+124,Libya,c09,Particle board,82.5,""
+129,Madagascar,c09,Particle board,82.5,""
+130,Malawi,c09,Particle board,82.5,""
+133,Mali,c09,Particle board,82.5,""
+136,Mauritania,c09,Particle board,82.5,""
+137,Mauritius,c09,Particle board,82.5,""
+143,Morocco,c09,Particle board,82.5,""
+144,Mozambique,c09,Particle board,82.5,""
+158,Niger,c09,Particle board,82.5,""
+159,Nigeria,c09,Particle board,82.5,""
+175,Guinea-Bissau,c09,Particle board,82.5,""
+178,Eritrea,c09,Particle board,82.5,""
+181,Zimbabwe,c09,Particle board,82.5,""
+184,Rwanda,c09,Particle board,82.5,""
+187,"Saint Helena, Ascension and Tristan da Cunha",c09,Particle board,82.5,""
+193,Sao Tome and Principe,c09,Particle board,82.5,""
+195,Senegal,c09,Particle board,82.5,""
+196,Seychelles,c09,Particle board,82.5,""
+197,Sierra Leone,c09,Particle board,82.5,""
+201,Somalia,c09,Particle board,82.5,""
+202,South Africa,c09,Particle board,82.5,""
+215,United Republic of Tanzania,c09,Particle board,82.5,""
+217,Togo,c09,Particle board,82.5,""
+219,Tonga,c09,Particle board,82.5,""
+222,Tunisia,c09,Particle board,82.5,""
+226,Uganda,c09,Particle board,82.5,""
+233,Burkina Faso,c09,Particle board,82.5,""
+238,Ethiopia,c09,Particle board,82.5,""
+250,Democratic Republic of the Congo,c09,Particle board,82.5,""
+251,Zambia,c09,Particle board,82.5,""
+276,Sudan,c09,Particle board,82.5,""
+277,South Sudan,c09,Particle board,82.5,""
+1,Armenia,c09,Particle board,82,""
+2,Afghanistan,c09,Particle board,82,""
+13,Bahrain,c09,Particle board,82,""
+16,Bangladesh,c09,Particle board,82,""
+18,Bhutan,c09,Particle board,82,""
+24,British Indian Ocean Territory,c09,Particle board,82,""
+26,Brunei Darussalam,c09,Particle board,82,""
+28,Myanmar,c09,Particle board,82,""
+38,Sri Lanka,c09,Particle board,82,""
+41,"China, mainland",c09,Particle board,79,"FAO, ITTO and United Nations (2020)"
+52,Azerbaijan,c09,Particle board,82,""
+73,Georgia,c09,Particle board,82,""
+96,"China, Hong Kong SAR",c09,Particle board,82,""
+100,India,c09,Particle board,82,""
+101,Indonesia,c09,Particle board,82,"FAO, ITTO and United Nations (2020)"
+102,Iran (Islamic Republic of),c09,Particle board,82,""
+103,Iraq,c09,Particle board,82,""
+105,Israel,c09,Particle board,82,""
+108,Kazakhstan,c09,Particle board,82,""
+110,Japan,c09,Particle board,82,""
+112,Jordan,c09,Particle board,82,""
+113,Kyrgyzstan,c09,Particle board,82,""
+115,Cambodia,c09,Particle board,82,""
+116,Democratic People's Republic of Korea,c09,Particle board,82,""
+117,Republic of Korea,c09,Particle board,82,""
+118,Kuwait,c09,Particle board,82,""
+120,Lao People's Democratic Republic,c09,Particle board,82,""
+121,Lebanon,c09,Particle board,82,""
+128,"China, Macao SAR",c09,Particle board,82,""
+131,Malaysia,c09,Particle board,84,"FAO, ITTO and United Nations (2020)"
+132,Maldives,c09,Particle board,82,""
+141,Mongolia,c09,Particle board,82,""
+149,Nepal,c09,Particle board,82,""
+165,Pakistan,c09,Particle board,82,""
+171,Philippines,c09,Particle board,82,""
+176,Timor-Leste,c09,Particle board,82,""
+179,Qatar,c09,Particle board,82,""
+185,Russian Federation,c09,Particle board,82,""
+194,Saudi Arabia,c09,Particle board,82,""
+200,Singapore,c09,Particle board,82,""
+208,Tajikistan,c09,Particle board,82,""
+212,Syrian Arab Republic,c09,Particle board,82,""
+213,Turkmenistan,c09,Particle board,82,""
+216,Thailand,c09,Particle board,82,""
+221,Oman,c09,Particle board,82,""
+225,United Arab Emirates,c09,Particle board,82,""
+235,Uzbekistan,c09,Particle board,82,""
+237,Viet Nam,c09,Particle board,82,""
+249,Yemen,c09,Particle board,82,""
+299,Palestine,c09,Particle board,82,""
+3,Albania,c09,Particle board,83,""
+6,Andorra,c09,Particle board,83,""
+11,Austria,c09,Particle board,83,""
+15,Belgium-Luxembourg,c09,Particle board,83,""
+27,Bulgaria,c09,Particle board,83,""
+50,Cyprus,c09,Particle board,83,""
+54,Denmark,c09,Particle board,83,""
+57,Belarus,c09,Particle board,83,""
+63,Estonia,c09,Particle board,83,""
+67,Finland,c09,Particle board,79,"FAO, ITTO and United Nations (2020)"
+68,France,c09,Particle board,82,"FAO, ITTO and United Nations (2020)"
+79,Germany,c09,Particle board,83,""
+80,Bosnia and Herzegovina,c09,Particle board,83,""
+82,Gibraltar,c09,Particle board,83,""
+84,Greece,c09,Particle board,83,""
+85,Greenland,c09,Particle board,83,""
+97,Hungary,c09,Particle board,83,""
+98,Croatia,c09,Particle board,83,""
+99,Iceland,c09,Particle board,83,""
+104,Ireland,c09,Particle board,79,"FAO, ITTO and United Nations (2020)"
+106,Italy,c09,Particle board,83,""
+119,Latvia,c09,Particle board,83,""
+126,Lithuania,c09,Particle board,83,""
+134,Malta,c09,Particle board,83,""
+146,Republic of Moldova,c09,Particle board,83,""
+150,Netherlands,c09,Particle board,83,""
+154,North Macedonia,c09,Particle board,83,""
+162,Norway,c09,Particle board,83,"FAO, ITTO and United Nations (2020)"
+167,Czechia,c09,Particle board,83,""
+173,Poland,c09,Particle board,85,"FAO, ITTO and United Nations (2020)"
+174,Portugal,c09,Particle board,83,"FAO, ITTO and United Nations (2020)"
+183,Romania,c09,Particle board,83,""
+186,Serbia and Montenegro,c09,Particle board,83,""
+192,San Marino,c09,Particle board,83,""
+198,Slovenia,c09,Particle board,83,"FAO, ITTO and United Nations (2020)"
+199,Slovakia,c09,Particle board,83,""
+203,Spain,c09,Particle board,83,""
+210,Sweden,c09,Particle board,83,""
+211,Switzerland,c09,Particle board,83,""
+223,Turkey,c09,Particle board,83,""
+229,United Kingdom,c09,Particle board,83,""
+230,Ukraine,c09,Particle board,88,"FAO, ITTO and United Nations (2020)"
+255,Belgium,c09,Particle board,83,""
+256,Luxembourg,c09,Particle board,83,""
+272,Serbia,c09,Particle board,83,""
+273,Montenegro,c09,Particle board,83,""
+9,Argentina,c09,Particle board,81,""
+12,Bahamas,c09,Particle board,81,""
+14,Barbados,c09,Particle board,81,""
+17,Bermuda,c09,Particle board,81,""
+19,Bolivia (Plurinational State of),c09,Particle board,81,""
+21,Brazil,c09,Particle board,81,""
+22,Aruba,c09,Particle board,81,""
+23,Belize,c09,Particle board,81,""
+36,Cayman Islands,c09,Particle board,81,""
+40,Chile,c09,Particle board,84,"FAO, ITTO and United Nations (2020)"
+44,Colombia,c09,Particle board,81,""
+48,Costa Rica,c09,Particle board,81,""
+49,Cuba,c09,Particle board,81,""
+55,Dominica,c09,Particle board,81,""
+56,Dominican Republic,c09,Particle board,81,""
+58,Ecuador,c09,Particle board,81,""
+60,El Salvador,c09,Particle board,81,""
+65,Falkland Islands (Malvinas),c09,Particle board,81,""
+86,Grenada,c09,Particle board,81,""
+89,Guatemala,c09,Particle board,81,""
+91,Guyana,c09,Particle board,81,""
+93,Haiti,c09,Particle board,81,""
+95,Honduras,c09,Particle board,81,""
+109,Jamaica,c09,Particle board,81,""
+138,Mexico,c09,Particle board,77,"FAO, ITTO and United Nations (2020)"
+142,Montserrat,c09,Particle board,81,""
+151,Netherlands Antilles,c09,Particle board,81,""
+157,Nicaragua,c09,Particle board,81,""
+166,Panama,c09,Particle board,81,""
+169,Paraguay,c09,Particle board,81,""
+170,Peru,c09,Particle board,81,""
+188,Saint Kitts and Nevis,c09,Particle board,81,""
+189,Saint Lucia,c09,Particle board,81,""
+191,Saint Vincent and the Grenadines,c09,Particle board,81,""
+207,Suriname,c09,Particle board,81,""
+220,Trinidad and Tobago,c09,Particle board,81,""
+224,Turks and Caicos Islands,c09,Particle board,81,""
+234,Uruguay,c09,Particle board,81,""
+236,Venezuela (Bolivarian Republic of),c09,Particle board,81,""
+239,British Virgin Islands,c09,Particle board,81,""
+258,Anguilla,c09,Particle board,81,""
+279,Curaçao,c09,Particle board,81,""
+33,Canada,c09,Particle board,84,""
+190,Saint Pierre and Miquelon,c09,Particle board,84,""
+231,United States of America,c09,Particle board,84,"FAO, ITTO and United Nations (2020)"
+10,Australia,c09,Particle board,82.5,""
+25,Solomon Islands,c09,Particle board,82.5,""
+42,Christmas Island,c09,Particle board,82.5,""
+43,Cocos (Keeling) Islands,c09,Particle board,82.5,""
+47,Cook Islands,c09,Particle board,82.5,""
+66,Fiji,c09,Particle board,82.5,""
+70,French Polynesia,c09,Particle board,82.5,""
+71,French Southern and Antarctic Territories,c09,Particle board,82.5,""
+83,Kiribati,c09,Particle board,82.5,""
+88,Guam,c09,Particle board,82.5,""
+127,Marshall Islands,c09,Particle board,82.5,""
+145,Micronesia (Federated States of),c09,Particle board,82.5,""
+148,Nauru,c09,Particle board,82.5,""
+153,New Caledonia,c09,Particle board,82.5,""
+155,Vanuatu,c09,Particle board,82.5,""
+156,New Zealand,c09,Particle board,82.5,""
+160,Niue,c09,Particle board,82.5,""
+161,Norfolk Island,c09,Particle board,82.5,""
+163,Northern Mariana Islands,c09,Particle board,82.5,""
+168,Papua New Guinea,c09,Particle board,82.5,""
+172,Pitcairn Islands,c09,Particle board,82.5,""
+180,Palau,c09,Particle board,82.5,""
+218,Tokelau,c09,Particle board,82.5,""
+227,Tuvalu,c09,Particle board,82.5,""
+243,Wallis and Futuna Islands,c09,Particle board,82.5,""
+244,Samoa,c09,Particle board,82.5,""
+999,RoW,c09,Particle board,82.5,""
+4,Algeria,c10,OSB,88.6666666666667,""
+7,Angola,c10,OSB,88.6666666666667,""
+29,Burundi,c10,OSB,88.6666666666667,""
+32,Cameroon,c10,OSB,88.6666666666667,""
+35,Cabo Verde,c10,OSB,88.6666666666667,""
+37,Central African Republic,c10,OSB,88.6666666666667,""
+39,Chad,c10,OSB,88.6666666666667,""
+45,Comoros,c10,OSB,88.6666666666667,""
+46,Congo,c10,OSB,88.6666666666667,""
+53,Benin,c10,OSB,88.6666666666667,""
+59,Egypt,c10,OSB,88.6666666666667,""
+61,Equatorial Guinea,c10,OSB,88.6666666666667,""
+72,Djibouti,c10,OSB,88.6666666666667,""
+74,Gabon,c10,OSB,88.6666666666667,""
+75,Gambia,c10,OSB,88.6666666666667,""
+81,Ghana,c10,OSB,88.6666666666667,""
+90,Guinea,c10,OSB,88.6666666666667,""
+107,Cote d'Ivoire,c10,OSB,88.6666666666667,""
+114,Kenya,c10,OSB,88.6666666666667,""
+123,Liberia,c10,OSB,88.6666666666667,""
+124,Libya,c10,OSB,88.6666666666667,""
+129,Madagascar,c10,OSB,88.6666666666667,""
+130,Malawi,c10,OSB,88.6666666666667,""
+133,Mali,c10,OSB,88.6666666666667,""
+136,Mauritania,c10,OSB,88.6666666666667,""
+137,Mauritius,c10,OSB,88.6666666666667,""
+143,Morocco,c10,OSB,88.6666666666667,""
+144,Mozambique,c10,OSB,88.6666666666667,""
+158,Niger,c10,OSB,88.6666666666667,""
+159,Nigeria,c10,OSB,88.6666666666667,""
+175,Guinea-Bissau,c10,OSB,88.6666666666667,""
+178,Eritrea,c10,OSB,88.6666666666667,""
+181,Zimbabwe,c10,OSB,88.6666666666667,""
+184,Rwanda,c10,OSB,88.6666666666667,""
+187,"Saint Helena, Ascension and Tristan da Cunha",c10,OSB,88.6666666666667,""
+193,Sao Tome and Principe,c10,OSB,88.6666666666667,""
+195,Senegal,c10,OSB,88.6666666666667,""
+196,Seychelles,c10,OSB,88.6666666666667,""
+197,Sierra Leone,c10,OSB,88.6666666666667,""
+201,Somalia,c10,OSB,88.6666666666667,""
+202,South Africa,c10,OSB,88.6666666666667,""
+215,United Republic of Tanzania,c10,OSB,88.6666666666667,""
+217,Togo,c10,OSB,88.6666666666667,""
+219,Tonga,c10,OSB,88.6666666666667,""
+222,Tunisia,c10,OSB,88.6666666666667,""
+226,Uganda,c10,OSB,88.6666666666667,""
+233,Burkina Faso,c10,OSB,88.6666666666667,""
+238,Ethiopia,c10,OSB,88.6666666666667,""
+250,Democratic Republic of the Congo,c10,OSB,88.6666666666667,""
+251,Zambia,c10,OSB,88.6666666666667,""
+276,Sudan,c10,OSB,88.6666666666667,""
+277,South Sudan,c10,OSB,88.6666666666667,""
+1,Armenia,c10,OSB,90,""
+2,Afghanistan,c10,OSB,90,""
+13,Bahrain,c10,OSB,90,""
+16,Bangladesh,c10,OSB,90,""
+18,Bhutan,c10,OSB,90,""
+24,British Indian Ocean Territory,c10,OSB,90,""
+26,Brunei Darussalam,c10,OSB,90,""
+28,Myanmar,c10,OSB,90,""
+38,Sri Lanka,c10,OSB,90,""
+41,"China, mainland",c10,OSB,90,"FAO, ITTO and United Nations (2020)"
+52,Azerbaijan,c10,OSB,90,""
+73,Georgia,c10,OSB,90,""
+96,"China, Hong Kong SAR",c10,OSB,90,""
+100,India,c10,OSB,90,""
+101,Indonesia,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
+102,Iran (Islamic Republic of),c10,OSB,90,""
+103,Iraq,c10,OSB,90,""
+105,Israel,c10,OSB,90,""
+108,Kazakhstan,c10,OSB,90,""
+110,Japan,c10,OSB,90,""
+112,Jordan,c10,OSB,90,""
+113,Kyrgyzstan,c10,OSB,90,""
+115,Cambodia,c10,OSB,90,""
+116,Democratic People's Republic of Korea,c10,OSB,90,""
+117,Republic of Korea,c10,OSB,90,""
+118,Kuwait,c10,OSB,90,""
+120,Lao People's Democratic Republic,c10,OSB,90,""
+121,Lebanon,c10,OSB,90,""
+128,"China, Macao SAR",c10,OSB,90,""
+131,Malaysia,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
+132,Maldives,c10,OSB,90,""
+141,Mongolia,c10,OSB,90,""
+149,Nepal,c10,OSB,90,""
+165,Pakistan,c10,OSB,90,""
+171,Philippines,c10,OSB,90,""
+176,Timor-Leste,c10,OSB,90,""
+179,Qatar,c10,OSB,90,""
+185,Russian Federation,c10,OSB,90,""
+194,Saudi Arabia,c10,OSB,90,""
+200,Singapore,c10,OSB,90,""
+208,Tajikistan,c10,OSB,90,""
+212,Syrian Arab Republic,c10,OSB,90,""
+213,Turkmenistan,c10,OSB,90,""
+216,Thailand,c10,OSB,90,""
+221,Oman,c10,OSB,90,""
+225,United Arab Emirates,c10,OSB,90,""
+235,Uzbekistan,c10,OSB,90,""
+237,Viet Nam,c10,OSB,90,""
+249,Yemen,c10,OSB,90,""
+299,Palestine,c10,OSB,90,""
+3,Albania,c10,OSB,86,""
+6,Andorra,c10,OSB,86,""
+11,Austria,c10,OSB,86,""
+15,Belgium-Luxembourg,c10,OSB,86,""
+27,Bulgaria,c10,OSB,86,""
+50,Cyprus,c10,OSB,86,""
+54,Denmark,c10,OSB,86,""
+57,Belarus,c10,OSB,86,""
+63,Estonia,c10,OSB,86,""
+67,Finland,c10,OSB,86,""
+68,France,c10,OSB,88,"FAO, ITTO and United Nations (2020)"
+79,Germany,c10,OSB,86,""
+80,Bosnia and Herzegovina,c10,OSB,86,""
+82,Gibraltar,c10,OSB,86,""
+84,Greece,c10,OSB,86,""
+85,Greenland,c10,OSB,86,""
+97,Hungary,c10,OSB,86,""
+98,Croatia,c10,OSB,86,""
+99,Iceland,c10,OSB,86,""
+104,Ireland,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
+106,Italy,c10,OSB,86,""
+119,Latvia,c10,OSB,86,""
+126,Lithuania,c10,OSB,86,""
+134,Malta,c10,OSB,86,""
+146,Republic of Moldova,c10,OSB,86,""
+150,Netherlands,c10,OSB,86,""
+154,North Macedonia,c10,OSB,86,""
+162,Norway,c10,OSB,86,""
+167,Czechia,c10,OSB,86,""
+173,Poland,c10,OSB,80,"FAO, ITTO and United Nations (2020)"
+174,Portugal,c10,OSB,86,""
+183,Romania,c10,OSB,86,""
+186,Serbia and Montenegro,c10,OSB,86,""
+192,San Marino,c10,OSB,86,""
+198,Slovenia,c10,OSB,86,""
+199,Slovakia,c10,OSB,86,""
+203,Spain,c10,OSB,86,""
+210,Sweden,c10,OSB,86,""
+211,Switzerland,c10,OSB,86,""
+223,Turkey,c10,OSB,86,""
+229,United Kingdom,c10,OSB,86,""
+230,Ukraine,c10,OSB,86,""
+255,Belgium,c10,OSB,86,""
+256,Luxembourg,c10,OSB,86,""
+272,Serbia,c10,OSB,86,""
+273,Montenegro,c10,OSB,86,""
+9,Argentina,c10,OSB,88.6666666666667,""
+12,Bahamas,c10,OSB,88.6666666666667,""
+14,Barbados,c10,OSB,88.6666666666667,""
+17,Bermuda,c10,OSB,88.6666666666667,""
+19,Bolivia (Plurinational State of),c10,OSB,88.6666666666667,""
+21,Brazil,c10,OSB,88.6666666666667,""
+22,Aruba,c10,OSB,88.6666666666667,""
+23,Belize,c10,OSB,88.6666666666667,""
+36,Cayman Islands,c10,OSB,88.6666666666667,""
+40,Chile,c10,OSB,88.6666666666667,""
+44,Colombia,c10,OSB,88.6666666666667,""
+48,Costa Rica,c10,OSB,88.6666666666667,""
+49,Cuba,c10,OSB,88.6666666666667,""
+55,Dominica,c10,OSB,88.6666666666667,""
+56,Dominican Republic,c10,OSB,88.6666666666667,""
+58,Ecuador,c10,OSB,88.6666666666667,""
+60,El Salvador,c10,OSB,88.6666666666667,""
+65,Falkland Islands (Malvinas),c10,OSB,88.6666666666667,""
+86,Grenada,c10,OSB,88.6666666666667,""
+89,Guatemala,c10,OSB,88.6666666666667,""
+91,Guyana,c10,OSB,88.6666666666667,""
+93,Haiti,c10,OSB,88.6666666666667,""
+95,Honduras,c10,OSB,88.6666666666667,""
+109,Jamaica,c10,OSB,88.6666666666667,""
+138,Mexico,c10,OSB,88.6666666666667,""
+142,Montserrat,c10,OSB,88.6666666666667,""
+151,Netherlands Antilles,c10,OSB,88.6666666666667,""
+157,Nicaragua,c10,OSB,88.6666666666667,""
+166,Panama,c10,OSB,88.6666666666667,""
+169,Paraguay,c10,OSB,88.6666666666667,""
+170,Peru,c10,OSB,88.6666666666667,""
+188,Saint Kitts and Nevis,c10,OSB,88.6666666666667,""
+189,Saint Lucia,c10,OSB,88.6666666666667,""
+191,Saint Vincent and the Grenadines,c10,OSB,88.6666666666667,""
+207,Suriname,c10,OSB,88.6666666666667,""
+220,Trinidad and Tobago,c10,OSB,88.6666666666667,""
+224,Turks and Caicos Islands,c10,OSB,88.6666666666667,""
+234,Uruguay,c10,OSB,88.6666666666667,""
+236,Venezuela (Bolivarian Republic of),c10,OSB,88.6666666666667,""
+239,British Virgin Islands,c10,OSB,88.6666666666667,""
+258,Anguilla,c10,OSB,88.6666666666667,""
+279,Curaçao,c10,OSB,88.6666666666667,""
+33,Canada,c10,OSB,90,""
+190,Saint Pierre and Miquelon,c10,OSB,90,""
+231,United States of America,c10,OSB,90,"FAO, ITTO and United Nations (2020)"
+10,Australia,c10,OSB,88.6666666666667,""
+25,Solomon Islands,c10,OSB,88.6666666666667,""
+42,Christmas Island,c10,OSB,88.6666666666667,""
+43,Cocos (Keeling) Islands,c10,OSB,88.6666666666667,""
+47,Cook Islands,c10,OSB,88.6666666666667,""
+66,Fiji,c10,OSB,88.6666666666667,""
+70,French Polynesia,c10,OSB,88.6666666666667,""
+71,French Southern and Antarctic Territories,c10,OSB,88.6666666666667,""
+83,Kiribati,c10,OSB,88.6666666666667,""
+88,Guam,c10,OSB,88.6666666666667,""
+127,Marshall Islands,c10,OSB,88.6666666666667,""
+145,Micronesia (Federated States of),c10,OSB,88.6666666666667,""
+148,Nauru,c10,OSB,88.6666666666667,""
+153,New Caledonia,c10,OSB,88.6666666666667,""
+155,Vanuatu,c10,OSB,88.6666666666667,""
+156,New Zealand,c10,OSB,88.6666666666667,""
+160,Niue,c10,OSB,88.6666666666667,""
+161,Norfolk Island,c10,OSB,88.6666666666667,""
+163,Northern Mariana Islands,c10,OSB,88.6666666666667,""
+168,Papua New Guinea,c10,OSB,88.6666666666667,""
+172,Pitcairn Islands,c10,OSB,88.6666666666667,""
+180,Palau,c10,OSB,88.6666666666667,""
+218,Tokelau,c10,OSB,88.6666666666667,""
+227,Tuvalu,c10,OSB,88.6666666666667,""
+243,Wallis and Futuna Islands,c10,OSB,88.6666666666667,""
+244,Samoa,c10,OSB,88.6666666666667,""
+999,RoW,c10,OSB,88.6666666666667,""

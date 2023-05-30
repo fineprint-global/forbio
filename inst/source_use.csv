@@ -19,15 +19,11 @@ p10;OSB production;c02;Industrial roundwood, non-coniferous;c10;OSB;cf_cnc
 p11a;Chemical pulp production;c01;Industrial roundwood, coniferous;c11a;Chemical wood pulp;cf_pulp
 p11a;Chemical pulp production;c02;Industrial roundwood, non-coniferous;c11a;Chemical wood pulp;cf_pulp
 p11a;Chemical pulp production;c17;Wood chips and particles;c11a;Chemical wood pulp;cf_pulp
-p11a;Chemical pulp production;c18;Wood residues;c11a;Chemical wood pulp;cf_pulp
 p11b;Mechanical and semi-chemical pulp production;c01;Industrial roundwood, coniferous;c11b;Mechanical and semi-chemical wood pulp;cf_pulp
-p11b;Mechanical and semi-chemical pulp production;c02;Industrial roundwood, non-coniferous;c11b;Mechanical and semi-chemical wood pulp;cf_pulp
 p11b;Mechanical and semi-chemical pulp production;c17;Wood chips and particles;c11b;Mechanical and semi-chemical wood pulp;cf_pulp
-p11b;Mechanical and semi-chemical pulp production;c18;Wood residues;c11b;Mechanical and semi-chemical wood pulp;cf_pulp
 p11d;Dissolving pulp production;c01;Industrial roundwood, coniferous;c11d;Dissolving wood pulp;cf_pulp
 p11d;Dissolving pulp production;c02;Industrial roundwood, non-coniferous;c11d;Dissolving wood pulp;cf_pulp
 p11d;Dissolving pulp production;c17;Wood chips and particles;c11d;Dissolving wood pulp;cf_pulp
-p11d;Dissolving pulp production;c18;Wood residues;c11d;Dissolving wood pulp;cf_pulp
 p13;Recovered pulp production;c12;Recovered paper;c13;Recovered fibre pulp;cf
 p14;Paper and paperboard production;c11a;Chemical wood pulp;c14;Paper and paperboard;100%
 p14;Paper and paperboard production;c11b;Mechanical and semi-chemical wood pulp;c14;Paper and paperboard;100%
