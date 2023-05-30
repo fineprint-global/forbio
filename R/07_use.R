@@ -480,8 +480,8 @@ results[diff > 1 & proc_code == "p14", input_gap := ((value * diff) - value)]
 carbon <- carbon[is.na(diff) & is.na(cin) & cout>0, .(area_code, year, cout)]
 temp <- results[area_code %in% carbon[, area_code] & proc_code=="p14", ]
 temp <- merge(temp[, list(value = na_sum(value)), by = .(area_code, area, com_code, item)], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
+              cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+              by = c("area_code","com_code"), all.x = TRUE)
 temp[, carbon_value := value * carbon_content]
 temp <- temp %>% 
   group_by(area_code) %>% 
@@ -517,8 +517,8 @@ cat("\nStep 1: Update FBS.\n")
 
 # Subtract use variable from fbs processing variable (per item) 
 fbs <- merge(fbs, use[, list(use = na_sum(use)), 
-  by = c("area_code", "area", "year", "com_code", "item")],
-  by = c("area_code", "area", "year", "com_code", "item"), all = TRUE)
+                      by = c("area_code", "area", "year", "com_code", "item")],
+             by = c("area_code", "area", "year", "com_code", "item"), all = TRUE)
 fbs[, processing := na_sum(processing, -use)]
 fbs[, use := NULL]
 
@@ -557,7 +557,7 @@ sup_bal <- readRDS("data/sup_bal.rds")
 sup_bal_proc <- merge(
   fbs[, .(area_code, area, year, com_code, item, production = bal_processing)],
   unique(sup_structure[com_code %in% unique(fbs$com_code),
-  .(proc_code = "pxy", process = "Unknown source", com_code, item, type = NA)]),
+                       .(proc_code = "pxy", process = "Unknown source", com_code, item, type = NA)]),
   by = c("com_code", "item"), all.x = TRUE)
 sup_bal_proc <- sup_bal_proc[production != 0 & !is.na(production)]
 sup_bal_proc <- sup_bal_proc[(year %in% years), ]
@@ -568,32 +568,32 @@ sup_bal <- sup_bal[, list(production = na_sum(production)),
 
 sup <- bind_rows(sup, sup_bal_proc)
 sup <- sup[, list(production = na_sum(production)), 
-                   by = c("area_code", "area", "year", "com_code", "item", "proc_code", "process", "type")]
+           by = c("area_code", "area", "year", "com_code", "item", "proc_code", "process", "type")]
 
 # Check supply and use balances
 sup_total <- merge(fbs[, .(area_code, com_code, year, 
-  fbs_prod = na_sum(production, bal_prod, bal_byprod, bal_processing),
-  fbs_sup = dom_supply)],
-  sup[, list(sup_prod = na_sum(production)), 
-  by = c("area_code", "com_code", "year")],
-  by = c("area_code", "com_code", "year"), all = TRUE)
+                           fbs_prod = na_sum(production, bal_prod, bal_byprod, bal_processing),
+                           fbs_sup = dom_supply)],
+                   sup[, list(sup_prod = na_sum(production)), 
+                       by = c("area_code", "com_code", "year")],
+                   by = c("area_code", "com_code", "year"), all = TRUE)
 use_total <- merge(fbs[, .(area_code, com_code, year, 
-  fbs_use = processing, fbs_energy = energy)],
-  use[, list(use = na_sum(use)), 
-  by = c("area_code", "com_code", "year")],
-  by = c("area_code", "com_code", "year"), all = TRUE)
+                           fbs_use = processing, fbs_energy = energy)],
+                   use[, list(use = na_sum(use)), 
+                       by = c("area_code", "com_code", "year")],
+                   by = c("area_code", "com_code", "year"), all = TRUE)
 use_total[, total_use := na_sum(use, fbs_use, fbs_energy)]
 
 totals <- merge(sup_total, use_total, all = TRUE)
 totals <- totals[year %in% years]
 totals[, `:=`(diff = na_sum(fbs_sup, -total_use))]
 cat(paste("There are", totals[diff > 0, .N], "cases, where supply > use and", 
-  totals[diff < 0, .N], "cases, where use > supply."))
+          totals[diff < 0, .N], "cases, where use > supply."))
 
 # Remove unnecessary variables and rename material and energetic final use
 totals[, `:=`(material_use = fbs_use, energy_use = fbs_energy)]
 totals[, `:=`(fbs_prod = NULL, fbs_sup = NULL, sup_prod = NULL, diff = NULL, 
-  fbs_use = NULL, use = NULL, total_use = NULL, fbs_energy = NULL)]
+              fbs_use = NULL, use = NULL, total_use = NULL, fbs_energy = NULL)]
 
 # Tidy
 totals[, area := regions$area[match(totals$area_code, regions$area_code)]]
@@ -603,11 +603,11 @@ totals[, item := items$item[match(totals$com_code, items$com_code)]]
 
 # Re-arrange variables
 use <- use[, c("year", "area_code", "area", "com_code", "item",
-  "proc_code", "process", "use")]
+               "proc_code", "process", "use")]
 use_fd <- totals[, c("year", "area_code", "area", "com_code", "item",
-  "material_use", "energy_use")]
+                     "material_use", "energy_use")]
 sup <- sup[, c("year", "area_code", "area", "com_code", "item",
-  "proc_code", "process", "production")]
+               "proc_code", "process", "production")]
 
 
 # Store results ------------------------------------------------------

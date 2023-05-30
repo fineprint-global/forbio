@@ -251,6 +251,7 @@ sup_bal <- bind_rows(sup_bal, sup_bal_prod)
 sup_bal <- sup_bal[, list(production = na_sum(production)), 
                    by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type")]
 rm(sup_structure)
+
 # Adapt sup
 sup <- merge(sup, sup_bal_prod[, 
                           .(com_code, item, area_code, area, year, proc_code, process, type, production_bal = production)], 
