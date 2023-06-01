@@ -10,20 +10,40 @@ path_baci <- "/mnt/nfs_fineprint/tmp/forbio/data/"
 # BACI ------------------------------------------------------------------
 
 items <- fread("inst/items_baci.csv")
-files <- c(c("baci_hs92" = "BACI_HS92_V202102.zip"),
-           c("baci_hs12" = "BACI_HS12_V202102.zip"))
+# files <- c(c("baci_hs92" = "BACI_HS92_V202102.zip"),
+#            c("baci_hs12" = "BACI_HS12_V202102.zip"))
+# 
+# for(file in 1:2){
+#   file <- files[file]
+#   extr <- unzip(paste0(path_baci, file), list = TRUE)[[1]]
+#   name <- names(file)
+#   col_types <- rep(list(c("integer", "integer", "integer", "integer",
+#     "numeric", "numeric")), length(extr))
+#   baci <- fa_extract(path_in = path_baci, files = file, path_out = path_trade,
+#     name = name, extr = extr, col_types = col_types, stack = TRUE)
+#   # baci[, version := substr(name, 6, 9)]
+#   # saveRDS(baci, paste0(path_trade, name, ".rds"))
+# }
 
-for(file in 1:2){
-  file <- files[file]
-  extr <- unzip(paste0(path_baci, file), list = TRUE)[[1]]
-  name <- names(file)
-  col_types <- rep(list(c("integer", "integer", "integer", "integer",
-    "numeric", "numeric")), length(extr))
-  baci <- fa_extract(path_in = path_baci, files = file, path_out = path_trade,
-    name = name, extr = extr, col_types = col_types, stack = TRUE)
-  baci[, version := substr(name, 6, 9)]
-  saveRDS(baci, paste0(path_trade, name, ".rds"))
+files <- c(c("baci_hs92" = "BACI_HS92"),
+           c("baci_hs12" = "BACI_HS12"))
+col_types <- c("integer", "integer", "integer", "integer", "numeric", "numeric")
+rds <- vector("list", length(files))
+for(file in 1:length(files)){
+  name <- names(files[file])
+  csv <- list.files(path_baci, pattern = files[file])
+  csv <- csv[grepl("csv", csv)]
+  rds <- vector("list", length(csv))
+  for(i in seq_along(csv)) {
+    cat("Reading:", csv[i], "\n")
+    rds[[i]] <- data.table::fread(paste0(path_baci, csv[i]), colClasses = col_types)
+  }
+  cat("Stacking CSV files via data.table::rbindlist()\n")
+  rds <- data.table::rbindlist(rds)
+  cat("Save rds file\n")
+  saveRDS(rds, paste0(path_trade, paste(name, collapse = "+"), ".rds"))
 }
+rm(rds); gc()
 
 baci92 <- readRDS(paste0(path_trade, names(files[1]), ".rds"))
 baci12 <- readRDS(paste0(path_trade, names(files[2]), ".rds"))

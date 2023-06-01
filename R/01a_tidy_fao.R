@@ -83,13 +83,15 @@ fore_prod <- area_fix(fore_prod, regions)
 
 
 # merge mechanical and semi-chemical wood pulp
-fore_prod <- fore_prod[item_code %in% c(1654, 1655), 
-  `:=`(item_code = 1685, item = "Mechanical and semi-chemical wood pulp")]
-fore_prod <- fore_prod[, list(value = na_sum(value)), 
-  by = c("area_code", "area", "item_code", "item", "element", "year", "unit")]
+msc_pulp <- fore_prod[item_code %in% c(1654, 1655), list(value = na_sum(value)), 
+  by = c("area_code", "area", "item", "element", "year", "unit")]
+msc_pulp[, item_code := 1685]
+fore_prod <- rbind(fore_prod, msc_pulp)
 
 # Cut down to certain products
+subproducts <- fread("inst/subproducts.csv")
 fore_prod <- dt_filter(fore_prod, item_code %in% products$item_code |
+  item_code %in% subproducts[com_code != "c14", item_code] |
   grepl("sulphate", item))
 fore_prod <- dt_filter(fore_prod, value >= 0)
 # Recode "1000 US$" to "usd"

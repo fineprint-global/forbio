@@ -1,4 +1,4 @@
-com_code;item;subcom_code;subitem;prod_code;unit
+com_code;item;subcom_code;subitem;item_code;unit
 c01;Industrial roundwood, coniferous;c01_1;Sawlogs and veneerlogs, coniferous;1601;m3
 c01;Industrial roundwood, coniferous;c01_2;Pulpwood, coniferous;1602;m3
 c02;Industrial roundwood, non-coniferous;c02_1;Sawlogs and veneerlogs, non-coniferous;1604;m3

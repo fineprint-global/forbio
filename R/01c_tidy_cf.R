@@ -188,11 +188,6 @@ sup_venply[is.na(product),
              `:=`(product = w_product, chips = w_chips, residues = w_residues, shrinkage = w_shrinkage)]
 sup_venply[, `:=`(w_product = NULL, w_chips = NULL, w_residues = NULL, w_shrinkage = NULL)]
 
-# # Write shrinkage csv
-# shrinkage_venply <- sup_venply[, c("area_code", "area", "proc_code","process","shrinkage")]
-# shrinkage <- rbind(shrinkage_sawnwood, shrinkage_venply)
-# fwrite(shrinkage, "inst/shrinkage_tidy.csv")
-
 # Convert into percentages ignoring losses
 sup_venply[, total := product + chips + residues]
 sup_venply[, `:=`(product = product / total,
@@ -218,6 +213,13 @@ cf_use_prep <- cf_raw[cf_type == "cf_use"]
 
 
 cat("\nStep 1: Build weighted averages for c08 fibreboard.\n")
+
+
+
+
+############## continue here ##############
+# derive fibreboard shares based on production data 
+# instead of reading share_fb.csv !!
 
 # Read file
 share_fb <- fread("inst/share_fb.csv")
