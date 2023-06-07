@@ -315,5 +315,5 @@ split_cf <- function(y, z, C, cap = TRUE) {
 }
 
 
-# Negatve %in%
+# Negative %in%
 `%nin%` = Negate(`%in%`)

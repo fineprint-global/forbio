@@ -73,11 +73,12 @@ cf_pulp <- merge(source_use[type=="cf_pulp"],
   cf_in[, .(area_code, source_code=com_code, cf_in = cf)],
   by = c("source_code"), allow.cartesian = TRUE)
 cf_pulp <- merge(cf_pulp, 
-  cf_out[, .(area_code,com_code,cf_out=cf)],
-  by = c("area_code", "com_code"))
+  cf_out[, .(area_code,com_code,year,cf_out=cf)],
+  by = c("area_code", "com_code"), allow.cartesian = TRUE)
 cf_pulp[, cf := (cf_in * cf_out)]
 cf_pulp[, `:=`(unit = "m3p/tonne", cf_in = NULL, cf_out = NULL, type = NULL,
   area = regions$area[match(cf_pulp$area_code, regions$area_code)])]
+cf[, year := NA]
 cf <- rbind(cf[!item %in% cf_pulp$item], cf_pulp)
 
 # Conversion factors for boards
@@ -90,8 +91,8 @@ cf_board <- merge(source_use[type=="cf_board"],
   cf_in[, .(area_code, source_code = com_code, cf_in = cf)],
   by = c("source_code"), allow.cartesian = TRUE)
 cf_board <- merge(cf_board, 
-  cf_out[, .(area_code, com_code, cf_out = cf)],
-  by = c("area_code", "com_code"))
+  cf_out[, .(area_code, com_code, year, cf_out = cf)],
+  by = c("area_code", "com_code"), allow.cartesian = TRUE)
 cf_board[, cf := (cf_in * cf_out)]
 cf_board[, `:=`(unit = "m3p/m3p", cf_in = NULL, cf_out = NULL, type = NULL,
   area = regions$area[match(cf_board$area_code, regions$area_code)])]

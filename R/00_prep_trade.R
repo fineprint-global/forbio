@@ -40,7 +40,7 @@ for(file in 1:length(files)){
   }
   cat("Stacking CSV files via data.table::rbindlist()\n")
   rds <- data.table::rbindlist(rds)
-  cat("Save rds file\n")
+  cat("Save RDS file\n")
   saveRDS(rds, paste0(path_trade, paste(name, collapse = "+"), ".rds"))
 }
 rm(rds); gc()

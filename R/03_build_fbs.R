@@ -31,7 +31,7 @@ data <- merge(data1, data2, by = c("area_code", "area", "year", "unit", "item", 
 data <- data[,`:=`(production = na_sum(production.x, production.y))]
 data <- data[,`:=`(production.x = NULL, production.y = NULL)]
 
-fore <- rbind(fore[!grepl("sulphate", item)], data)
+fore <- rbind(fore[!grepl("sulphate", item) & item %in% items$item], data)
 fore[, `:=`(com_code = items$com_code[match(fore$item_code, items$item_code)],
   item = items$item[match(fore$item_code, items$item_code)],
   item_code = NULL)]

@@ -1,133 +1,121 @@
-area_code,area,com_code,item,source_code,source,unit,cf,cf_type,description,literature
-,ASI,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,EUR,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,AFR,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,LAM,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,OCE,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,NAM,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,ASI,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,EUR,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,AFR,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,LAM,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,OCE,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,NAM,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption
-,ASI,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption
-,EUR,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption
-,AFR,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption
-,LAM,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption
-,OCE,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption
-,NAM,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption
-,ASI,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,1.86,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,1.82,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,2.08,cf_use,"","FAO, ITTO and United Nations (2020)"
-,LAM,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,2.12,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,1.96953216374269,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,2.13,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.81,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.95,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.82,cf_use,"","FAO, ITTO and United Nations (2020)"
-,LAM,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.1,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.91576315789474,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.2,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.85,cf_use,"","FAO, ITTO and United Nations (2020)"
-,LAM,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.98755555555556,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.88,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.11770833333333,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.19,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.11770833333333,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.09,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.2,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.85,cf_use,"","FAO, ITTO and United Nations (2020)"
-,LAM,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.98755555555556,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.88,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.11770833333333,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.19,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.11770833333333,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.09,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c08,Fibreboard,,,m3sw/m3p,1.66039668290043,cf_use,,"World average based on FAO, ITTO and United Nations (2020)"
-,ASI,c08,Fibreboard,,,m3sw/m3p,1.8,cf_use,,"Continental average based on FAO, ITTO and United Nations (2020)"
-,EUR,c08,Fibreboard,,,m3sw/m3p,1.78739090909091,cf_use,,"Continental average based on FAO, ITTO and United Nations (2020)"
-,LAM,c08,Fibreboard,,,m3sw/m3p,1.72802,cf_use,,"Continental average based on FAO, ITTO and United Nations (2020)"
-,NAM,c08,Fibreboard,,,m3sw/m3p,1.32617582251082,cf_use,,"Continental average based on FAO, ITTO and United Nations (2020)"
-,OCE,c08,Fibreboard,,,m3sw/m3p,1.66039668290043,cf_use,,"World average based on FAO, ITTO and United Nations (2020)"
-,ASI,c09,Particle board,"","",m3sw/m3p,1.53,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c09,Particle board,"","",m3sw/m3p,1.54,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c09,Particle board,"","",m3sw/m3p,1.53891025641026,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c09,Particle board,"","",m3sw/m3p,1.54,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c09,Particle board,"","",m3sw/m3p,1.53891025641026,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c09,Particle board,"","",m3sw/m3p,1.54,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.60041666666667,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.63,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.60041666666667,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.63,cf_use,"","FAO, ITTO and United Nations (2020)"
-,ASI,c11a,Chemical wood pulp,"","",m3sw/tonne,4.36,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c11a,Chemical wood pulp,"","",m3sw/tonne,4.46,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c11a,Chemical wood pulp,"","",m3sw/tonne,4.15986111111111,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c11a,Chemical wood pulp,"","",m3sw/tonne,3.9,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c11a,Chemical wood pulp,"","",m3sw/tonne,4.15986111111111,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c11a,Chemical wood pulp,"","",m3sw/tonne,4.29,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c11b,Mechanical and semi-chemical wood pulp,,,m3sw/tonne,2.55,cf_use,,"Continental average based on FAO, ITTO and United Natios (2020)"
-,ASI,c11b,Mechanical and semi-chemical wood pulp,,,m3sw/tonne,2.73833333333333,cf_use,,"Continental average based on FAO, ITTO and United Natios (2020)"
-,EUR,c11b,Mechanical and semi-chemical wood pulp,,,m3sw/tonne,2.595,cf_use,,"Continental average based on FAO, ITTO and United Natios (2020)"
-,LAM,c11b,Mechanical and semi-chemical wood pulp,,,m3sw/tonne,2.72,cf_use,,"Continental average based on FAO, ITTO and United Natios (2020)"
-,NAM,c11b,Mechanical and semi-chemical wood pulp,,,m3sw/tonne,2.45,cf_use,,"Continental average based on FAO, ITTO and United Natios (2020)"
-,OCE,c11b,Mechanical and semi-chemical wood pulp,,,m3sw/tonne,2.83,cf_use,,"Continental average based on FAO, ITTO and United Natios (2020)"
-,ASI,c11d,Dissolving wood pulp,"","",m3sw/tonne,5.75,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c11d,Dissolving wood pulp,"","",m3sw/tonne,5.86,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.04888888888889,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.04888888888889,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,OCE,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.04888888888889,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.04888888888889,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,ASI,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.26,cf_use,input to output,"FAO, ITTO and United Nations (2020)"
-,EUR,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.19,cf_use,input to output,"FAO, ITTO and United Nations (2020)"
-,AFR,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.2077380952381,cf_use,input to output,"World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.2,cf_use,input to output,"FAO, ITTO and United Nations (2020)"
-,OCE,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.2077380952381,cf_use,input to output,"World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.2077380952381,cf_use,input to output,"World average based on FAO, ITTO and United Nations (2020)"
-,ASI,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.25,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"FAO, ITTO and United Nations (2020)"
-,EUR,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.19,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"FAO, ITTO and United Nations (2020)"
-,AFR,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.17733333333333,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.17733333333333,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"World average based on FAO, ITTO and United Nations (2020)"
-,OCE,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.17733333333333,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.09,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"FAO, ITTO and United Nations (2020)"
-,ASI,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.13,cf_use,"","FAO, ITTO and United Nations (2020)"
-,EUR,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,5.93,cf_use,"","FAO, ITTO and United Nations (2020)"
-,AFR,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.04027777777778,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,LAM,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6,cf_use,"","FAO, ITTO and United Nations (2020)"
-,OCE,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.04027777777778,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,NAM,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.04027777777778,cf_use,"","World average based on FAO, ITTO and United Nations (2020)"
-,ASI,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
-,EUR,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
-,AFR,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
-,LAM,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
-,OCE,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
-,NAM,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption
-,ASI,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
-,EUR,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
-,AFR,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
-,LAM,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
-,OCE,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
-,NAM,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption
-,ASI,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
-,EUR,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
-,AFR,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
-,LAM,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
-,OCE,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
-,NAM,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption
+area_code,area,com_code,item,source_code,source,unit,cf,cf_type,description,literature,year
+,ASI,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,EUR,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,AFR,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,LAM,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,OCE,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,NAM,c01,"Industrial roundwood, coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,ASI,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,EUR,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,AFR,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,LAM,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,OCE,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,NAM,c02,"Industrial roundwood, non-coniferous",,,m3rw/m3p,1,cf_use,,Own assumption,
+,ASI,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption,
+,EUR,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption,
+,AFR,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption,
+,LAM,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption,
+,OCE,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption,
+,NAM,c03,Wood fuel,,,m3rw/m3p,1,cf_use,,Own assumption,
+,ASI,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,1.86,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,1.82,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,2.08,cf_use,"","FAO, ITTO and United Nations (2020)",
+,LAM,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,2.12,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,1.95195332080201,cf_use,"","",
+,NAM,c04,"Sawnwood, coniferous",c01,"Industrial roundwood, coniferous",m3rw/m3p,2.13,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.81,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.95,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.82,cf_use,"","FAO, ITTO and United Nations (2020)",
+,LAM,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.1,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.90934609250399,cf_use,"","",
+,NAM,c05,"Sawnwood, non-coniferous all",c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.2,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.85,cf_use,"","FAO, ITTO and United Nations (2020)",
+,LAM,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.01628869047619,cf_use,"","",
+,NAM,c06,Veneer sheets,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.88,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.15033333333333,cf_use,"","",
+,LAM,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.19,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.15033333333333,cf_use,"","",
+,NAM,c06,Veneer sheets,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.09,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.2,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.85,cf_use,"","FAO, ITTO and United Nations (2020)",
+,LAM,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,2.01628869047619,cf_use,"","",
+,NAM,c07,Plywood,c01,"Industrial roundwood, coniferous",m3rw/m3p,1.88,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,1.91,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.29,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.15033333333333,cf_use,"","",
+,LAM,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.19,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.15033333333333,cf_use,"","",
+,NAM,c07,Plywood,c02,"Industrial roundwood, non-coniferous",m3rw/m3p,2.09,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c09,Particle board,"","",m3sw/m3p,1.53,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c09,Particle board,"","",m3sw/m3p,1.54,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c09,Particle board,"","",m3sw/m3p,1.53836427939876,cf_use,"","",
+,LAM,c09,Particle board,"","",m3sw/m3p,1.54,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c09,Particle board,"","",m3sw/m3p,1.53836427939876,cf_use,"","",
+,NAM,c09,Particle board,"","",m3sw/m3p,1.54,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.59908045977011,cf_use,"","",
+,LAM,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.41,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.59908045977011,cf_use,"","",
+,NAM,c10,OSB,c01,"Industrial roundwood, coniferous",m3sw/m3p,1.63,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.68,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.59908045977011,cf_use,"","",
+,LAM,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.41,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.59908045977011,cf_use,"","",
+,NAM,c10,OSB,c02,"Industrial roundwood, non-coniferous",m3sw/m3p,1.63,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c11a,Chemical wood pulp,"","",m3sw/tonne,4.36,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c11a,Chemical wood pulp,"","",m3sw/tonne,4.46,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c11a,Chemical wood pulp,"","",m3sw/tonne,4.19237668161435,cf_use,"","",
+,LAM,c11a,Chemical wood pulp,"","",m3sw/tonne,3.9,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c11a,Chemical wood pulp,"","",m3sw/tonne,4.19237668161435,cf_use,"","",
+,NAM,c11a,Chemical wood pulp,"","",m3sw/tonne,4.29,cf_use,"","FAO, ITTO and United Nations (2020)",
+,ASI,c11d,Dissolving wood pulp,"","",m3sw/tonne,5.75,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c11d,Dissolving wood pulp,"","",m3sw/tonne,5.86,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.05731111111111,cf_use,"","",
+,LAM,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.05731111111111,cf_use,"","",
+,OCE,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.05731111111111,cf_use,"","",
+,NAM,c11d,Dissolving wood pulp,"","",m3sw/tonne,6.05731111111111,cf_use,"","",
+,ASI,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.26,cf_use,input to output,"FAO, ITTO and United Nations (2020)",
+,EUR,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.19,cf_use,input to output,"FAO, ITTO and United Nations (2020)",
+,AFR,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.20842451874367,cf_use,input to output,"",
+,LAM,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.2,cf_use,input to output,"FAO, ITTO and United Nations (2020)",
+,OCE,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.20842451874367,cf_use,input to output,"",
+,NAM,c13,Recovered fibre pulp,c12,Recovered paper,tonne/tonne,1.20842451874367,cf_use,input to output,"",
+,ASI,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.25,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"FAO, ITTO and United Nations (2020)",
+,EUR,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.19,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"FAO, ITTO and United Nations (2020)",
+,AFR,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.21698039215686,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"",
+,LAM,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.21698039215686,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"",
+,OCE,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.21698039215686,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"",
+,NAM,c15,Wood pellets and agglomerates,"","",m3sw/tonne,2.09,cf_use,solid wood m3 per tonne pellets (5-10% mcw),"FAO, ITTO and United Nations (2020)",
+,ASI,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.13,cf_use,"","FAO, ITTO and United Nations (2020)",
+,EUR,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,5.93,cf_use,"","FAO, ITTO and United Nations (2020)",
+,AFR,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.04362884160756,cf_use,"","",
+,LAM,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6,cf_use,"","FAO, ITTO and United Nations (2020)",
+,OCE,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.04362884160756,cf_use,"","",
+,NAM,c16,Wood charcoal,c03,Wood fuel,m3rw/tonne,6.04362884160756,cf_use,"","",
+,ASI,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption,
+,EUR,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption,
+,AFR,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption,
+,LAM,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption,
+,OCE,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption,
+,NAM,c17,Wood chips and particles,,,m3rw/m3p,1,cf_use,,Own assumption,
+,ASI,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption,
+,EUR,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption,
+,AFR,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption,
+,LAM,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption,
+,OCE,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption,
+,NAM,c18,Wood residues,,,m3rw/m3p,1,cf_use,,Own assumption,
+,ASI,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption,
+,EUR,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption,
+,AFR,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption,
+,LAM,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption,
+,OCE,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption,
+,NAM,c19,Post-consumer wood,,,m3sw/tonne,1.5,cf_use,,Own assumption,
