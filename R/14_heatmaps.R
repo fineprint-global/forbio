@@ -2,10 +2,6 @@ library(ggplot2)
 library(data.table)
 library("Matrix")
 
-agg <- function(x) {
-  x <- as.matrix(x) %*% sapply(unique(colnames(x)),"==",colnames(x))
-  return(x) }
-
 # Standard heatmaps ---------------------------------------------------------------------
 
 #################################################################
@@ -17,13 +13,16 @@ agg <- function(x) {
   x <- as.matrix(x) %*% sapply(unique(colnames(x)),"==",colnames(x)) 
   return(x) }
 
+io_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/io_codes.csv")
+su_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/su_codes.csv")
+
 Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
 
-Z <- Z[["2017"]]
-colnames(Z) <- sprintf("%03d", rep(1:222, each=23))
+Z <- as.matrix(Z[["2017"]])
+colnames(Z) <- sprintf("%03d", rep(1:220, each=23))
 Z <- agg(Z)
 Z <- t(Z)
-colnames(Z) <- sprintf("%03d", rep(1:222, each=23))
+colnames(Z) <- sprintf("%03d", rep(1:220, each=23))
 Z <- agg(Z)
 Z <- t(Z)
 gc()
@@ -31,15 +30,15 @@ gc()
 Z <- data.table(Z)
 
 # Add rownames to the data frame as a column
-Z <- cbind(data.table(rnames=sprintf("%03d", 1:222)), Z)
+Z <- cbind(data.table(rnames=sprintf("%03d", 1:220)), Z)
 
 # melt data for ggplot to draw graphs
 Z <- data.table::melt(Z)
 
 Z$value[Z$value<1] <- 0
 
-Z$rnames <- factor(Z$rnames, labels = 222:1, levels = Z$rnames[222:1])
-levels(Z$variable) <- 1:222
+Z$rnames <- factor(Z$rnames, labels = 220:1, levels = Z$rnames[220:1])
+levels(Z$variable) <- 1:220
 
 p <- ggplot(Z, aes(variable, rnames)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
   viridis::scale_fill_viridis(direction = -1) + xlab("") + ylab("") + labs(fill="log(Z)") +
@@ -61,10 +60,10 @@ agg <- function(x) {
 Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
 
 Z <- Z[["2017"]]
-colnames(Z) <- sprintf("%03d", rep(1:23,222))
+colnames(Z) <- sprintf("%03d", rep(1:23,220))
 Z <- agg(Z)
 Z <- t(Z)
-colnames(Z) <- sprintf("%03d", rep(1:23,222))
+colnames(Z) <- sprintf("%03d", rep(1:23,220))
 Z <- agg(Z)
 Z <- t(Z)
 gc()
@@ -101,11 +100,11 @@ agg <- function(x) {
 
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
 
-Y <- Y[["1997"]]
-colnames(Y) <- rep(1:222,each=2)
+Y <- Y[["2017"]]
+colnames(Y) <- rep(1:220,each=2)
 Y <- agg(Y)
 Y <- t(Y)
-colnames(Y) <- sprintf("%03d", rep(1:222,each=23))
+colnames(Y) <- sprintf("%03d", rep(1:220,each=23))
 Y <- agg(Y)
 Y <- t(Y)
 gc()
@@ -113,15 +112,15 @@ gc()
 Y <- data.table(Y)
 
 # Add rownames to the data frame as a column
-Y <- cbind(data.table(rnames=sprintf("%03d", 1:222)),Y)
+Y <- cbind(data.table(rnames=sprintf("%03d", 1:220)),Y)
 
 # melt data for ggplot to draw graphs
 Y <- data.table::melt(Y)
 
 Y$value[Y$value<1] <- 0
 
-Y$rnames <- factor(Y$rnames, labels = 222:1, levels = Y$rnames[222:1])
-levels(Y$variable) <- 1:222
+Y$rnames <- factor(Y$rnames, labels = 220:1, levels = Y$rnames[220:1])
+levels(Y$variable) <- 1:220
 
 p <- ggplot(Y, aes(variable, rnames)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
   viridis::scale_fill_viridis(direction = -1) + xlab("") + ylab("") + labs(fill="log(Y)") +
@@ -138,70 +137,86 @@ ggsave(filename = "./output/heatmap_y.png", plot = p, dpi = 640)
 
 rm(list = ls()); gc()
 
-Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
-Z <- Z[["2017"]]
-Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
-Y <- Y[["2017"]]
+agg <- function(x) {
+  x <- as.matrix(x) %*% sapply(unique(colnames(x)),"==",colnames(x))
+  return(x) }
 
 regions <- fread("inst/regions.csv")
-regions <- regions[baci==TRUE]
+regions <- regions[forbio==TRUE]
 regions <- regions[order(area_code)]
+items <- fread("inst/products.csv")
+io_codes <- fread("/mnt/nfs_fineprint/tmp/forbio/io_codes.csv")
+fd_codes <- fread("/mnt/nfs_fineprint/tmp/forbio/fd_codes.csv")
 
-# colnames(Z) <- rownames(Z) <- paste0("r",sprintf("%03d", rep(regions$area_code, each=23)))
-# colnames(Y) <- paste0("r",sprintf("%03d", rep(regions$area_code, each=2)))
-# rownames(Y) <- paste0("r",sprintf("%03d", rep(regions$area_code, each=23)))
+year <- "2017"
+Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
+Z <- Z[[year]]
+Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
+Y <- Y[[year]]
 
-# Austria's area_code is 11
-# country <- 9
-# Austria position in list is
-reg <- 9
+ZY <- cbind(Z,Y)
+colnames(ZY) <- c(io_codes$com_code, fd_codes$fd)
 
-Zdom <- cbind(Z[(23*(reg-1)+1):(23*reg),(23*(reg-1)+1):(23*reg)], Y[(23*(reg-1)+1):(23*reg),(2*(reg-1)+1):(2*reg)])
-Zimp <- cbind(Z[-((23*(reg-1)+1):(23*reg)),(23*(reg-1)+1):(23*reg)], Y[-((23*(reg-1)+1):(23*reg)),(2*(reg-1)+1):(2*reg)])
-Zexp <- cbind(Z[(23*(reg-1)+1):(23*reg),-((23*(reg-1)+1):(23*reg))], Y[(23*(reg-1)+1):(23*reg),-((2*(reg-1)+1):(2*reg))])
+area <- "Austria"
+Zdom <- ZY[io_codes$area==area, c(io_codes$area==area, fd_codes$area==area)]
+Zimp <- ZY[-(io_codes$area==area), c(io_codes$area==area, fd_codes$area==area)]
+Zexp <- ZY[io_codes$area==area, c(-(io_codes$area==area),-(fd_codes$area==area))]
 
-colnames(Zexp) <- c(sprintf("%03d", rep(1:23,221)),paste0("f_", rep(1:2,221)))
 Zexp <- agg(Zexp)
-Zimp <- t(Zimp)
-colnames(Zimp) <- sprintf("%03d", rep(1:23,221))
-Zimp <- agg(Zimp)
-Zimp <- t(Zimp)
+Zimp <- t(agg(t(Zimp)))
 gc()
+
+# reg <- 9  # position of Austria
+# Zdom <- cbind(Z[(23*(reg-1)+1):(23*reg),(23*(reg-1)+1):(23*reg)], Y[(23*(reg-1)+1):(23*reg),(2*(reg-1)+1):(2*reg)])
+# Zimp <- cbind(Z[-((23*(reg-1)+1):(23*reg)),(23*(reg-1)+1):(23*reg)], Y[-((23*(reg-1)+1):(23*reg)),(2*(reg-1)+1):(2*reg)])
+# Zexp <- cbind(Z[(23*(reg-1)+1):(23*reg),-((23*(reg-1)+1):(23*reg))], Y[(23*(reg-1)+1):(23*reg),-((2*(reg-1)+1):(2*reg))])
+# 
+# colnames(Zexp) <- c(sprintf("%03d", rep(1:23,219)),paste0("f_", rep(1:2,219)))
+# Zexp <- agg(Zexp)
+# Zimp <- t(Zimp)
+# colnames(Zimp) <- sprintf("%03d", rep(1:23,221))
+# Zimp <- agg(Zimp)
+# Zimp <- t(Zimp)
+# gc()
 
 Zdom <- data.table(as.matrix(Zdom))
 Zimp <- data.table(as.matrix(Zimp))
 Zexp <- data.table(as.matrix(Zexp))
 
 # Add rownames to the data frame as a column
-Zdom <- cbind(data.table(rnames=sprintf("%03d", 1:23)),Zdom)
-Zimp <- cbind(data.table(rnames=sprintf("%03d", 1:23)),Zimp)
-Zexp <- cbind(data.table(rnames=sprintf("%03d", 1:23)),Zexp)
+Zdom <- cbind(data.table(com_code = factor(unique(items[, com_code]))), Zdom)
+Zimp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), Zimp)
+Zexp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), Zexp)
 
 # melt data for ggplot to draw graphs
-
 Zdom <- data.table::melt(Zdom)
 Zimp <- data.table::melt(Zimp)
 Zexp <- data.table::melt(Zexp)
+
+# save as csv files
+fwrite(Zdom, paste0("output/Zdom_",area,"_",year,".csv"))
+fwrite(Zimp, paste0("output/Zimp_",area,"_",year,".csv"))
+fwrite(Zexp, paste0("output/Zexp_",area,"_",year,".csv"))
 
 Zdom$value[Zdom$value<1] <- 0
 Zimp$value[Zimp$value<1] <- 0
 Zexp$value[Zexp$value<1] <- 0
 
-Zdom$rnames <- factor(Zdom$rnames, labels = 23:1, levels = Zdom$rnames[23:1])
-levels(Zdom$variable) <- 1:25
+# Zdom$rnames <- factor(Zdom$rnames, labels = 23:1, levels = Zdom$rnames[23:1])
+# levels(Zdom$variable) <- 1:25
 Zdom$log <- log(Zdom$value)
 Zdom$log[!is.finite(Zdom$log)] <- 0
-Zimp$rnames <- factor(Zimp$rnames, labels = 23:1, levels = Zimp$rnames[23:1])
-levels(Zimp$variable) <- 1:25
+# Zimp$rnames <- factor(Zimp$rnames, labels = 23:1, levels = Zimp$rnames[23:1])
+# levels(Zimp$variable) <- 1:25
 Zimp$log <- log(Zimp$value)
 Zimp$log[!is.finite(Zimp$log)] <- 0
-Zexp$rnames <- factor(Zexp$rnames, labels = 23:1, levels = Zexp$rnames[23:1])
-levels(Zexp$variable) <- 1:25
+# Zexp$rnames <- factor(Zexp$rnames, labels = 23:1, levels = Zexp$rnames[23:1])
+# levels(Zexp$variable) <- 1:25
 Zexp$log <- log(Zexp$value)
 Zexp$log[!is.finite(Zexp$log)] <- 0
 
 # Heatmap domestic use
-p <- ggplot(Zdom, aes(variable, rnames)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
+p <- ggplot(Zdom, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
   viridis::scale_fill_viridis(direction = -1) + xlab("") + ylab("") + labs(fill="log(Z_dom)") +
   theme(text = element_text(size=8)) + scale_x_discrete(breaks = c((1:25)), position = "top") + 
   scale_y_discrete(breaks = c((1:23)))
@@ -209,7 +224,7 @@ p <- ggplot(Zdom, aes(variable, rnames)) + geom_tile(aes(fill = ifelse(is.infini
 ggsave(filename = "./output/heatmap_z_aut_dom.png", plot = p, dpi = 640)
 
 # Heatmap import use
-p <- ggplot(Zimp, aes(variable, rnames)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
+p <- ggplot(Zimp, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
   viridis::scale_fill_viridis(direction = -1) + xlab("") + ylab("") + labs(fill="log(Z_imp)") +
   theme(text = element_text(size=8)) + scale_x_discrete(breaks = c((1:25)), position = "top") + 
   scale_y_discrete(breaks = c((1:23)))
@@ -217,7 +232,7 @@ p <- ggplot(Zimp, aes(variable, rnames)) + geom_tile(aes(fill = ifelse(is.infini
 ggsave(filename = "./output/heatmap_z_aut_imp.png", plot = p, dpi = 640)
 
 # Heatmap export use
-p <- ggplot(Zexp, aes(variable, rnames)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
+p <- ggplot(Zexp, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
   viridis::scale_fill_viridis(direction = -1) + xlab("") + ylab("") + labs(fill="log(Z_exp)") +
   theme(text = element_text(size=8)) + scale_x_discrete(breaks = c((1:25)), position = "top") + 
   scale_y_discrete(breaks = c((1:23)))
@@ -236,13 +251,13 @@ agg <- function(x) {
   return(x) }
 
 regions <- fread("inst/regions.csv")
-regions <- regions[baci==TRUE]
+regions <- regions[forbio==TRUE]
 regions <- regions[order(area_code)]
 
 Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
-Z <- Z[["1997"]]
+Z <- Z[["2017"]]
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
-Y <- Y[["1997"]]
+Y <- Y[["2017"]]
 
 colnames(Z) <- rownames(Z) <- paste0("r",sprintf("%03d", rep(regions$area_code, each=23)))
 colnames(Y) <- paste0("r",sprintf("%03d", rep(regions$area_code, each=2)))
@@ -254,14 +269,14 @@ country <- 41
 
 colnames(Z)[colnames(Z) != paste0("r",sprintf("%03d", country))] <- "r999"
 rownames(Z)[rownames(Z) != paste0("r",sprintf("%03d", country))] <- "r999"
-colnames(Z) <- paste0(colnames(Z), "_", sprintf("%02d", rep(1:23, 222)))
-rownames(Z) <- paste0(rownames(Z), "_", sprintf("%02d", rep(1:23, 222)))
+colnames(Z) <- paste0(colnames(Z), "_", sprintf("%02d", rep(1:23, 220)))
+rownames(Z) <- paste0(rownames(Z), "_", sprintf("%02d", rep(1:23, 220)))
 Z <- t(agg(t(agg(Z[order(rownames(Z)), order(colnames(Z))]))))
 
 colnames(Y)[colnames(Y) != paste0("r",sprintf("%03d", country))] <- "r999"
 rownames(Y)[rownames(Y) != paste0("r",sprintf("%03d", country))] <- "r999"
-colnames(Y) <- paste0(colnames(Y), "_", rep(1:2, 222))
-rownames(Y) <- paste0(rownames(Y), "_", sprintf("%02d", rep(1:23, 222)))
+colnames(Y) <- paste0(colnames(Y), "_", rep(1:2, 220))
+rownames(Y) <- paste0(rownames(Y), "_", sprintf("%02d", rep(1:23, 220)))
 Y <- t(agg(t(agg(Y[order(rownames(Y)), order(colnames(Y))]))))
 
 Z[24:46, 24:46] <- 0

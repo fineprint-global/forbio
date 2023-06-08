@@ -26,8 +26,14 @@ su_codes <- data.table(area_code = rep(regions[forbio==TRUE, area_code], each = 
                        proc_code = rep(processes$proc_code, nrreg),
                        process = rep(processes$process, nrreg))
 
+fd_codes <- data.table(area_code = rep(regions[forbio==TRUE, area_code], each = 2),
+                       area = rep(regions[forbio==TRUE, area], each = 2),
+                       continent = rep(regions[forbio==TRUE, continent], each = 2),
+                       fd = rep(c("energy use", "material use"), nrreg))
+
 fwrite(io_codes, file="/mnt/nfs_fineprint/tmp/forbio/io_codes.csv")
 fwrite(su_codes, file="/mnt/nfs_fineprint/tmp/forbio/su_codes.csv")
+fwrite(fd_codes, file="/mnt/nfs_fineprint/tmp/forbio/fd_codes.csv")
 fwrite(items, file="/mnt/nfs_fineprint/tmp/forbio/items.csv")
 fwrite(processes, file="/mnt/nfs_fineprint/tmp/forbio/processes.csv")
 fwrite(regions[, .(area_code,area,iso3c,continent,baci_code)], file="/mnt/nfs_fineprint/tmp/forbio/regions.csv")

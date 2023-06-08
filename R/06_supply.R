@@ -47,8 +47,7 @@ sup_fbs_byprod <- merge(
   by = c ("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type"),
   all.x = TRUE
 )
-sup_fbs <- rbind(sup_fbs[proc_code %nin% c("p04", "p05", "p06", "p07")], sup_fbs_byprod)
-sup <- sup_fbs
+sup <- rbind(sup_fbs[proc_code %nin% c("p04", "p05", "p06", "p07")], sup_fbs_byprod)
 
 rm(sup_byprod, sup_fbs, sup_fbs_byprod, fbs_years)
 

@@ -195,8 +195,12 @@ wbp_recyc <- wbp_recyc[, `:=`(recycled_fibre = as.double(recycled_fibre))]
 # Estimate feedstock composition for particle board production
 results <- merge(results, wbp_recyc[, .(area_code, proc_code, recycled_fibre)],
                  by = c("area_code", "proc_code"), all.x = TRUE)
-results[proc_code %in% c("p09") & year>= 2017, `:=`(recycled_fibre = if_else(is.na(recycled_fibre), 0, recycled_fibre))]
-results[proc_code %in% c("p09") & com_code == "c19", value := value / 0.475 * recycled_fibre / 100]
+results <- merge(results, regions[, .(area_code, continent)], by = "area_code", all.x = TRUE)
+results[continent=="EUR", recycled_fibre := ifelse(is.na(recycled_fibre), wbp_recyc[area=="EUR", recycled_fibre], recycled_fibre)]
+results[, continent := NULL]
+
+results[proc_code %in% c("p09") & com_code == "c19", value := value / 0.475 * 
+          if_else(is.na(recycled_fibre), 0, recycled_fibre) / 100]
 results[proc_code %in% c("p09") & com_code == "c19" & value>0 & year == 2017]
 
 # Downscale the other inputs (c01, c02, c17, c18)
@@ -281,7 +285,6 @@ use <- merge(use,
              by = c("area_code", "area", "year", "com_code", "item"), all.x = TRUE)
 use[type %in% c("100%","cf_fill"), use := processing]
 use[, processing := NULL]
-use <- use[!is.na(use) & use != 0]
 
 
 # # Step 7: Carbon balancing -----------------------------------------------------------------------
@@ -514,6 +517,14 @@ use <- use[!is.na(use) & use != 0]
 # use[, value := NULL]
 # 
 # rm(carbon_in, carbon_out, carbon, temp)
+
+
+# Add results to use table------------------------------------------------------
+use <- merge(use, results[value != 0 & year %in% use$year, .(year, area_code, proc_code, com_code, value)],
+             by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
+use[!is.na(value), `:=`(use = value)]
+use[, value := NULL]
+use <- use[!is.na(use) & use != 0]
 
 
 # Update FBS and allocation of final demand------------------------------------------
