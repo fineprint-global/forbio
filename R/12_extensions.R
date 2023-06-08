@@ -103,7 +103,7 @@ env_ext[, `:=`(production = NULL)]
 
 # Allocate primary processes to "Nature"
 nat <- sup[proc_code %in% c("p01", "p02", "p03", "p11c")]
-nat <- merge(nat, cf_carbon[, .(area_code, area, com_code, item, cf)],
+nat <- merge(nat, cf_carbon[subitem == "", .(area_code, area, com_code, item, cf)],
              by = c("area_code", "area", "com_code", "item"))
 nat[, `:=`(production = production * cf)]
 nat[, `:=`(cf = NULL)]

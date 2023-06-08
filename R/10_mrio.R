@@ -4,9 +4,8 @@ library("Matrix")
 
 # MRIO Table -------------------------------
 
-mr_sup <- readRDS("data/mr_sup.rds")
-mr_use <- readRDS("data/mr_use.rds")
-
+mr_sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
+mr_use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
 
 # Mass

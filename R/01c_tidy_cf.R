@@ -237,6 +237,9 @@ cf_average <- merge(cf_average,
   shares[, .(area_code, area, com_code, item, year, c08_1_share = Hardboard, 
   c08_2_share = `MDF/HDF`, c08_3_share = `Other fibreboard`)],
   by = c("area_code", "area", "com_code", "item"), all = TRUE)
+cf_average <- cf_average %>% complete(year = min(cf_average$year, na.rm = T):max(cf_average$year, na.rm = T), 
+  nesting(area_code, area, com_code, item, unit, cf_type), fill = list(cf = 0)) %>% as.data.table
+
 cf_1 <- cf_use_prep[subcom_code == "c08_1"]
 cf_1 <- cf_1 %>% rename(cf_1 = cf)
 cf_2 <- cf_use_prep[subcom_code == "c08_2"]
@@ -327,6 +330,8 @@ cf_average[, cf := 0]
 cf_average <- merge(cf_average,
   shares[, .(area_code, area, com_code, item, year, mech, semi)],
   by = c("area_code", "area", "com_code", "item"), all = TRUE)
+cf_average <- cf_average %>% complete(year = min(cf_average$year, na.rm = T):max(cf_average$year, na.rm = T), 
+  nesting(area_code, area, com_code, item, unit, cf_type), fill = list(cf = 0)) %>% as.data.table
 
 cf_1 <- cf_use_prep[subcom_code == "c11b_1"]
 cf_1 <- cf_1 %>% rename(cf_1 = cf)

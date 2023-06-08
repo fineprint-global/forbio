@@ -105,15 +105,19 @@ cf_codes <- list(sort(unique(fbs$area_code[fbs$area_code %in% cf$area_code])), s
 
 cat("\nStep 2: Calculate hypothetical inputs.\n")
 
-# Create cf matrices for each country
-Cs <- lapply(cf_codes[[1]], function(x) {
-  out <- data.table::dcast(cf[area_code == x], com_code ~ source_code, fill = 0,
-    fun.aggregate = na_sum, value.var = "cf")
-  setkey(out, com_code)
-  out <- as(out[, -1], "Matrix")
-})
-Cs <- lapply(Cs, `dimnames<-`, list(cf_codes[[2]], cf_codes[[3]]))
-names(Cs) <- cf_codes[[1]]
+# Create cf matrices for each country in each year
+Cs_list <- list()
+for(y in years){
+  Cs <- lapply(cf_codes[[1]], function(x) {
+    out <- data.table::dcast(cf[(is.na(year) | year == y) & area_code == x], com_code ~ source_code, fill = 0,
+                             fun.aggregate = na_sum, value.var = "cf")
+    setkey(out, com_code)
+    out <- as(out[, -1], "Matrix")
+  })
+  Cs <- lapply(Cs, `dimnames<-`, list(cf_codes[[2]], cf_codes[[3]]))
+  names(Cs) <- cf_codes[[1]]
+  Cs_list[[y]] <- Cs
+}
 
 # Get all relevant input and output data
 cf_data <- fbs[area_code %in% cf_codes[[1]] &
@@ -150,7 +154,7 @@ for(x in years) {
     # Skip if no data is available
     if(all(output_y == 0) || all(input_y == 0)) {next}
     out <- split_cf(y = output_y, z = input_y,
-      C = Cs[[as.character(y)]], cap = FALSE)
+      C = Cs_list[[x]][[as.character(y)]], cap = FALSE)
     if(length(out) == 1 && is.na(out)) {next}
     results[year == x & area_code == y &
       com_code_proc %in% out$com_code_proc, # com_code is always ordered
@@ -212,7 +216,7 @@ data <- merge(results[com_code %in% c("c01","c02"),],
 # Sum per type, i.e. cf and cf_cnc
 data <- data[, list(value = sum(value, na.rm = TRUE)), 
   by = c("com_code", "year", "area_code", "type")]
-data <- spread(data, type, value)
+data <- as.data.table(spread(data, type, value))
 data <- merge(data, fbs[, .(area_code, com_code, year, processing = na_sum(processing, bal_byprod, bal_prod))],
   by = c("area_code", "com_code", "year"))
 data[, `:=`(rest = processing - cf, demand = na_sum(cf_board, cf_cnc, cf_pulp), cf = NULL)]
@@ -280,241 +284,241 @@ use[, processing := NULL]
 use <- use[!is.na(use) & use != 0]
 
 
-# Step 7: Carbon balancing -----------------------------------------------------------------------
-
-cat("\nStep 7a: Do carbon balancing for sawmill, veneer and plywood production processes.\n")
-
-cf_carbon <- fread("inst/cf_carbon_tidy.csv")
-cf_carbon <- rbind(cf_carbon[subcom_code %in% c("c01_1","c02_1"),], cf_carbon[! com_code %in% c("c01","c02"),])
-
-# Select and convert carbon inflows
-carbon <- merge(results[proc_code %in% c("p04", "p05", "p06", "p07", "p15")], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := value * carbon_content]
-carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Select and convert carbon outflows
-carbon <- merge(sup[proc_code %in% c("p04", "p05", "p06", "p07", "p15")], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := production * carbon_content]
-carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Compare inflows and outflows
-carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
-carbon[is.na(cout), cout := 0]
-carbon[, diff := 1 + ((cout - cin) / cin)]
-results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
-
-# Create balancing item "bal_C" out of the difference between inflows and outflows
-# negative numbers in bal_c mean inflows < outflows and value had to be increased
-# positive numbers in bal_c mean inflows > outflows and value had to be decreased
-results[!is.na(diff), bal_C := (value - (value * diff))]
-results[!is.na(diff), value := round(value * diff, 8)]
-
-# Add to use (per item and process)
-use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
-             by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
-use[!is.na(value), `:=`(use = value)]
-use[, value := NULL]
-
-results[, diff := NULL]
-
-
-cat("\nStep 7b: Do carbon balancing for boards production processes.\n")
-
-cf_carbon <- fread("inst/cf_carbon_tidy.csv")
-cf_carbon <- rbind(cf_carbon[subcom_code %in% c("c01_2","c02_2"),], cf_carbon[! com_code %in% c("c01","c02"),])
-
-# Select and convert carbon inflows
-carbon <- merge(results[proc_code %in% c("p08", "p09", "p10")], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := value * carbon_content]
-carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Select and convert carbon outflows
-carbon <- merge(sup[proc_code %in% c("p08", "p09", "p10")], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := production * carbon_content]
-carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Compare inflows and outflows
-carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
-carbon[is.na(cout), cout := 0]
-carbon[, diff := 1 + ((cout - cin) / cin)]
-results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], 
-                 by = c("area_code","proc_code","year"), all.x = TRUE)
-
-# Create balancing item bal_C and adjust
-# the numbers of this bal_C are always negative, because we positive bal_C are later treated as c18
-results[!is.na(diff) & proc_code %in% c("p08", "p09", "p10"), bal_C := (value - (value * diff))]
-results[!is.na(diff) & proc_code %in% c("p08", "p09", "p10"), value := round(value * diff, 8)]
-
-# Allocate positive bal_C as c18
-results[proc_code %in% c("p08", "p09", "p10") & bal_C > 0, residues := bal_C]
-results[proc_code %in% c("p08", "p09", "p10") & bal_C > 0, bal_C := 0]
-residues <- results[!is.na(residues) & residues != 0]
-residues <- residues %>%
-  group_by(area_code,proc_code,year) %>%
-  summarize(residues = sum(residues, na.rm = TRUE)) %>%
-  ungroup()
-
-# Prepare residues to be integrated into supply tables 
-sup_bal <- readRDS("data/sup_bal.rds")
-sup_rep <- readRDS("data/sup_reported.rds")
-
-residues <- as.data.table(residues)
-residues[, `:=`(type = NA, production = NA, com_code = "c18")]
-residues[, `:=`(production = residues)]
-residues[, `:=`(residues = NULL)]
-residues[, `:=`(area = regions$area[match(residues$area_code, regions$area_code)],
-                item = items$item[match(residues$com_code, items$com_code)],
-                process = processes$process[match(residues$proc_code, processes$proc_code)])]
-residues <- residues[, .(com_code, item, area_code, area, year, proc_code, process, type, production)]
-
-# Adjust residues production from unknown source pxy in sup_rep (reported supply)
-residues_boards <- residues %>%
-  group_by(area_code, year) %>%
-  summarize(residues_total = sum(production, na.rm = TRUE)) %>%
-  ungroup()
-sup_rep_pxy <- left_join(sup_rep[proc_code == "pxy" & com_code == "c18"], residues_boards)
-
-rm(residues_boards)
-
-# Update sup tables
-sup_rep_pxy <- sup_rep_pxy[!is.na(residues_total) & production > residues_total,
-                           production := production - residues_total]
-sup_rep_pxy[, `:=`(residues_total = NULL)]
-sup_rep <- sup_rep[proc_code != "pxy" | com_code != "c18"]
-sup_rep <- rbind(sup_rep, sup_rep_pxy)
-
-sup_bal <- bind_rows(sup_bal, residues)
-
-sup <- sup[proc_code != "pxy" | com_code != "c18"]
-sup <- bind_rows(sup, sup_rep_pxy, residues)
-
-rm(residues, sup_rep_pxy)
-
-# Add to use (per item and process)
-results[, `:=`(residues = NULL, diff = NULL)]
-bal_c <- results[!is.na(bal_C),
-                 .(area_code, proc_code, year, com_code, com_code_proc, value, bal_C)]
-results[, `:=`(bal_C = NULL)]
-
-use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
-             by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
-use[!is.na(value) & proc_code %in% c("p08", "p09", "p10"), `:=`(use = value)]
-use[, value := NULL]
-
-
-cat("\nStep 7c: Do carbon balancing for processes with losses, i.e. p13 and p16.\n")
-
-# Select and convert carbon inflows
-carbon <- merge(results[proc_code %in% c("p13", "p16")], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := value * carbon_content]
-carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Select and convert carbon outflows
-carbon <- merge(sup[proc_code %in% c("p13", "p16")], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := production * carbon_content]
-carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Compare inflows and outflows and adjust
-carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
-carbon[is.na(cout), cout := 0]
-carbon[, diff := 1 + ((cout - cin) / cin)]
-results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
-
-# Calculate losses and add to use
-results[!is.na(diff) & proc_code %in% c("p13", "p16"), losses := (value - (value * diff))]
-results[, diff := NULL]
-use <- merge(use, results[, .(year, area_code, proc_code, com_code, losses)],
-             by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
-
-
-cat("\nStep 7d: Do carbon balancing for p14 paper and paperboard production.\n")
-
-# Select and convert carbon inflows
-carbon <- merge(use[proc_code == "p14"], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := use * carbon_content]
-carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Select and convert carbon outflows
-carbon <- merge(sup[proc_code == "p14"], 
-                cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-                by = c("area_code","com_code"), all.x = TRUE)
-carbon[, carbon_value := production * carbon_content]
-carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
-
-# Compare inflows and outflows
-carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
-carbon[is.na(cout), cout := 0]
-carbon[, diff := 1 + ((cout - cin) / cin)]
-
-results_p14 <- use[proc_code == "p14"]
-results_p14[, `:=`(value = use)]
-results_p14[, use := NULL]
-results_p14[, com_code_proc := "c14"]
-results <- rbind(results, results_p14, fill=TRUE)
-
-rm(results_p14)
-
-results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
-
-# Adjust depending on the type of case
-# "Case losses"
-results[diff > 0 & diff < 1 & proc_code == "p14", losses := (value - (value * diff))]
-losses <- results[losses > 0]
-# "Case input gap", create chem.pulp (to be replace with all available pulp types)
-results[diff > 1 & proc_code == "p14", input_gap := ((value * diff) - value)]
-
-# Adjust diff in case inflows are NA but outflows > 0
-carbon <- carbon[is.na(diff) & is.na(cin) & cout>0, .(area_code, year, cout)]
-temp <- results[area_code %in% carbon[, area_code] & proc_code=="p14", ]
-temp <- merge(temp[, list(value = na_sum(value)), by = .(area_code, area, com_code, item)], 
-              cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-              by = c("area_code","com_code"), all.x = TRUE)
-temp[, carbon_value := value * carbon_content]
-temp <- temp %>% 
-  group_by(area_code) %>% 
-  mutate(share = carbon_value / sum(carbon_value)) %>% 
-  ungroup()
-temp <- merge(as.data.table(temp[, c("area_code", "area", "com_code", "item", "share")]),
-              carbon, by = "area_code", all = TRUE,
-              allow.cartesian = TRUE)
-temp[, value := cout * share]
-temp <- merge(temp, cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
-              by = c("area_code","com_code"), all.x = TRUE)
-temp[, `:=`(value = value / carbon_content,
-            share = NULL, cout = NULL)]
-
-# input_gap should be kept separated to later include to FBS & supply tables
-input_gap <- results[!is.na(input_gap) & input_gap != 0]
-results <- rbind(results, temp[,.(area_code, proc_code = "p14", year, com_code, com_code_proc = "c14", value = 0, 
-                                  type = NA, area, item, process = NA, diff= NA, losses = NA, input_gap = value)])
-
-# Add to use (per item and process)
-results[, `:=`(input_gap = NULL, diff = NULL)]
-use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
-             by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
-use[,`:=`(use = value)]
-use[, value := NULL]
-
-rm(carbon_in, carbon_out, carbon, temp)
+# # Step 7: Carbon balancing -----------------------------------------------------------------------
+# 
+# cat("\nStep 7a: Do carbon balancing for sawmill, veneer and plywood production processes.\n")
+# 
+# cf_carbon <- fread("inst/cf_carbon_tidy.csv")
+# cf_carbon <- rbind(cf_carbon[subcom_code %in% c("c01_1","c02_1"),], cf_carbon[! com_code %in% c("c01","c02"),])
+# 
+# # Select and convert carbon inflows
+# carbon <- merge(results[proc_code %in% c("p04", "p05", "p06", "p07", "p15")], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := value * carbon_content]
+# carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Select and convert carbon outflows
+# carbon <- merge(sup[proc_code %in% c("p04", "p05", "p06", "p07", "p15")], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := production * carbon_content]
+# carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Compare inflows and outflows
+# carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
+# carbon[is.na(cout), cout := 0]
+# carbon[, diff := 1 + ((cout - cin) / cin)]
+# results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
+# 
+# # Create balancing item "bal_C" out of the difference between inflows and outflows
+# # negative numbers in bal_c mean inflows < outflows and value had to be increased
+# # positive numbers in bal_c mean inflows > outflows and value had to be decreased
+# results[!is.na(diff), bal_C := (value - (value * diff))]
+# results[!is.na(diff), value := round(value * diff, 8)]
+# 
+# # Add to use (per item and process)
+# use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
+#              by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
+# use[!is.na(value), `:=`(use = value)]
+# use[, value := NULL]
+# 
+# results[, diff := NULL]
+# 
+# 
+# cat("\nStep 7b: Do carbon balancing for boards production processes.\n")
+# 
+# cf_carbon <- fread("inst/cf_carbon_tidy.csv")
+# cf_carbon <- rbind(cf_carbon[subcom_code %in% c("c01_2","c02_2"),], cf_carbon[! com_code %in% c("c01","c02"),])
+# 
+# # Select and convert carbon inflows
+# carbon <- merge(results[proc_code %in% c("p08", "p09", "p10")], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := value * carbon_content]
+# carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Select and convert carbon outflows
+# carbon <- merge(sup[proc_code %in% c("p08", "p09", "p10")], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := production * carbon_content]
+# carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Compare inflows and outflows
+# carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
+# carbon[is.na(cout), cout := 0]
+# carbon[, diff := 1 + ((cout - cin) / cin)]
+# results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], 
+#                  by = c("area_code","proc_code","year"), all.x = TRUE)
+# 
+# # Create balancing item bal_C and adjust
+# # the numbers of this bal_C are always negative, because we positive bal_C are later treated as c18
+# results[!is.na(diff) & proc_code %in% c("p08", "p09", "p10"), bal_C := (value - (value * diff))]
+# results[!is.na(diff) & proc_code %in% c("p08", "p09", "p10"), value := round(value * diff, 8)]
+# 
+# # Allocate positive bal_C as c18
+# results[proc_code %in% c("p08", "p09", "p10") & bal_C > 0, residues := bal_C]
+# results[proc_code %in% c("p08", "p09", "p10") & bal_C > 0, bal_C := 0]
+# residues <- results[!is.na(residues) & residues != 0]
+# residues <- residues %>%
+#   group_by(area_code,proc_code,year) %>%
+#   summarize(residues = sum(residues, na.rm = TRUE)) %>%
+#   ungroup()
+# 
+# # Prepare residues to be integrated into supply tables 
+# sup_bal <- readRDS("data/sup_bal.rds")
+# sup_rep <- readRDS("data/sup_reported.rds")
+# 
+# residues <- as.data.table(residues)
+# residues[, `:=`(type = NA, production = NA, com_code = "c18")]
+# residues[, `:=`(production = residues)]
+# residues[, `:=`(residues = NULL)]
+# residues[, `:=`(area = regions$area[match(residues$area_code, regions$area_code)],
+#                 item = items$item[match(residues$com_code, items$com_code)],
+#                 process = processes$process[match(residues$proc_code, processes$proc_code)])]
+# residues <- residues[, .(com_code, item, area_code, area, year, proc_code, process, type, production)]
+# 
+# # Adjust residues production from unknown source pxy in sup_rep (reported supply)
+# residues_boards <- residues %>%
+#   group_by(area_code, year) %>%
+#   summarize(residues_total = sum(production, na.rm = TRUE)) %>%
+#   ungroup()
+# sup_rep_pxy <- left_join(sup_rep[proc_code == "pxy" & com_code == "c18"], residues_boards)
+# 
+# rm(residues_boards)
+# 
+# # Update sup tables
+# sup_rep_pxy <- sup_rep_pxy[!is.na(residues_total) & production > residues_total,
+#                            production := production - residues_total]
+# sup_rep_pxy[, `:=`(residues_total = NULL)]
+# sup_rep <- sup_rep[proc_code != "pxy" | com_code != "c18"]
+# sup_rep <- rbind(sup_rep, sup_rep_pxy)
+# 
+# sup_bal <- bind_rows(sup_bal, residues)
+# 
+# sup <- sup[proc_code != "pxy" | com_code != "c18"]
+# sup <- bind_rows(sup, sup_rep_pxy, residues)
+# 
+# rm(residues, sup_rep_pxy)
+# 
+# # Add to use (per item and process)
+# results[, `:=`(residues = NULL, diff = NULL)]
+# bal_c <- results[!is.na(bal_C),
+#                  .(area_code, proc_code, year, com_code, com_code_proc, value, bal_C)]
+# results[, `:=`(bal_C = NULL)]
+# 
+# use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
+#              by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
+# use[!is.na(value) & proc_code %in% c("p08", "p09", "p10"), `:=`(use = value)]
+# use[, value := NULL]
+# 
+# 
+# cat("\nStep 7c: Do carbon balancing for processes with losses, i.e. p13 and p16.\n")
+# 
+# # Select and convert carbon inflows
+# carbon <- merge(results[proc_code %in% c("p13", "p16")], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := value * carbon_content]
+# carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Select and convert carbon outflows
+# carbon <- merge(sup[proc_code %in% c("p13", "p16")], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := production * carbon_content]
+# carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Compare inflows and outflows and adjust
+# carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
+# carbon[is.na(cout), cout := 0]
+# carbon[, diff := 1 + ((cout - cin) / cin)]
+# results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
+# 
+# # Calculate losses and add to use
+# results[!is.na(diff) & proc_code %in% c("p13", "p16"), losses := (value - (value * diff))]
+# results[, diff := NULL]
+# use <- merge(use, results[, .(year, area_code, proc_code, com_code, losses)],
+#              by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
+# 
+# 
+# cat("\nStep 7d: Do carbon balancing for p14 paper and paperboard production.\n")
+# 
+# # Select and convert carbon inflows
+# carbon <- merge(use[proc_code == "p14"], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := use * carbon_content]
+# carbon_in <- carbon[, list(cin = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Select and convert carbon outflows
+# carbon <- merge(sup[proc_code == "p14"], 
+#                 cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#                 by = c("area_code","com_code"), all.x = TRUE)
+# carbon[, carbon_value := production * carbon_content]
+# carbon_out <- carbon[, list(cout = na_sum(carbon_value)), by = .(area_code, proc_code, year)]
+# 
+# # Compare inflows and outflows
+# carbon <- merge(carbon_in, carbon_out, by = c("area_code","proc_code","year"), all = TRUE)
+# carbon[is.na(cout), cout := 0]
+# carbon[, diff := 1 + ((cout - cin) / cin)]
+# 
+# results_p14 <- use[proc_code == "p14"]
+# results_p14[, `:=`(value = use)]
+# results_p14[, use := NULL]
+# results_p14[, com_code_proc := "c14"]
+# results <- rbind(results, results_p14, fill=TRUE)
+# 
+# rm(results_p14)
+# 
+# results <- merge(results, carbon[,.(area_code,proc_code,year,diff)], by = c("area_code","proc_code","year"), all.x = TRUE)
+# 
+# # Adjust depending on the type of case
+# # "Case losses"
+# results[diff > 0 & diff < 1 & proc_code == "p14", losses := (value - (value * diff))]
+# losses <- results[losses > 0]
+# # "Case input gap", create chem.pulp (to be replace with all available pulp types)
+# results[diff > 1 & proc_code == "p14", input_gap := ((value * diff) - value)]
+# 
+# # Adjust diff in case inflows are NA but outflows > 0
+# carbon <- carbon[is.na(diff) & is.na(cin) & cout>0, .(area_code, year, cout)]
+# temp <- results[area_code %in% carbon[, area_code] & proc_code=="p14", ]
+# temp <- merge(temp[, list(value = na_sum(value)), by = .(area_code, area, com_code, item)], 
+#               cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#               by = c("area_code","com_code"), all.x = TRUE)
+# temp[, carbon_value := value * carbon_content]
+# temp <- temp %>% 
+#   group_by(area_code) %>% 
+#   mutate(share = carbon_value / sum(carbon_value)) %>% 
+#   ungroup()
+# temp <- merge(as.data.table(temp[, c("area_code", "area", "com_code", "item", "share")]),
+#               carbon, by = "area_code", all = TRUE,
+#               allow.cartesian = TRUE)
+# temp[, value := cout * share]
+# temp <- merge(temp, cf_carbon[, .(area_code, com_code, carbon_content = cf)], 
+#               by = c("area_code","com_code"), all.x = TRUE)
+# temp[, `:=`(value = value / carbon_content,
+#             share = NULL, cout = NULL)]
+# 
+# # input_gap should be kept separated to later include to FBS & supply tables
+# input_gap <- results[!is.na(input_gap) & input_gap != 0]
+# results <- rbind(results, temp[,.(area_code, proc_code = "p14", year, com_code, com_code_proc = "c14", value = 0, 
+#                                   type = NA, area, item, process = NA, diff= NA, losses = NA, input_gap = value)])
+# 
+# # Add to use (per item and process)
+# results[, `:=`(input_gap = NULL, diff = NULL)]
+# use <- merge(use, results[, .(year, area_code, proc_code, com_code, value)],
+#              by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
+# use[,`:=`(use = value)]
+# use[, value := NULL]
+# 
+# rm(carbon_in, carbon_out, carbon, temp)
 
 
 # Update FBS and allocation of final demand------------------------------------------
 
-cat("\nStep 1: Update FBS.\n")
+cat("\nUpdate FBS and allocation of final demand\nStep 1: Update FBS.\n")
 
 # Subtract use variable from fbs processing variable (per item) 
 fbs <- merge(fbs, use[, list(use = na_sum(use)), 
@@ -524,12 +528,12 @@ fbs[, processing := na_sum(processing, -use)]
 fbs[, use := NULL]
 
 
-fbs <- merge(fbs, bal_c)
+# fbs <- merge(fbs, bal_c)
 
-#fbs <- merge(fbs, input_gap)
+# fbs <- merge(fbs, input_gap)
 
-rm(cf, cf_codes, cf_data, areas, out, data, pulp, cf_board, cf_pellets, cf_pulp,
-   cf_in, cf_out, cf_use, results, Cs, input, output, input_x, output_x, input_y, output_y)
+rm(cf, cf_codes, cf_data, areas, out, data, pulp, cf_board, cf_pellets, cf_pulp, cf_in, 
+   cf_out, cf_use, results, Cs, Cs_list, input, output, input_x, output_x, input_y, output_y)
 
 
 cat("\nStep 2: Allocate final demand.\n")
@@ -617,5 +621,5 @@ saveRDS(fbs, "data/fbs_final.rds")
 saveRDS(use, "data/use_final.rds")
 saveRDS(use_fd, "data/use_fd_final.rds")
 saveRDS(sup_bal, "data/sup_bal_final.rds")
-saveRDS(sup_rep, "data/sup_reported_final.rds")
+# saveRDS(sup_rep, "data/sup_reported_final.rds")
 saveRDS(sup, "data/sup_final.rds")

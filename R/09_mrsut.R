@@ -50,7 +50,7 @@ mr_sup <- lapply(years, function(x) {
 
 names(mr_sup) <- years
 
-saveRDS(mr_sup, "data/mr_sup.rds")
+saveRDS(mr_sup, "/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
 
 
 # Bilateral supply shares ------------------------------
@@ -139,7 +139,7 @@ mr_use <- mapply(function(x, y) {
 }, use_cast, supply_shares)
 
 names(mr_use) <- years
-saveRDS(mr_use, "data/mr_use.rds")
+saveRDS(mr_use, "/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 
 
 # Final Demand -----------------------------
