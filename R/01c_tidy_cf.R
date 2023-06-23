@@ -12,7 +12,7 @@ products <- products[-c(10), ]
 # MB SUP ---------------------------------------------------------------------------------------------------
 cat("\nTidying material balances for supply tables.\n")
 
-cat("\nStep 1: Tidying material balances of sawnwood C (p04) and NC (p05) production.\n")
+cat("\nStep 1: Tidying material balances of sawmill industry C (p04) and NC (p05).\n")
 
 # Read files
 sup_sawnwood <- fread("inst/mb_sawnwood_raw.csv")
@@ -408,7 +408,7 @@ cat("\nStep 5: Make final adjustments and write cf_use_tidy.\n")
 cf_use_prep[com_code == "c13", `:=`(unit = "tonne/tonne")]
 
 # Add missing commodities
-# Create CF for c10 osb as output of c01 industrial roundwood coniferous and c02 industrial roundwood non-coniferous
+# Create CF for c10 osb as output of c01 industrial roundwood C and c02 industrial roundwood NC
 cf_use_prep[com_code=="c10", `:=`(source = products$item[products$com_code=="c01"], source_code = "c01")]
 cf_osb <- cf_use_prep[com_code=="c10"]
 cf_osb[, `:=`(source = products$item[products$com_code=="c02"], source_code = "c02")]
