@@ -40,10 +40,10 @@ Scripts are saved in folder "R". This is the order in which scripts should be ru
 - `00_prep_function.R` for functions for data preparation
 - `00_prep_trade.R` for FAOSTAT Forestry Trade and BACI data preparation
 
-- `01_tidy_cf.R` for tidying forestry conversion factors 
-- `01_tidy_fao.R` for tidying FAOSTAT Production and Trade data (from now on FBS) 
-- `01_tidy_functions.R` for tidying functions
-- `01_tidy_trade.R` for tidying FAOSTAT Forestry Trade Flows and BACI data (from now on BTD) 
+- `01a_tidy_cf.R` for tidying forestry conversion factors 
+- `01b_tidy_fao.R` for tidying FAOSTAT Production and Trade data (from now on FBS) 
+- `01c_tidy_functions.R` for tidying functions
+- `01d_tidy_trade.R` for tidying FAOSTAT Forestry Trade Flows and BACI data (from now on BTD) 
 
 - `02_build_btd.R` for building BTD (bilateral trade data)
 - `03_build_fbs.R` for building FBS (forestry balance sheets)
@@ -60,6 +60,8 @@ Scripts are saved in folder "R". This is the order in which scripts should be ru
 
 - `12_extensions.R` for building the environmental extensions table
 - `13_codes.R` for creating supply-use and input-output codes for each process-/commodity-area-combination, final items, processes and regions list
+- `14_heatmaps.R` for creating heatmaps
+- `15_manuscript.R` for creating tables used in the manuscript 
 
 
 ## Acknowledgement
