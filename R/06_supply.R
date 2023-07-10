@@ -62,13 +62,13 @@ data_p11d[, `:=`(com_code = "c20", item = "Black liquor", production = productio
 data_p11a <- sup[proc_code == "p11a" & com_code == "c20"]
 
 data_p11a <- merge(data_p11a, data_p11d[, .(production, area_code, year)], by = c("area_code", "year"))
-data_p11a[, `:=`(production.x = na_sum(production.x, - production.y))]
+data_p11a[, `:=`(production = na_sum(production.x, - production.y))]
+data_p11a[, `:=`(production.x = NULL, production.y = NULL)]
 
-data_p11a[, `:=`(production.y = NULL)]
-data_p11a <- data_p11a %>%
-  rename(production = production.x)
+black <- rbind(data_p11d, data_p11a)
+sup <- rbind(sup[com_code != "c20"], black)
+rm(data_p11a, data_p11d, black)
 
-rm(data_p11a, data_p11d)
 
 cat("Step 3: Downscale double-counted wood chips and particles, and wood residues production.\n")
 

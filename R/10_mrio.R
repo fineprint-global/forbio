@@ -1,14 +1,15 @@
 
-library("Matrix")
+library(Matrix)
+library(tidyverse)
 
 
 # MRIO Table -------------------------------
 
-mr_sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
+mr_sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup_c.rds")
 mr_use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
 
-# Mass
+# Carbon allocation
 trans <- lapply(mr_sup, function(x) {
   out <- as.matrix(x / rowSums(x))
   out[!is.finite(out)] <- 0 # See Issue #75

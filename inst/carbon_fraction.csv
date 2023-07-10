@@ -23,9 +23,9 @@ c11d;Dissolving wood pulp;;;;0.40975;based on IPCC (2019)
 c12;Recovered paper;;;;0.386;IPCC (2019)
 c13;Recovered fibre pulp;;;;0.40975;based on IPCC (2019)
 c14;Paper and paperboard;;;;0.386;IPCC (2019)
-c15;Wood pellets and other agglomerates;;;0.4668;;Lai et al. 2019
+c15;Wood pellets and other agglomerates;;;0.4668;0.4668;Lai et al. 2019
 c16;Wood charcoal;;;0.85;0.765;IPCC (2019)
 c17;Wood chips and particles;;;0.5;;IPCC (2019)
 c18;Wood residues;;;0.5;;IPCC (2019)
-c19;Post-consumer wood;;;0.5;;own assumption
-c20;Black liquor;;;0.35;;Clay (2008)
+c19;Post-consumer wood;;;0.5;0.45;own assumption
+c20;Black liquor;;;0.35;0.35;Clay (2008) (~70% organics in solids, ~50% C in organics)

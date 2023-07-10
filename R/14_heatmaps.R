@@ -147,56 +147,56 @@ regions <- regions[order(area_code)]
 items <- fread("inst/products.csv")
 io_codes <- fread("/mnt/nfs_fineprint/tmp/forbio/io_codes.csv")
 fd_codes <- fread("/mnt/nfs_fineprint/tmp/forbio/fd_codes.csv")
+su_codes <- fread("/mnt/nfs_fineprint/tmp/forbio/su_codes.csv")
 
 year <- "2017"
 Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
 Z <- Z[[year]]
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
 Y <- Y[[year]]
+sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup_c.rds")
+sup <- sup[[year]]
+use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
+use <- use[[year]]
 
 ZY <- cbind(Z,Y)
 colnames(ZY) <- c(io_codes$com_code, fd_codes$fd)
+rownames(sup) <- colnames(use) <- su_codes$proc_code
+colnames(sup) <- rownames(use) <- io_codes$com_code
 
 area <- "Austria"
 Zdom <- ZY[io_codes$area==area, c(io_codes$area==area, fd_codes$area==area)]
 Zimp <- ZY[-(io_codes$area==area), c(io_codes$area==area, fd_codes$area==area)]
 Zexp <- ZY[io_codes$area==area, c(-(io_codes$area==area),-(fd_codes$area==area))]
+supdom <- sup[su_codes$area==area, io_codes$area==area]
+usedom <- use[io_codes$area==area, su_codes$area==area]
+useimp <- use[io_codes$area==area, -(su_codes$area==area)]
 
 Zexp <- agg(Zexp)
 Zimp <- t(agg(t(Zimp)))
-gc()
-
-# reg <- 9  # position of Austria
-# Zdom <- cbind(Z[(23*(reg-1)+1):(23*reg),(23*(reg-1)+1):(23*reg)], Y[(23*(reg-1)+1):(23*reg),(2*(reg-1)+1):(2*reg)])
-# Zimp <- cbind(Z[-((23*(reg-1)+1):(23*reg)),(23*(reg-1)+1):(23*reg)], Y[-((23*(reg-1)+1):(23*reg)),(2*(reg-1)+1):(2*reg)])
-# Zexp <- cbind(Z[(23*(reg-1)+1):(23*reg),-((23*(reg-1)+1):(23*reg))], Y[(23*(reg-1)+1):(23*reg),-((2*(reg-1)+1):(2*reg))])
-# 
-# colnames(Zexp) <- c(sprintf("%03d", rep(1:23,219)),paste0("f_", rep(1:2,219)))
-# Zexp <- agg(Zexp)
-# Zimp <- t(Zimp)
-# colnames(Zimp) <- sprintf("%03d", rep(1:23,221))
-# Zimp <- agg(Zimp)
-# Zimp <- t(Zimp)
-# gc()
-
-Zdom <- data.table(as.matrix(Zdom))
-Zimp <- data.table(as.matrix(Zimp))
-Zexp <- data.table(as.matrix(Zexp))
+useimp <- agg(useimp)
 
 # Add rownames to the data frame as a column
-Zdom <- cbind(data.table(com_code = factor(unique(items[, com_code]))), Zdom)
-Zimp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), Zimp)
-Zexp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), Zexp)
+Zdom <- cbind(data.table(com_code = factor(unique(items[, com_code]))), data.table(as.matrix(Zdom)))
+Zimp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), data.table(as.matrix(Zimp)))
+Zexp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), data.table(as.matrix(Zexp)))
+supdom <- cbind(data.table(proc_code = factor(rownames(supdom))), data.table(as.matrix(supdom)))
+usedom <- cbind(data.table(com_code = factor(rownames(usedom))), data.table(as.matrix(usedom)))
+useimp <- cbind(data.table(com_code = factor(rownames(useimp))), data.table(as.matrix(useimp)))
+
+# save as csv files
+iso <- regions[, iso3c][regions$area==area]
+fwrite(Zdom, paste0("output/",iso,"/Zdom_",area,"_",year,".csv"))
+fwrite(Zimp, paste0("output/",iso,"/Zimp_",area,"_",year,".csv"))
+fwrite(Zexp, paste0("output/",iso,"/Zexp_",area,"_",year,".csv"))
+fwrite(supdom, paste0("output/",iso,"/supdom_",area,"_",year,".csv"))
+fwrite(usedom, paste0("output/",iso,"/usedom_",area,"_",year,".csv"))
+fwrite(useimp, paste0("output/",iso,"/useimp_",area,"_",year,".csv"))
 
 # melt data for ggplot to draw graphs
 Zdom <- data.table::melt(Zdom)
 Zimp <- data.table::melt(Zimp)
 Zexp <- data.table::melt(Zexp)
-
-# save as csv files
-fwrite(Zdom, paste0("output/Zdom_",area,"_",year,".csv"))
-fwrite(Zimp, paste0("output/Zimp_",area,"_",year,".csv"))
-fwrite(Zexp, paste0("output/Zexp_",area,"_",year,".csv"))
 
 Zdom$value[Zdom$value<1] <- 0
 Zimp$value[Zimp$value<1] <- 0
@@ -221,7 +221,7 @@ p <- ggplot(Zdom, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infi
   theme(text = element_text(size=8)) + scale_x_discrete(breaks = c((1:25)), position = "top") + 
   scale_y_discrete(breaks = c((1:23)))
 
-ggsave(filename = "./output/heatmap_z_aut_dom.png", plot = p, dpi = 640)
+ggsave(filename = "./output/AUT/heatmap_z_aut_dom.png", plot = p, dpi = 640)
 
 # Heatmap import use
 p <- ggplot(Zimp, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
@@ -229,7 +229,7 @@ p <- ggplot(Zimp, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infi
   theme(text = element_text(size=8)) + scale_x_discrete(breaks = c((1:25)), position = "top") + 
   scale_y_discrete(breaks = c((1:23)))
 
-ggsave(filename = "./output/heatmap_z_aut_imp.png", plot = p, dpi = 640)
+ggsave(filename = "./output/AUT/heatmap_z_aut_imp.png", plot = p, dpi = 640)
 
 # Heatmap export use
 p <- ggplot(Zexp, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infinite(log(value)), 0, log(value))), colour = "white") + 
@@ -237,7 +237,7 @@ p <- ggplot(Zexp, aes(variable, com_code)) + geom_tile(aes(fill = ifelse(is.infi
   theme(text = element_text(size=8)) + scale_x_discrete(breaks = c((1:25)), position = "top") + 
   scale_y_discrete(breaks = c((1:23)))
 
-ggsave(filename = "./output/heatmap_z_aut_exp.png", plot = p, dpi = 640)
+ggsave(filename = "./output/AUT/heatmap_z_aut_exp.png", plot = p, dpi = 640)
 
 
 # Heatmaps Country and RoW ---------------------------------------------------------------------

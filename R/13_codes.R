@@ -21,12 +21,14 @@ io_codes <- data.table(area_code = rep(regions[forbio==TRUE, area_code], each = 
                        unit = rep(items$unit, nrreg))
 
 su_codes <- data.table(area_code = rep(regions[forbio==TRUE, area_code], each = nrproc),
+                       iso3c = rep(regions[forbio==TRUE, iso3c], each = nrproc),
                        area = rep(regions[forbio==TRUE, area], each = nrproc),
                        continent = rep(regions[forbio==TRUE, continent], each = nrproc),
                        proc_code = rep(processes$proc_code, nrreg),
                        process = rep(processes$process, nrreg))
 
 fd_codes <- data.table(area_code = rep(regions[forbio==TRUE, area_code], each = 2),
+                       iso3c = rep(regions[forbio==TRUE, iso3c], each = 2),
                        area = rep(regions[forbio==TRUE, area], each = 2),
                        continent = rep(regions[forbio==TRUE, continent], each = 2),
                        fd = rep(c("energy use", "material use"), nrreg))

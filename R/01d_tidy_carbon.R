@@ -585,6 +585,7 @@ cf_density <- cf_density[com_code %in% c("c17","c18"), `:=` (cf = 1/cf)]
 cf_density <- cf_density[com_code %in% c("c17","c18"), `:=`(unit = "odmt/m3")]
 
 cf_density <- cf_density[!is.na(area_code)]
+cf_density <- unique(cf_density)
 fwrite(cf_density, "inst/cf_density_tidy.csv")
 
 rm(cf_carbon_prep, cf_density)

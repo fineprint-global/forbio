@@ -277,9 +277,18 @@ results <- rbind(results[type != "cf_pellets"],
 rm(wbp_recyc)
 
 
-cat("Step 6: Allocate items going directly to a process.\n\t",
+cat("Step 6: Allocate black liquor use to pulp industry.\n")
+black <- sup[com_code=="c20" & production != 0]
+black[, com_code_proc := paste0("c", substr(proc_code, 2, 4))]
+black[, type := "cf"]
+results <- rbindlist(list(results, black[, .(area_code, com_code, com_code_proc, proc_code, year, value = production, type)]), 
+                     use.names = TRUE)
+
+
+cat("Step 7: Allocate items going directly to a process.\n\t",
     paste0(unique(use[type %in% c("100%","cf_fill"), item]), collapse = "; "),
     ".\n", sep = "")
+
 use <- merge(use,
              fbs[, .(area_code, area, year, com_code, item, processing)],
              by = c("area_code", "area", "year", "com_code", "item"), all.x = TRUE)
@@ -551,7 +560,7 @@ cat("\nStep 2: Allocate final demand.\n")
 
 # Allocate energy use
 fbs[, energy := 0]
-fbs[com_code %in% c("c03","c15","c16","c17","c18","c19","c20") & processing > 0,
+fbs[com_code %in% c("c03","c15","c16","c17","c18","c19") & processing > 0,
     `:=`(energy = processing, processing = 0)]
 
 # Allocate losses

@@ -14,6 +14,9 @@ years <- seq(1997, 2017)
 areas <- sort(regions$area_code[regions$forbio==T])
 processes <- sort(unique(sup$proc_code))
 commodities <- sort(unique(sup$com_code))
+items <- fread("inst/products.csv")
+items <- items[-c(10), ]
+
 
 
 # Supply ------------------------------
@@ -51,6 +54,49 @@ mr_sup <- lapply(years, function(x) {
 names(mr_sup) <- years
 
 saveRDS(mr_sup, "/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
+
+
+# Convert Supply matrix to tonnes of Carbon -------------------------------------
+# in order to allocate process inputs to outputs proportional to their C weight
+cf <- fread("inst/cf_carbon_tidy.csv")
+cf <- unique(cf[subcom_code=="",])
+# build average of year-specific fibreboard carbon conversion factors
+cf <- cf[, list(cf = mean(cf)), by = .(area_code, area, com_code, item, unit)]
+# fill gaps
+cf[is.na(cf), cf := 0.24]
+
+sup <- merge(sup, cf[,c("area_code", "com_code", "cf")], by = c("area_code", "com_code"), all.x = TRUE)
+sup[, production := production * cf]
+
+
+# List with block-diagonal supply matrices, per year
+mr_sup <- lapply(years, function(x) {
+  
+  matrices <- lapply(areas, function(y, sup_y) {
+    # Get supply for area y and merge with the template
+    sup_x <- sup_y[area_code == y, .(proc_code, com_code, production)]
+    out <- if(nrow(sup_x) == 0) {
+      template[, .(proc_code, com_code, production = 0)]
+    } else {merge(template, sup_x, all.x = TRUE)}
+    
+    # Cast the datatable to convert into a matrix
+    out <- tryCatch(data.table::dcast(out, proc_code ~ com_code,
+                                      value.var = "production", fun.aggregate = sum, na.rm = TRUE, fill = 0),
+                    error = function(e) {stop("Issue at ", x, "-", y, ": ", e)})
+    
+    # Return a (sparse) matrix of supply for region y and year x
+    return(Matrix(data.matrix(out[, c(-1)]), sparse = TRUE,
+                  dimnames = list(out$proc_code, colnames(out)[-1])))
+    
+  }, sup_y = sup[year == x, .(area_code, proc_code, com_code, production)])
+  
+  # Return a block-diagonal matrix with all countries for year x
+  return(bdiag(matrices))
+})
+
+names(mr_sup) <- years
+
+saveRDS(mr_sup, "/mnt/nfs_fineprint/tmp/forbio/mr_sup_c.rds")
 
 
 # Bilateral supply shares ------------------------------
