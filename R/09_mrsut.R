@@ -62,7 +62,7 @@ cf <- fread("inst/cf_carbon_tidy.csv")
 cf <- unique(cf[subcom_code=="",])
 # build average of year-specific fibreboard carbon conversion factors
 cf <- cf[, list(cf = mean(cf)), by = .(area_code, area, com_code, item, unit)]
-# fill gaps
+# fill gaps with average value
 cf[is.na(cf), cf := 0.24]
 
 sup <- merge(sup, cf[,c("area_code", "com_code", "cf")], by = c("area_code", "com_code"), all.x = TRUE)

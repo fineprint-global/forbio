@@ -278,7 +278,7 @@ rm(wbp_recyc)
 
 
 cat("Step 6: Allocate black liquor use to pulp industry.\n")
-black <- sup[com_code=="c20" & production != 0]
+black <- sup[com_code=="c20" & production != 0 & !is.na(production)]
 black[, com_code_proc := paste0("c", substr(proc_code, 2, 4))]
 black[, type := "cf"]
 results <- rbindlist(list(results, black[, .(area_code, com_code, com_code_proc, proc_code, year, value = production, type)]), 
@@ -529,8 +529,11 @@ use[, processing := NULL]
 
 
 # Add results to use table------------------------------------------------------
-use <- merge(use, results[value != 0 & year %in% use$year, .(year, area_code, proc_code, com_code, value)],
-             by = c("year", "area_code", "proc_code", "com_code"), all = TRUE)
+results[, `:=`(item = items$item[match(results$com_code, items$com_code)],
+               area = regions$area[match(results$area_code, regions$area_code)],
+               process = processes$process[match(results$proc_code, processes$proc_code)])]
+use <- merge(use, results[value != 0 & year %in% use$year, .(year, area_code, area, proc_code, process, com_code, item, value)],
+             by = c("year", "area_code", "area", "proc_code", "process", "com_code", "item"), all = TRUE)
 use[!is.na(value), `:=`(use = value)]
 use[, value := NULL]
 use <- use[!is.na(use) & use != 0]
@@ -541,8 +544,8 @@ use <- use[!is.na(use) & use != 0]
 cat("\nUpdate FBS and allocation of final demand\nStep 1: Update FBS.\n")
 
 # Subtract use variable from fbs processing variable (per item) 
-fbs <- merge(fbs, use[, list(use = na_sum(use)), 
-                      by = c("area_code", "area", "year", "com_code", "item")],
+fbs <- merge(fbs[!is.na(com_code) & year %in% use$year], 
+             use[, list(use = na_sum(use)), by = c("area_code", "area", "year", "com_code", "item")],
              by = c("area_code", "area", "year", "com_code", "item"), all = TRUE)
 fbs[, processing := na_sum(processing, -use)]
 fbs[, use := NULL]
@@ -643,3 +646,4 @@ saveRDS(use_fd, "data/use_fd_final.rds")
 saveRDS(sup_bal, "data/sup_bal_final.rds")
 # saveRDS(sup_rep, "data/sup_reported_final.rds")
 saveRDS(sup, "data/sup_final.rds")
+

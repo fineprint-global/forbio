@@ -22,8 +22,8 @@ btd[, `:=`(from = ifelse(imex == "Import", partner, reporter),
   reporter = NULL, reporter_code = NULL,
   partner = NULL, partner_code = NULL)]
 
-# Give preference to import flows over export flows
-btd <- flow_pref(btd, pref = "Import")
+# Give preference to export flows over import flows
+btd <- flow_pref(btd, pref = "Export")
 btd[, imex := NULL]
 
 # Exclude intra-regional trade flows
@@ -67,10 +67,10 @@ btd <- btd[, list(value = na_sum(value)), by = c("com_code", "item",
 
 # Apply cf_btd
 cf <- fread("inst/cf_btd_tidy.csv")
-btd <- merge(btd, cf[, .(com_code, unit_cf = unit, from = area, cf)],
+btd <- merge(btd, cf[, .(com_code, unit_cf = unit, from = area, conv = cf)],
   all.x = TRUE, by = c("com_code", "from"))
-btd[, `:=`(value = value * cf, unit = "m3")]
-btd[, `:=`(unit_cf = NULL, cf = NULL)]
+btd[com_code %in% cf$com_code, `:=`(value = value * conv, unit = "m3")]
+btd[, `:=`(unit_cf = NULL, conv = NULL)]
 
 
 # Remove outliers ---------------------------------------------------------

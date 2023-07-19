@@ -166,20 +166,20 @@ colnames(sup) <- rownames(use) <- io_codes$com_code
 
 area <- "Austria"
 Zdom <- ZY[io_codes$area==area, c(io_codes$area==area, fd_codes$area==area)]
-Zimp <- ZY[-(io_codes$area==area), c(io_codes$area==area, fd_codes$area==area)]
-Zexp <- ZY[io_codes$area==area, c(-(io_codes$area==area),-(fd_codes$area==area))]
+Zimp <- ZY[io_codes$area!=area, c(io_codes$area==area, fd_codes$area==area)]
+Zexp <- ZY[io_codes$area==area, c(io_codes$area!=area, fd_codes$area!=area)]
 supdom <- sup[su_codes$area==area, io_codes$area==area]
 usedom <- use[io_codes$area==area, su_codes$area==area]
-useimp <- use[io_codes$area==area, -(su_codes$area==area)]
+useimp <- use[io_codes$area!=area, su_codes$area==area]
 
 Zexp <- agg(Zexp)
 Zimp <- t(agg(t(Zimp)))
-useimp <- agg(useimp)
+useimp <- t(agg(t(useimp)))
 
 # Add rownames to the data frame as a column
-Zdom <- cbind(data.table(com_code = factor(unique(items[, com_code]))), data.table(as.matrix(Zdom)))
-Zimp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), data.table(as.matrix(Zimp)))
-Zexp <- cbind(data.table(com_code = factor(unique(items[, com_code]))), data.table(as.matrix(Zexp)))
+Zdom <- cbind(data.table(com_code = factor(unique(items[, com_code])), item = factor(unique(items[, item]))), data.table(as.matrix(Zdom)))
+Zimp <- cbind(data.table(com_code = factor(unique(items[, com_code])), item = factor(unique(items[, item]))), data.table(as.matrix(Zimp)))
+Zexp <- cbind(data.table(com_code = factor(unique(items[, com_code])), item = factor(unique(items[, item]))), data.table(as.matrix(Zexp)))
 supdom <- cbind(data.table(proc_code = factor(rownames(supdom))), data.table(as.matrix(supdom)))
 usedom <- cbind(data.table(com_code = factor(rownames(usedom))), data.table(as.matrix(usedom)))
 useimp <- cbind(data.table(com_code = factor(rownames(useimp))), data.table(as.matrix(useimp)))
