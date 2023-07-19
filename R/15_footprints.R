@@ -21,6 +21,10 @@ E <- readRDS("/mnt/nfs_fineprint/tmp/forbio/E.rds")
 area <- "Austria"
 iso <- regions$iso3c[regions$area==area]
 
+# define extension
+extensions <- c("roundwood", "secondary")
+ext <- extensions[2]
+
 
 # Run footprint calculations ----------------------------------------------------
 yr <- 2017
@@ -34,11 +38,13 @@ for(yr in 1997:2017){
   e <- io_codes
   e[, roundwood := 1]
   e[!com_code %in% c("c01","c02","c03"), roundwood := 0]
+  e[, secondary := 1]
+  e[!com_code %in% c("c12","c19"), secondary := 0]
   
   
   # calculate RMC --------------------------------------------------------------
   y <- rowSums(as.matrix(Yi)[, fd_codes$area==area])
-  FP <- t(t(e$roundwood*L) * y)
+  FP <- t(t(as.vector(as.matrix(e[, ..ext]))*L) * y)
   colnames(FP) <- rownames(FP) <- short_index <- paste0(io_codes$iso3c, "_", io_codes$item)
   FP <- as(FP, "dgTMatrix")
   results <- data.table(origin = rownames(FP)[FP@i + 1], target = colnames(FP)[FP@j + 1], value = FP@x)
@@ -63,12 +69,12 @@ for(yr in 1997:2017){
     relocate(continent_final, .before = iso_final) %>% 
     relocate(value, .after = item_final)
   
-  fwrite(results, paste0("output/",iso,"/",iso,"_RMC_",yr,".csv"))
+  fwrite(results, paste0("output/",iso,"/",iso,"_RMC_",ext,"_",yr,".csv"))
   
   
   # calculate RMI --------------------------------------------------------------
   input <- rowSums(as.matrix(Zi)[,io_codes$area==area]) + rowSums(as.matrix(Yi)[, fd_codes$area==area])
-  FP <- t(t(e$roundwood*L) * input)
+  FP <- t(t(as.vector(as.matrix(e[, ..ext]))*L) * input)
   colnames(FP) <- rownames(FP) <- short_index <- paste0(io_codes$iso3c, "_", io_codes$item)
   FP <- as(FP, "dgTMatrix")
   results <- data.table(origin = rownames(FP)[FP@i + 1], target = colnames(FP)[FP@j + 1], value = FP@x)
@@ -93,8 +99,8 @@ for(yr in 1997:2017){
     relocate(continent_final, .before = iso_final) %>% 
     relocate(value, .after = item_final)
   
-  fwrite(results, paste0("output/",iso,"/",iso,"_RMI_",yr,".csv"))
+  fwrite(results, paste0("output/",iso,"/",iso,"_RMI_",ext,"_",yr,".csv"))
   
-  cat(paste0("Calculations done for ", yr))
+  cat(paste0("Calculations done for ", yr, "\n"))
   
 }
