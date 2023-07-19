@@ -69,7 +69,7 @@ for(yr in 1997:2017){
     relocate(continent_final, .before = iso_final) %>% 
     relocate(value, .after = item_final)
   
-  fwrite(results, paste0("output/",iso,"/",iso,"_RMC_",ext,"_",yr,".csv"))
+  fwrite(results, paste0("output/",iso,"/",ext,"/",iso,"_RMC_",ext,"_",yr,".csv"))
   
   
   # calculate RMI --------------------------------------------------------------
@@ -99,7 +99,7 @@ for(yr in 1997:2017){
     relocate(continent_final, .before = iso_final) %>% 
     relocate(value, .after = item_final)
   
-  fwrite(results, paste0("output/",iso,"/",iso,"_RMI_",ext,"_",yr,".csv"))
+  fwrite(results, paste0("output/",iso,"/",ext,"/",iso,"_RMI_",ext,"_",yr,".csv"))
   
   cat(paste0("Calculations done for ", yr, "\n"))
   
