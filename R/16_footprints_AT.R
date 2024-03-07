@@ -16,15 +16,6 @@ Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
 X <- readRDS("/mnt/nfs_fineprint/tmp/forbio/X.rds")
 E <- readRDS("/mnt/nfs_fineprint/tmp/forbio/E.rds")
-# sup_c <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup_c.rds")
-# sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
-use <- readRDS("data/use_final.rds")
-fbs <- readRDS("data/fbs_final.rds")
-btd_final <- readRDS("data/btd_final.rds")
-btd_final[, `:=`(item = io_codes[1:23, item][match(btd_final$com_code, io_codes[1:23, com_code])],
-                 from_iso = regions$iso3c[match(btd_final$from_code, regions$area_code)],
-                 to_iso = regions$iso3c[match(btd_final$to_code, regions$area_code)])]
-btd <- readRDS("data/btd.rds")
 # environmental extension
 e <- io_codes
 e[, roundwood := 1]
@@ -49,6 +40,11 @@ yr <- 2017
 
 
 # various analyses ---------------------------------------------------------------------
+# sup_c <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup_c.rds")
+# sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
+# use <- readRDS("data/use_final.rds")
+# fbs <- readRDS("data/fbs_final.rds")
+
 # sup_c <- sup_c[[as.character(yr)]]
 # sup <- sup[[as.character(yr)]]
 # use <- use[year==yr & area=="Austria", ]
@@ -58,7 +54,7 @@ yr <- 2017
 # mr_use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 # mr_use <- mr_use[[as.character(yr)]]
 # at_use <- as.matrix(mr_use[, su_codes$iso3c==iso])
-# at_use_detailed <- cbind(io_codes, use = rowSums(at_use) + rowSums(Yi[, fd_codes$area==area]))
+# at_use_detailed <- cbind(io_codes, use = rowSums(at_use) + rowSums(Y[[as.character(yr)]][, fd_codes$area==area]))
 # # fwrite(at_use_detailed, "output/AUT/use_per_origin.csv")
 # rownames(at_use) <- paste0(io_codes$com_code, "_", io_codes$item)
 # at_use <- t(agg(t(at_use)))
@@ -71,17 +67,44 @@ yr <- 2017
 # at_sup <- agg(at_sup)
 # rownames(at_sup) <- colnames(at_use)
 # write.csv(at_sup, "output/AUT/supply.csv")
-# 
-# # at_imports <- btd[year==yr & to_iso==iso]
-# # at_exports <- btd[year==yr & from_iso==iso]
-# at_imports <- btd[year==yr & to==area]
-# at_imports <- merge(at_imports[,.(from_code,from,com_code,item,unit,year,FAO_value=value)], 
-#                     at_use_detailed[use != 0,.(from_code=area_code,from=area,com_code,item,unit,year=2017,FORBIO_value=use)],
-#                     by = c("from_code","from","com_code","item","unit","year"), all = TRUE)
-# at_imports <- at_imports[from != area,]
-# fwrite(at_imports, "output/AUT/imports.csv")
-# # at_exports <- btd[year==yr & from==area]
-# # fwrite(at_exports, "output/AUT/exports.csv")
+# at_exports <- btd[year==yr & from==area]
+# fwrite(at_exports, "output/AUT/exports.csv")
+
+
+# comparison of import data
+btd_final <- readRDS("data/btd_final.rds")
+btd_final[, `:=`(item = io_codes[1:23, item][match(btd_final$com_code, io_codes[1:23, com_code])],
+                 from = regions$area[match(btd_final$from_code, regions$area_code)],
+                 to = regions$area[match(btd_final$to_code, regions$area_code)])]
+btd <- readRDS("data/btd.rds")
+mr_use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
+
+results <- data.table()
+for(yr in years){
+  at_btd <- btd[year==yr & to==area & round(value) != 0]
+  at_btd_final <- btd_final[year==yr & from!=area & to==area & round(value) != 0]
+  at_use <- as.matrix(mr_use[[as.character(yr)]][, su_codes$iso3c==iso])
+  at_y <- Y[[as.character(yr)]][, fd_codes$area==area]
+  at_use <- cbind(io_codes, use = rowSums(at_use) + rowSums(at_y))
+  
+  results <- rbindlist(list(results, 
+                            at_btd[,.(from_code,from,com_code,item,year,source="FAO_btd",value=round(value))],
+                            at_btd_final[,.(from_code,from,com_code,item,year,source="FORBIO_btd",value=round(value))],
+                            at_use[round(use) != 0 & area != "Austria",
+                                   .(from_code=area_code,from=area,com_code,item,year=yr,source="FORBIO_use",value=round(use))]))
+}
+
+# calculate average and write results
+results <- results %>% 
+  spread(year, value, fill = 0)
+setDT(results)
+results[, value := round(rowMeans(.SD),2), .SDcols = c("2015", "2016", "2017")]
+fwrite(results, paste0("output/",iso,"/imports_all_years.csv"))
+
+results <- results %>% 
+  select(-"2015", -"2016", -"2017") %>% 
+  spread(source, value, fill = 0)
+fwrite(results, paste0("output/",iso,"/imports.csv"))
 
 
 
@@ -118,6 +141,8 @@ RM <- function(L_inverse=L, extension, data_vector, indicator) {
 }
 
 results <- data.table()
+imports <- data.table()
+exports <- data.table()
 
 for(yr in years){
   
@@ -133,6 +158,7 @@ for(yr in years){
   imports <- cbind(Zi, Yi)
   imports[io_codes$area==area,] <- 0
   imports <- rowSums(imports[, c(io_codes$area==area, fd_codes$area==area)])
+  
   final_demand <- rowSums(Yi[, fd_codes$area==area])
   # input <- rowSums(Zi[,io_codes$area==area]) + rowSums(Yi[, fd_codes$area==area])
   
