@@ -1,0 +1,221 @@
+area_code,area_forbio,forbio_code,iso3c,continent,area_rex,rex_code
+1,Armenia,1,ARM,ASI,Armenia,46
+2,Afghanistan,2,AFG,ASI,Afghanistan,45
+3,Albania,3,ALB,EUR,Albania,112
+4,Algeria,4,DZA,AFR,Algeria,125
+6,Andorra,5,AND,EUR,Andorra,113
+7,Angola,6,AGO,AFR,Angola,126
+9,Argentina,7,ARG,LAM,Argentina,82
+10,Australia,8,AUS,OCE,Australia,38
+11,Austria,9,AUT,EUR,Austria,1
+12,Bahamas,10,BHS,LAM,Bahamas,84
+13,Bahrain,11,BHR,ASI,Bahrain,175
+14,Barbados,12,BRB,LAM,Barbados,85
+15,Belgium-Luxembourg,13,BLX,EUR,Belgium,2
+16,Bangladesh,14,BGD,ASI,Bangladesh,48
+18,Bhutan,15,BTN,ASI,Bhutan,49
+19,Bolivia (Plurinational State of),16,BOL,LAM,Bolivia,88
+21,Brazil,17,BRA,LAM,Brazil,34
+22,Aruba,18,ABW,LAM,Aruba,83
+23,Belize,19,BLZ,LAM,Belize,86
+25,Solomon Islands,20,SLB,OCE,NA,NA
+26,Brunei Darussalam,21,BRN,ASI,Brunei,50
+27,Bulgaria,22,BGR,EUR,Bulgaria,3
+28,Myanmar,23,MMR,ASI,Myanmar,64
+29,Burundi,24,BDI,AFR,Burundi,130
+32,Cameroon,25,CMR,AFR,Cameroon,131
+33,Canada,26,CAN,NAM,Canada,32
+35,Cabo Verde,27,CPV,AFR,Cape Verde,132
+37,Central African Republic,28,CAF,AFR,Central African Republic,133
+38,Sri Lanka,29,LKA,ASI,Sri Lanka,73
+39,Chad,30,TCD,AFR,Chad,134
+40,Chile,31,CHL,LAM,Chile,91
+41,"China, mainland",32,CHN,ASI,China,31
+42,Christmas Island,33,CXR,OCE,NA,NA
+44,Colombia,34,COL,LAM,Colombia,92
+45,Comoros,35,COM,AFR,NA,NA
+46,Congo,36,COG,AFR,Congo,135
+47,Cook Islands,37,COK,OCE,NA,NA
+48,Costa Rica,38,CRI,LAM,Costa Rica,93
+49,Cuba,39,CUB,LAM,Cuba,94
+50,Cyprus,40,CYP,EUR,Cyprus,4
+52,Azerbaijan,41,AZE,ASI,Azerbaijan,47
+53,Benin,42,BEN,AFR,Benin,127
+54,Denmark,43,DNK,EUR,Denmark,7
+55,Dominica,44,DMA,LAM,NA,NA
+56,Dominican Republic,45,DOM,LAM,Dominican Republic,139
+57,Belarus,46,BLR,EUR,Belarus,114
+58,Ecuador,47,ECU,LAM,Ecuador,95
+59,Egypt,48,EGY,AFR,Egypt,176
+60,El Salvador,49,SLV,LAM,El Salvador,96
+61,Equatorial Guinea,50,GNQ,AFR,NA,NA
+63,Estonia,51,EST,EUR,Estonia,8
+65,Falkland Islands (Malvinas),52,FLK,LAM,NA,NA
+66,Fiji,53,FJI,OCE,Fiji,53
+67,Finland,54,FIN,EUR,Finland,10
+68,France,55,FRA,EUR,France,11
+70,French Polynesia,56,PYF,OCE,French Polynesia,54
+72,Djibouti,57,DJI,AFR,Djibouti,138
+73,Georgia,58,GEO,ASI,Georgia,55
+74,Gabon,59,GAB,AFR,Gabon,142
+75,Gambia,60,GMB,AFR,Gambia,143
+79,Germany,61,DEU,EUR,Germany,6
+80,Bosnia and Herzegovina,62,BIH,EUR,Bosnia and Herzegovina,115
+81,Ghana,63,GHA,AFR,Ghana,144
+82,Gibraltar,64,GIB,EUR,NA,NA
+83,Kiribati,65,KIR,OCE,NA,NA
+84,Greece,66,GRC,EUR,Greece,12
+89,Guatemala,67,GTM,LAM,Guatemala,98
+90,Guinea,68,GIN,AFR,Guinea,145
+91,Guyana,69,GUY,LAM,Guyana,99
+93,Haiti,70,HTI,LAM,Haiti,100
+95,Honduras,71,HND,LAM,Honduras,101
+96,"China, Hong Kong SAR",72,HKG,ASI,Hong Kong,56
+97,Hungary,73,HUN,EUR,Hungary,14
+98,Croatia,74,HRV,EUR,Croatia,13
+99,Iceland,75,ISL,EUR,Iceland,116
+100,India,76,IND,ASI,India,35
+101,Indonesia,77,IDN,ASI,Indonesia,43
+102,Iran (Islamic Republic of),78,IRN,ASI,Iran,177
+103,Iraq,79,IRQ,ASI,Iraq,178
+104,Ireland,80,IRL,EUR,Ireland,15
+105,Israel,81,ISR,ASI,Israel,179
+106,Italy,82,ITA,EUR,Italy,16
+107,Cote d'Ivoire,83,CIV,AFR,Cote dIvoire,136
+108,Kazakhstan,84,KAZ,ASI,Kazakhstan,57
+109,Jamaica,85,JAM,LAM,Jamaica,102
+110,Japan,86,JPN,ASI,Japan,30
+112,Jordan,87,JOR,ASI,Jordan,180
+113,Kyrgyzstan,88,KGZ,ASI,Kyrgyzstan,58
+114,Kenya,89,KEN,AFR,Kenya,146
+115,Cambodia,90,KHM,ASI,Cambodia,51
+116,Democratic People's Republic of Korea,91,PRK,ASI,North Korea,52
+117,Republic of Korea,92,KOR,ASI,South Korea,33
+118,Kuwait,93,KWT,ASI,Kuwait,181
+119,Latvia,94,LVA,EUR,Latvia,19
+120,Lao People's Democratic Republic,95,LAO,ASI,Laos,59
+121,Lebanon,96,LBN,ASI,Lebanon,182
+123,Liberia,97,LBR,AFR,Liberia,148
+124,Libya,98,LBY,AFR,Libya,149
+126,Lithuania,99,LTU,EUR,Lithuania,17
+128,"China, Macao SAR",100,MAC,ASI,Macao SAR,60
+129,Madagascar,101,MDG,AFR,Madagascar,150
+130,Malawi,102,MWI,AFR,Malawi,151
+131,Malaysia,103,MYS,ASI,Malaysia,61
+132,Maldives,104,MDV,ASI,Maldives,62
+133,Mali,105,MLI,AFR,Mali,152
+134,Malta,106,MLT,EUR,Malta,20
+136,Mauritania,107,MRT,AFR,Mauritania,153
+137,Mauritius,108,MUS,AFR,Mauritius,154
+138,Mexico,109,MEX,LAM,Mexico,36
+141,Mongolia,110,MNG,ASI,Mongolia,63
+143,Morocco,111,MAR,AFR,Morocco,155
+144,Mozambique,112,MOZ,AFR,Mozambique,156
+145,Micronesia (Federated States of),113,FSM,OCE,NA,NA
+146,Republic of Moldova,114,MDA,EUR,Moldova,120
+149,Nepal,115,NPL,ASI,Nepal,65
+150,Netherlands,116,NLD,EUR,Netherlands,21
+151,Netherlands Antilles,117,ANT,LAM,Netherlands Antilles,103
+153,New Caledonia,118,NCL,OCE,New Caledonia,66
+154,North Macedonia,119,MKD,EUR,TFYR Macedonia,123
+155,Vanuatu,120,VUT,OCE,Vanuatu,79
+156,New Zealand,121,NZL,OCE,New Zealand,67
+157,Nicaragua,122,NIC,LAM,Nicaragua,104
+158,Niger,123,NER,AFR,Niger,158
+159,Nigeria,124,NGA,AFR,Nigeria,159
+160,Niue,125,NIU,OCE,NA,NA
+161,Norfolk Island,126,NFK,OCE,NA,NA
+162,Norway,127,NOR,EUR,Norway,42
+165,Pakistan,128,PAK,ASI,Pakistan,68
+166,Panama,129,PAN,LAM,Panama,105
+167,Czechia,130,CZE,EUR,Czech Republic,5
+168,Papua New Guinea,131,PNG,OCE,Papua New Guinea,69
+169,Paraguay,132,PRY,LAM,Paraguay,106
+170,Peru,133,PER,LAM,Peru,107
+171,Philippines,134,PHL,ASI,Philippines,70
+173,Poland,135,POL,EUR,Poland,22
+174,Portugal,136,PRT,EUR,Portugal,23
+175,Guinea-Bissau,137,GNB,AFR,NA,NA
+176,Timor-Leste,138,TLS,ASI,NA,NA
+178,Eritrea,139,ERI,AFR,Eritrea,140
+179,Qatar,140,QAT,ASI,Qatar,185
+181,Zimbabwe,141,ZWE,AFR,Zimbabwe,174
+183,Romania,142,ROU,EUR,Romania,24
+184,Rwanda,143,RWA,AFR,Rwanda,160
+185,Russian Federation,144,RUS,ASI,Russia,37
+186,Serbia and Montenegro,145,SCG,EUR,Serbia,122
+189,Saint Lucia,146,LCA,LAM,NA,NA
+190,Saint Pierre and Miquelon,147,SPM,NAM,NA,NA
+191,Saint Vincent and the Grenadines,148,VCT,LAM,NA,NA
+193,Sao Tome and Principe,149,STP,AFR,Sao Tome and Principe,161
+194,Saudi Arabia,150,SAU,ASI,Saudi Arabia,186
+195,Senegal,151,SEN,AFR,Senegal,162
+196,Seychelles,152,SYC,AFR,Seychelles,163
+197,Sierra Leone,153,SLE,AFR,Sierra Leone,164
+198,Slovenia,154,SVN,EUR,Slovenia,26
+199,Slovakia,155,SVK,EUR,Slovakia,27
+200,Singapore,156,SGP,ASI,Singapore,72
+201,Somalia,157,SOM,AFR,Somalia,165
+202,South Africa,158,ZAF,AFR,South Africa,44
+203,Spain,159,ESP,EUR,Spain,9
+207,Suriname,160,SUR,LAM,Suriname,108
+208,Tajikistan,161,TJK,ASI,Tajikistan,74
+210,Sweden,162,SWE,EUR,Sweden,25
+211,Switzerland,163,CHE,EUR,Switzerland,39
+212,Syrian Arab Republic,164,SYR,ASI,Syria,187
+213,Turkmenistan,165,TKM,ASI,Turkmenistan,76
+215,United Republic of Tanzania,166,TZA,AFR,Tanzania,172
+216,Thailand,167,THA,ASI,Thailand,75
+217,Togo,168,TGO,AFR,Togo,169
+219,Tonga,169,TON,AFR,NA,NA
+220,Trinidad and Tobago,170,TTO,LAM,Trinidad and Tobago,109
+221,Oman,171,OMN,ASI,Oman,184
+222,Tunisia,172,TUN,AFR,Tunisia,170
+223,Turkey,173,TUR,EUR,Turkey,40
+224,Turks and Caicos Islands,174,TCA,LAM,NA,NA
+225,United Arab Emirates,175,ARE,ASI,UAE,188
+226,Uganda,176,UGA,AFR,Uganda,171
+229,United Kingdom,177,GBR,EUR,UK,28
+230,Ukraine,178,UKR,EUR,Ukraine,124
+231,United States of America,179,USA,NAM,USA,29
+233,Burkina Faso,180,BFA,AFR,Burkina Faso,129
+234,Uruguay,181,URY,LAM,Uruguay,110
+235,Uzbekistan,182,UZB,ASI,Uzbekistan,78
+236,Venezuela (Bolivarian Republic of),183,VEN,LAM,Venezuela,111
+237,Viet Nam,184,VNM,ASI,Viet Nam,80
+238,Ethiopia,185,ETH,AFR,Ethiopia,141
+239,British Virgin Islands,186,VGB,LAM,British Virgin Islands,89
+244,Samoa,187,WSM,OCE,Samoa,71
+249,Yemen,188,YEM,ASI,Yemen,189
+250,Democratic Republic of the Congo,189,COD,AFR,DR Congo,137
+251,Zambia,190,ZMB,AFR,Zambia,173
+255,Belgium,191,BEL,EUR,Belgium,2
+256,Luxembourg,192,LUX,EUR,Luxembourg,18
+272,Serbia,193,SRB,EUR,Serbia,122
+273,Montenegro,194,MNE,EUR,Montenegro,119
+276,Sudan,195,SDN,AFR,Sudan,167
+277,South Sudan,196,SSD,AFR,South Sudan,166
+17,Bermuda,197,BMU,LAM,Bermuda,87
+24,British Indian Ocean Territory,198,IOT,ASI,NA,NA
+36,Cayman Islands,199,CYM,LAM,Cayman Islands,90
+43,Cocos (Keeling) Islands,200,CCK,OCE,NA,NA
+71,French Southern and Antarctic Territories,201,ATF,OCE,NA,NA
+85,Greenland,202,GRL,EUR,Greenland,97
+86,Grenada,203,GRD,LAM,NA,NA
+88,Guam,204,GUM,OCE,NA,NA
+127,Marshall Islands,205,MHL,OCE,NA,NA
+142,Montserrat,206,MSR,LAM,NA,NA
+148,Nauru,207,NRU,OCE,NA,NA
+163,Northern Mariana Islands,208,MNP,OCE,NA,NA
+172,Pitcairn Islands,209,PCN,OCE,NA,NA
+180,Palau,210,PLW,OCE,NA,NA
+187,"Saint Helena, Ascension and Tristan da Cunha",211,SHN,AFR,NA,NA
+188,Saint Kitts and Nevis,212,KNA,LAM,NA,NA
+192,San Marino,213,SMR,EUR,San Marino,121
+218,Tokelau,214,TKL,OCE,NA,NA
+227,Tuvalu,215,TUV,OCE,NA,NA
+243,Wallis and Futuna Islands,216,WLF,OCE,NA,NA
+258,Anguilla,217,AIA,LAM,NA,NA
+279,Curaçao,218,CUW,LAM,NA,NA
+299,Palestine,219,PSE,ASI,Gaza Strip,183
+999,RoW,220,ROW,ROW,NA,NA
