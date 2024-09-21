@@ -12,19 +12,14 @@ blas_set_num_threads(10)
 
 # File paths
 basic_input_path <- file.path("inst/forbio-rex")
-rex3_path <- file.path("/mnt/nfs_fineprint/tmp/rex")
+rex3_path <- file.path("/mnt/nfs_fineprint/tmp/rex/")
 forbio_path <- file.path("/mnt/nfs_fineprint/tmp/forbio")
 output_path <- file.path("/mnt/nfs_fineprint/tmp/forbio/forbio-rex")
 
-sup_file <- file.path(basic_input_path, "forbio-rex3_sup.csv")
-use_file <- file.path(basic_input_path, "forbio-rex3_use.csv")
-conc_file <- file.path(basic_input_path, "forbio_rex3_reg.csv")
-y_rds_file <- file.path(forbio_path, paste0("Y.rds"))
-
 # Load data
-sup <- read.csv(sup_file)
-use <- read.csv(use_file)
-conc <- read.csv(conc_file)
+sup <- read.csv(file.path(basic_input_path, "forbio-rex3_sup.csv"))
+use <- read.csv(file.path(basic_input_path, "forbio-rex3_use.csv"))
+conc <- read.csv(file.path(basic_input_path, "forbio_rex3_reg.csv"))
 conc$rex_code[is.na(conc$rex_code)] <- 190
 
 as_matrix <- function(x) {
@@ -37,8 +32,8 @@ as_matrix <- function(x) {
 }
 
 
-Sup <- as_matrix(sup)
-Use <- as_matrix(use)
+Sup <- as_matrix(dplyr::distinct(sup))
+Use <- as_matrix(dplyr::distinct(use))
 Cou_NA <- sparseMatrix(i = conc$forbio_code, j = conc$rex_code) * 1
 Cou <- Cou_NA[, 1:189]
 
@@ -63,7 +58,7 @@ hybridise <- function(Sup, Use, Cou, Y, Z) {
   nprod <- nrow(Oth) / num_regions_FORBIO
   
   T <- mclapply(1:num_regions_REX, function(i) {
-    tmp <- Sup[1:nprod, ] %*% Tec[[i]] * Use[1:nprod, ]
+    tmp <- Sup %*% Tec[[i]] * Use
     tmp <- tmp / rowSums(tmp)
     tmp[is.na(tmp)] <- 0
     tmp
@@ -86,23 +81,67 @@ years <- 1997:2017
 
 year <- 2017
 
+Y_forbio_all <- readRDS(file.path(forbio_path, paste0("Y.rds")))
+
 for(year in years){
   print(year)
   
-  output_file <- file.path(output_path, paste0("B_quadrant_", year, ".rds"))
-  z_rex3_rds_file <- file.path(rex3_path, paste0("REX3_", year, "/Z.rds"))
-  y_rex3_rds_file <- file.path(rex3_path, paste0("REX3_", year, "/Y.rds"))
+  Y_forbio <- Y_forbio_all[[as.character(year)]]
+  # separate Y_energy and Y_material
+  Y_energy <- Y_forbio[, grepl("energy_use", colnames(Y_forbio))]
+  Y_forbio <- Y_forbio[, grepl("material_use", colnames(Y_forbio))]
+  colnames(Y_forbio) <- sub("_.*", "", colnames(Y_forbio))
+  Z_rex <- readRDS(file.path(rex3_path, paste0("REX3_", year, "/Z.rds")))
+  Y_rex <- readRDS(file.path(rex3_path, paste0("REX3_", year, "/Y.rds")))
+  labels_rex <- read.csv(file.path(rex3_path, "rex3_io_labels.csv"), header = FALSE)
+  colnames(labels_rex) <- c("area", "sector")
   
-  Y_all <- readRDS(y_rds_file)
-  Y_FORBIO <- Y_all[[as.character(year)]]
-  colnames(Y_FORBIO) <- sub("_.*", "", colnames(Y_FORBIO))
-  Y_FORBIO <- agg(Y_FORBIO)
-  Z_rex <- readRDS(z_rex3_rds_file)
+  # calculate Y_shares for REX sectors
+  rownames(Y_rex) <- labels_rex$sector
+  Y_rex_agg <- t(agg(t(Y_rex)))
+  rownames(Z_rex) <- labels_rex$sector
+  Z_rex_agg <- t(agg(t(Z_rex)))
+  x_rex <- rowSums(Z_rex_agg) + rowSums(Y_rex_agg)
+  Y_rex_shares <- Y_rex_agg / x_rex
   
-  B_quadrant <- hybridise(Sup, Use, Cou, Y_FORBIO, Z_rex)
-  saveRDS(B_quadrant, output_file)
+  # align the columns of Y_rex_shares to match those of Y_forbio
+  # Step 1: Add missing columns to Y_rex_shares
+  for (i in conc$forbio_code) {
+    if (!(conc$rex_code[conc$forbio_code == i] %in% colnames(Y_rex_shares))) {
+      Y_rex_shares <- cbind(Y_rex_shares, rep(1, nrow(Y_rex_shares)))
+      colnames(Y_rex_shares)[ncol(Y_rex_shares)] <- as.character(i)
+    }
+  }
+  # Step 2: Reorder Y_rex_shares columns to match Y_forbio
+  matched_rex_codes <- conc$rex_code[match(colnames(Y_forbio), conc$forbio_code)]
+  Y_rex_shares <- Y_rex_shares[, matched_rex_codes, drop = FALSE]
+  # Step 3: Rename Y_rex_shares columns to match Y_forbio
+  colnames(Y_rex_shares) <- colnames(Y_forbio)
   
-  rm(Y_all, Z_rex, B_quadrant)
+  # align Y_rex_shares with Y_forbio according to the sup table 
+  indices <- as.integer(unlist(apply(Sup, 1, function(row) {
+    index <- which(row == 1)
+    # If there is no '1', return NA, otherwise return the index
+    if (length(index) == 0) { return(NA)
+    } else { return(index) }
+  })))
+  
+  # make Y_hh
+  Y_rex_shares <- t(sapply(indices, function(idx) {
+    if (!is.na(idx)) Y_rex_shares[idx, ] else rep(0, ncol(Y_rex_shares))
+  }))
+  Y_rex_shares <- matrix(rep(Y_rex_shares, times = 220), nrow = 23*220, ncol = 220)
+  Y_rex_shares[!is.finite(Y_rex_shares)] <- 0
+  Y_hh <- Y_forbio * Y_rex_shares
+  Y_forbio_ex_hh <- Y_forbio - Y_hh
+  saveRDS(Y_hh, file.path(forbio_path, paste0("Y_hh_", year, ".rds")))
+  saveRDS(Y_energy, file.path(forbio_path, paste0("Y_energy_", year, ".rds")))
+  saveRDS(Y_forbio_ex_hh, file.path(forbio_path, paste0("Y_material_", year, ".rds")))
+  
+  Z_b <- hybridise(Sup, Use, Cou, Y_forbio_ex_hh, Z_rex)
+  saveRDS(Z_b, file.path(output_path, paste0("Z_b_", year, ".rds")))
+  
+  rm(Y_forbio, Z_rex, Y_rex, Z_b)
   gc()
   
 }
@@ -126,30 +165,23 @@ cat("Total Execution Time: ", difftime(end_time_total, start_time_total, units =
 for(year in years){
   print(year)
   
-  # File paths
-  l_rex3_rds_file <- file.path(rex3_path, paste0("REX3_", year, "/L.rds"))
-  b_quadrant_file <- file.path(output_path, paste0("B_quadrant_", year, ".rds"))
-  b_inverse_file <- file.path(output_path, paste0("B_inverse_", year, ".rds"))
-  l_forbio_file <- file.path(forbio_path, paste0("/", year, "_L.rds"))
-  z_rex3_rds_file <- file.path(rex3_path, paste0("REX3_", year, "/Z.rds"))
-  y_rex3_rds_file <- file.path(rex3_path, paste0("REX3_", year, "/Y.rds"))
-  
-  Z_rex <- readRDS(z_rex3_rds_file)
-  Y_rex <- readRDS(y_rex3_rds_file)
+  # read files
+  Z_rex <- readRDS(file.path(rex3_path, paste0("REX3_", year, "/Z.rds")))
+  Y_rex <- readRDS(file.path(rex3_path, paste0("REX3_", year, "/Y.rds")))
   x_rex <- rowSums(Z_rex) + rowSums(Y_rex)
+  L_rex <- readRDS(file.path(rex3_path, paste0("REX3_", year, "/L.rds")))
+  Z_b <- readRDS(file.path(output_path, paste0("Z_b_", year, ".rds")))
+  L_forbio <- readRDS(file.path(forbio_path, paste0("L_", year, ".rds")))
   
-  D_inv <- readRDS(l_rex3_rds_file)
+  # make Leontief inverse of B quadrant (L_b)
+  A_b <- t(t(Z_b) / x_rex)
+  A_b[!is.finite(A_b)] <- 0
+  A_b[A_b<0] <- 0
+  saveRDS(A_b, file.path(output_path, paste0("A_b_", year, ".rds")))
   
-  B <- readRDS(b_quadrant_file)
-  B <- t(t(B) / x_rex)
-  B[!is.finite(B)] <- 0
-  B[B<0] <- 0
-  B <- 0-B
+  B <- 0-A_b
+  L_b <- -L_forbio %*% B %*% L_rex
+  saveRDS(L_b, file.path(output_path, paste0("L_b_", year, ".rds")))
   
-  A_inv <- readRDS(l_forbio_file)
-  
-  B_inv <- -A_inv %*% B %*% D_inv
-  saveRDS(B_inv, b_inverse_file)
-  
-  rm(A_inv, B_inv, D_inv, B); gc()
+  rm(L_forbio, L_b, L_rex, A_b, B); gc()
 }

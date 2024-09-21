@@ -5,38 +5,45 @@ library(Matrix)
 
 # Read data ---------------------------------------------------------------------
 folder <- "/mnt/nfs_fineprint/tmp/forbio/"
-io_codes <- fread(file=paste0(folder,"io_codes.csv"))
-fd_codes <- fread(file=paste0(folder,"fd_codes.csv"))
+io_labels <- fread(file=paste0(folder,"io_codes.csv"))
+fd_labels <- fread(file=paste0(folder,"fd_codes.csv"))
 regions <- fread(file=paste0(folder,"regions.csv"))
 Y <- readRDS(paste0(folder,"Y.rds"))
-E <- readRDS(paste0(folder,"E.rds"))
+folder_rex <- "/mnt/nfs_fineprint/tmp/rex/"
+regions_rex <- read_csv(file=paste0(folder_rex,"rex3_regions.csv"))
+io_labels_rex <- read_csv(file=paste0(folder_rex,"rex3_io_labels.csv"), col_names = FALSE)
+names(io_labels_rex) <- c("area", "product")
 
 # settings
 country <- "Switzerland"
 iso <- regions$iso3c[regions$area==country]
-years <- 1997:2017
-# yr <- 2017
+years <- 2015:2017
 extensions <- c("roundwood", "secondary")
 ext <- extensions[1] # either track flows of roundwood or of secondary wood inputs
 
 # environmental extension
-e <- io_codes
+e <- io_labels
 e[, roundwood := 1]
 e[!com_code %in% c("c01","c02","c03"), roundwood := 0]
 e[, secondary := 1]
 e[!com_code %in% c("c12","c19"), secondary := 0]
 
 
+yr <- 2017
+
 # Run footprint calculations ----------------------------------------------------
 for(yr in years){
-  L <- readRDS(paste0("/mnt/nfs_fineprint/tmp/forbio/",yr,"_L.rds"))
-  Yi <- Y[[as.character(yr)]]
-  y <- rowSums(as.matrix(Yi)[, fd_codes$area==country])
-  FP <- t(t(as.vector(as.matrix(e[, ..ext]))*L) * y)
-  colnames(FP) <- rownames(FP) <- short_index <- paste0(io_codes$iso3c, "_", io_codes$item)
-  FP <- as(FP, "TsparseMatrix")
-  results <- data.table(origin = rownames(FP)[FP@i + 1], target = colnames(FP)[FP@j + 1], value = FP@x)
-  results[,`:=`(iso_origin = str_sub(origin, 1, 3),
+  
+  # FORBIO calculations ------------------
+  L_forbio <- readRDS(paste0(folder, "L_", yr,".rds"))
+  Y_forbio <- readRDS(paste0(folder, "Y_material_", yr,".rds"))
+  # y <- rowSums(as.matrix(Yi)[, fd_labels$area==country])
+  y_forbio <- Y_forbio[, colnames(Y_forbio)==regions$area_code[regions$area==country]]
+  FP1 <- t(t(as.vector(as.matrix(e[, ..ext]))*L_forbio) * y_forbio)
+  colnames(FP1) <- rownames(FP1) <- short_index <- paste0(io_labels$iso3c, "_", io_labels$item)
+  FP1 <- as(FP1, "TsparseMatrix")
+  results1 <- data.table(origin = rownames(FP1)[FP1@i + 1], target = colnames(FP1)[FP1@j + 1], value = FP1@x)
+  results1[,`:=`(iso_origin = str_sub(origin, 1, 3),
                 item_origin = str_sub(origin, 5, 100),
                 iso_final = str_sub(target, 1, 3),
                 item_final = str_sub(target, 5, 100),
@@ -45,11 +52,11 @@ for(yr in years){
                 value = value)]
   
   # add auxiliary info on origin and target commodities
-  results[,`:=`(continent_origin = io_codes$continent[match(results$iso_origin, io_codes$iso3c)],
-                continent_final = io_codes$continent[match(results$iso_final, io_codes$iso3c)])]
+  results1[,`:=`(continent_origin = io_labels$continent[match(results1$iso_origin, io_labels$iso3c)],
+                continent_final = io_labels$continent[match(results1$iso_final, io_labels$iso3c)])]
   
   # reorder columns
-  results <- results %>%
+  results1 <- results1 %>%
     mutate(value = round(value)) %>% 
     filter(value > 0) %>% 
     select(-origin, -target) %>% 
@@ -57,9 +64,54 @@ for(yr in years){
     relocate(continent_final, .before = iso_final) %>% 
     relocate(value, .after = item_final)
   
-  fwrite(results, paste0("output/",iso,"/",iso,"_",ext,"_",yr,".csv"))
+  fwrite(results1, paste0("output/",iso,"/",iso,"_",ext,"_",yr,"_intermediate.csv"))
+  
+  
+  
+  # FORBIO-REX calculations ------------------
+  L_b <- readRDS(paste0(folder, "forbio-rex/L_b_", yr, ".rds"))
+  Y_rex <- readRDS(paste0(folder_rex, "REX3_", yr, "/Y.rds"))
+  y_rex <- as.matrix(Y_rex)[, regions_rex$country==country]
+  FP2 <- t(t(as.vector(as.matrix(e[, ..ext]))*L_b) * y_rex)
+  colnames(FP2) <- paste0(io_labels_rex$area, "_", io_labels_rex$product)
+  rownames(FP2) <- paste0(io_labels$iso3c, "_", io_labels$item)
+  FP2 <- as(FP2, "TsparseMatrix")
+  results2 <- data.table(origin = rownames(FP2)[FP2@i + 1], target = colnames(FP2)[FP2@j + 1], value = FP2@x)
+  results2[, c("iso_origin", "item_origin") := tstrsplit(origin, "_", fixed=TRUE)]
+  results2[, c("country_final", "item_final") := tstrsplit(target, "_", fixed=TRUE)]
+  results2[,`:=`(consumer = country, year = yr, value = value,
+                 origin = NULL, target = NULL)]
+  
+  # add auxiliary info on origin and target commodities
+  results2[,`:=`(continent_origin = io_labels$continent[match(results2$iso_origin, io_labels$iso3c)],
+                country_origin = io_labels$area[match(results2$iso_origin, io_labels$iso3c)],
+                iso_final = regions_rex$iso3c[match(results2$country_final, regions_rex$country)])]
+  results2[,`:=`(continent_final = regions_rex$continent[match(results2$iso_final, regions_rex$iso3c)])]
+  
+  # reorder columns
+  results2 <- results2 %>%
+    mutate(value = round(value)) %>% 
+    filter(value > 0) %>% 
+    relocate(c(consumer, year, continent_origin), .before = iso_origin) %>% 
+    relocate(c(country_origin, continent_final, iso_final, country_final), .after = iso_origin) %>% 
+    relocate(value, .after = item_final)
+  
+  fwrite(results2, paste0("output/",iso,"/",iso,"_",ext,"_",yr,"_final.csv"))
+  
   cat(paste0("Calculations done for ", yr, "\n"))
 }
+
+
+
+
+
+# Results 2017
+data_intermed <- read_csv("output/CHE/CHE_roundwood_2017_intermediate.csv")
+data_final <- read_csv("output/CHE/CHE_roundwood_2017_final.csv")
+sum(data_final$value)
+sum(data_intermed$value)
+
+
 
 
 
