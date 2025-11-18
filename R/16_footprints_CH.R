@@ -5,31 +5,32 @@ library(Matrix)
 
 # Read data ---------------------------------------------------------------------
 folder <- "/mnt/nfs_fineprint/tmp/forbio/"
-io_labels <- fread(file=paste0(folder,"io_codes.csv"))
-fd_labels <- fread(file=paste0(folder,"fd_codes.csv"))
+io <- fread(file=paste0(folder,"io_labels.csv"))
+fd <- fread(file=paste0(folder,"fd_labels.csv"))
 regions <- fread(file=paste0(folder,"regions.csv"))
 Y <- readRDS(paste0(folder,"Y.rds"))
 folder_rex <- "/mnt/nfs_fineprint/tmp/rex/"
 regions_rex <- read_csv(file=paste0(folder_rex,"rex3_regions.csv"))
-io_labels_rex <- read_csv(file=paste0(folder_rex,"rex3_io_labels.csv"), col_names = FALSE)
-names(io_labels_rex) <- c("area", "product")
+io_rex <- read_csv(file=paste0(folder_rex,"rex3_io_labels.csv"), col_names = FALSE)
+names(io_rex) <- c("area", "product")
 
 # settings
 country <- "Switzerland"
 iso <- regions$iso3c[regions$area==country]
-years <- 2015:2017
+years <- 2015:2023
 extensions <- c("roundwood", "secondary")
 ext <- extensions[1] # either track flows of roundwood or of secondary wood inputs
 
 # environmental extension
-e <- io_labels
+e <- io
 e[, roundwood := 1]
 e[!com_code %in% c("c01","c02","c03"), roundwood := 0]
 e[, secondary := 1]
 e[!com_code %in% c("c12","c19"), secondary := 0]
 
 
-yr <- 2017
+yr <- 2020
+years <- 2020:2022
 
 # Run footprint calculations ----------------------------------------------------
 for(yr in years){
@@ -37,10 +38,10 @@ for(yr in years){
   # FORBIO calculations ------------------
   L_forbio <- readRDS(paste0(folder, "L_", yr,".rds"))
   Y_forbio <- readRDS(paste0(folder, "Y_material_", yr,".rds"))
-  # y <- rowSums(as.matrix(Yi)[, fd_labels$area==country])
+  # y <- rowSums(as.matrix(Yi)[, fd$area==country])
   y_forbio <- Y_forbio[, colnames(Y_forbio)==regions$area_code[regions$area==country]]
   FP1 <- t(t(as.vector(as.matrix(e[, ..ext]))*L_forbio) * y_forbio)
-  colnames(FP1) <- rownames(FP1) <- short_index <- paste0(io_labels$iso3c, "_", io_labels$item)
+  colnames(FP1) <- rownames(FP1) <- short_index <- paste0(io$iso3c, "_", io$item)
   FP1 <- as(FP1, "TsparseMatrix")
   results1 <- data.table(origin = rownames(FP1)[FP1@i + 1], target = colnames(FP1)[FP1@j + 1], value = FP1@x)
   results1[,`:=`(iso_origin = str_sub(origin, 1, 3),
@@ -52,8 +53,8 @@ for(yr in years){
                 value = value)]
   
   # add auxiliary info on origin and target commodities
-  results1[,`:=`(continent_origin = io_labels$continent[match(results1$iso_origin, io_labels$iso3c)],
-                continent_final = io_labels$continent[match(results1$iso_final, io_labels$iso3c)])]
+  results1[,`:=`(continent_origin = io$continent[match(results1$iso_origin, io$iso3c)],
+                continent_final = io$continent[match(results1$iso_final, io$iso3c)])]
   
   # reorder columns
   results1 <- results1 %>%
@@ -73,8 +74,8 @@ for(yr in years){
   Y_rex <- readRDS(paste0(folder_rex, "REX3_", yr, "/Y.rds"))
   y_rex <- as.matrix(Y_rex)[, regions_rex$country==country]
   FP2 <- t(t(as.vector(as.matrix(e[, ..ext]))*L_b) * y_rex)
-  colnames(FP2) <- paste0(io_labels_rex$area, "_", io_labels_rex$product)
-  rownames(FP2) <- paste0(io_labels$iso3c, "_", io_labels$item)
+  colnames(FP2) <- paste0(io_rex$area, "_", io_rex$product)
+  rownames(FP2) <- paste0(io$iso3c, "_", io$item)
   FP2 <- as(FP2, "TsparseMatrix")
   results2 <- data.table(origin = rownames(FP2)[FP2@i + 1], target = colnames(FP2)[FP2@j + 1], value = FP2@x)
   results2[, c("iso_origin", "item_origin") := tstrsplit(origin, "_", fixed=TRUE)]
@@ -83,8 +84,8 @@ for(yr in years){
                  origin = NULL, target = NULL)]
   
   # add auxiliary info on origin and target commodities
-  results2[,`:=`(continent_origin = io_labels$continent[match(results2$iso_origin, io_labels$iso3c)],
-                country_origin = io_labels$area[match(results2$iso_origin, io_labels$iso3c)],
+  results2[,`:=`(continent_origin = io$continent[match(results2$iso_origin, io$iso3c)],
+                country_origin = io$area[match(results2$iso_origin, io$iso3c)],
                 iso_final = regions_rex$iso3c[match(results2$country_final, regions_rex$country)])]
   results2[,`:=`(continent_final = regions_rex$continent[match(results2$iso_final, regions_rex$iso3c)])]
   
@@ -105,9 +106,10 @@ for(yr in years){
 
 
 
-# Results 2017
-data_intermed <- read_csv("output/CHE/CHE_roundwood_2017_intermediate.csv")
-data_final <- read_csv("output/CHE/CHE_roundwood_2017_final.csv")
+# Results 
+yr <- 2020
+data_intermed <- read_csv(paste0("output/CHE/CHE_roundwood_",yr,"_intermediate.csv"))
+data_final <- read_csv(paste0("output/CHE/CHE_roundwood_",yr,"_final.csv"))
 sum(data_final$value)
 sum(data_intermed$value)
 
@@ -116,9 +118,9 @@ sum(data_intermed$value)
 
 
 # Main results 2015-2017 ----------------------------------------------------
-data <- read_csv("output/CHE/CHE_roundwood_2017.csv")
+data <- read_csv("output/CHE/CHE_roundwood_2015.csv")
 data <- rbind(data, read_csv("output/CHE/CHE_roundwood_2016.csv"))
-data <- rbind(data, read_csv("output/CHE/CHE_roundwood_2015.csv"))
+data <- rbind(data, read_csv("output/CHE/CHE_roundwood_2017.csv"))
 
 # average for 2015-2017, aggregated by continents
 results <- data %>% 

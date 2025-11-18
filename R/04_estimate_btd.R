@@ -11,7 +11,7 @@ cat("\nEstimating BTD from FBS.\n")
 
 # Read file
 fbs <- readRDS("data/fbs.rds")
-years <- 1997:2017
+years <- 1995:2023
 
 # Cast import and export columns
 fbs_imp <- data.table::dcast(fbs[year %in% years, c("area_code", "year", "com_code", "imports")],

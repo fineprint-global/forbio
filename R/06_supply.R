@@ -5,11 +5,9 @@ source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
-items <- fread("inst/products.csv")
-items <- items[-c(10), ]
+items <- fread("inst/items.csv")[1:23]
 
-years <- 1997:2017
-fbs_years <- 1961:2019
+years <- 1995:2023
 
 # Supply ------------------------------------------------------------------
 
@@ -30,7 +28,7 @@ sup_fbs <- merge(
   by = c("com_code", "item"), all = TRUE, allow.cartesian = TRUE)
 
 # Create supply table template for p04-p07
-sup <- data.table(expand.grid(area_code = c(regions$area_code), year = fbs_years,
+sup <- data.table(expand.grid(area_code = c(regions$area_code), year = years,
                                   com_code = unique(sup_structure$com_code)))
 sup[, `:=`(area = regions$area[match(sup$area_code, regions$area_code)],
                item = items$item[match(sup$com_code, items$com_code)])]
@@ -49,7 +47,7 @@ sup_fbs_byprod <- merge(
 )
 sup <- rbind(sup_fbs[proc_code %nin% c("p04", "p05", "p06", "p07")], sup_fbs_byprod)
 
-rm(sup_byprod, sup_fbs, sup_fbs_byprod, fbs_years)
+rm(sup_byprod, sup_fbs, sup_fbs_byprod)
 
 
 cat("Step 2: Downscale double-counted black liquor production.\n")

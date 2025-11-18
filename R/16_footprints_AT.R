@@ -8,16 +8,16 @@ agg <- function(x) {
 
 
 # Read data ---------------------------------------------------------------------
-io_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/io_codes.csv")
-su_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/su_codes.csv")
-fd_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/fd_codes.csv")
+io <- fread(file="/mnt/nfs_fineprint/tmp/forbio/io_labels.csv")
+su <- fread(file="/mnt/nfs_fineprint/tmp/forbio/su_labels.csv")
+fd <- fread(file="/mnt/nfs_fineprint/tmp/forbio/fd_labels.csv")
 regions <- fread(file="/mnt/nfs_fineprint/tmp/forbio/regions.csv")
 Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
 X <- readRDS("/mnt/nfs_fineprint/tmp/forbio/X.rds")
-E <- readRDS("/mnt/nfs_fineprint/tmp/forbio/E.rds")
+# E <- readRDS("/mnt/nfs_fineprint/tmp/forbio/E.rds")
 # environmental extension
-e <- io_codes
+e <- io
 e[, roundwood := 1]
 e[!com_code %in% c("c01","c02","c03"), roundwood := 0]
 e[, secondary := 1]
@@ -34,8 +34,8 @@ extensions <- c("roundwood", "secondary")
 ext <- extensions[1]
 
 # define year
-years <- 2015:2017
-yr <- 2017
+years <- 2015:2023
+yr <- 2020
 
 
 
@@ -53,17 +53,17 @@ yr <- 2017
 # 
 # mr_use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 # mr_use <- mr_use[[as.character(yr)]]
-# at_use <- as.matrix(mr_use[, su_codes$iso3c==iso])
-# at_use_detailed <- cbind(io_codes, use = rowSums(at_use) + rowSums(Y[[as.character(yr)]][, fd_codes$area==area]))
+# at_use <- as.matrix(mr_use[, su$iso3c==iso])
+# at_use_detailed <- cbind(io, use = rowSums(at_use) + rowSums(Y[[as.character(yr)]][, fd$area==area]))
 # # fwrite(at_use_detailed, "output/AUT/use_per_origin.csv")
-# rownames(at_use) <- paste0(io_codes$com_code, "_", io_codes$item)
+# rownames(at_use) <- paste0(io$com_code, "_", io$item)
 # at_use <- t(agg(t(at_use)))
 # write.csv(at_use, "output/AUT/use.csv")
 # 
 # mr_sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
 # mr_sup <- mr_sup[[as.character(yr)]]
-# at_sup <- as.matrix(mr_sup[su_codes$iso3c==iso,])
-# colnames(at_sup) <- paste0(io_codes$com_code, "_", io_codes$item)
+# at_sup <- as.matrix(mr_sup[su$iso3c==iso,])
+# colnames(at_sup) <- paste0(io$com_code, "_", io$item)
 # at_sup <- agg(at_sup)
 # rownames(at_sup) <- colnames(at_use)
 # write.csv(at_sup, "output/AUT/supply.csv")
@@ -73,7 +73,7 @@ yr <- 2017
 
 # comparison of import data ---------------------------------------------------------------------
 btd_final <- readRDS("data/btd_final.rds")
-btd_final[, `:=`(item = io_codes[1:23, item][match(btd_final$com_code, io_codes[1:23, com_code])],
+btd_final[, `:=`(item = io[1:23, item][match(btd_final$com_code, io[1:23, com_code])],
                  from = regions$area[match(btd_final$from_code, regions$area_code)],
                  to = regions$area[match(btd_final$to_code, regions$area_code)])]
 btd <- readRDS("data/btd.rds")
@@ -83,9 +83,9 @@ results <- data.table()
 for(yr in years){
   at_btd <- btd[year==yr & to==area & round(value) != 0]
   at_btd_final <- btd_final[year==yr & from!=area & to==area & round(value) != 0]
-  at_use <- as.matrix(mr_use[[as.character(yr)]][, su_codes$iso3c==iso])
-  at_y <- Y[[as.character(yr)]][, fd_codes$area==area]
-  at_use <- cbind(io_codes, use = rowSums(at_use) + rowSums(at_y))
+  at_use <- as.matrix(mr_use[[as.character(yr)]][, su$iso3c==iso])
+  at_y <- Y[[as.character(yr)]][, fd$area==area]
+  at_use <- cbind(io, use = rowSums(at_use) + rowSums(at_y))
   
   results <- rbindlist(list(results, 
                             at_btd[,.(from_code,from,com_code,item,year,source="FAO_btd",value=round(value))],
@@ -115,19 +115,19 @@ for(yr in years){
   at_btd <- btd[year==yr & from==area & round(value) != 0]
   at_btd_final <- btd_final[year==yr & from==area & to!=area & round(value) != 0]
   
-  at_exp <- as.matrix(mr_use[[as.character(yr)]][io_codes$iso3c==iso, su_codes$iso3c!=iso])
-  rownames(at_exp) <- io_codes$com_code[io_codes$iso3c==iso]
-  colnames(at_exp) <- su_codes$iso3c[su_codes$iso3c!=iso]
+  at_exp <- as.matrix(mr_use[[as.character(yr)]][io$iso3c==iso, su$iso3c!=iso])
+  rownames(at_exp) <- io$com_code[io$iso3c==iso]
+  colnames(at_exp) <- su$iso3c[su$iso3c!=iso]
   at_exp <- agg(t(agg(at_exp)))
   at_exp <- data.table(iso3c = rownames(at_exp), at_exp)
   at_exp <- gather(at_exp, com_code, value, -iso3c)
-  at_y <- Y[[as.character(yr)]][io_codes$iso3c==iso, fd_codes$area!=area]
-  rownames(at_y) <- io_codes$com_code[io_codes$iso3c==iso]
-  colnames(at_y) <- fd_codes$iso3c[fd_codes$iso3c!=iso]
+  at_y <- Y[[as.character(yr)]][io$iso3c==iso, fd$area!=area]
+  rownames(at_y) <- io$com_code[io$iso3c==iso]
+  colnames(at_y) <- fd$iso3c[fd$iso3c!=iso]
   at_y <- agg(t(agg(at_y)))
   at_y <- data.table(iso3c = rownames(at_y), at_y)
   at_y <- gather(at_y, com_code, value, -iso3c)
-  at_exp <- merge(io_codes, at_exp, all = TRUE)
+  at_exp <- merge(io, at_exp, all = TRUE)
   at_exp <- merge(at_exp, at_y, all = TRUE)
   at_exp[, `:=`(value.x = ifelse(is.na(value.x), 0, value.x),
                 value.y = ifelse(is.na(value.y), 0, value.y))]
@@ -156,7 +156,7 @@ fwrite(results, paste0("output/",iso,"/exports.csv"))
 # define RM function --------------------------------------------------------------
 RM <- function(L_inverse=L, extension, data_vector, indicator) {
   FP <- t(t(extension*L_inverse) * data_vector)
-  colnames(FP) <- rownames(FP) <- short_index <- paste0(io_codes$iso3c, "_", io_codes$item)
+  colnames(FP) <- rownames(FP) <- short_index <- paste0(io$iso3c, "_", io$item)
   FP <- as(FP, "TsparseMatrix")
   results <- data.table(origin = rownames(FP)[FP@i + 1], target = colnames(FP)[FP@j + 1], value = FP@x)
   results[,`:=`(iso_origin = str_sub(origin, 1, 3),
@@ -170,8 +170,8 @@ RM <- function(L_inverse=L, extension, data_vector, indicator) {
                 value = value)]
   
   # add auxiliary info on origin and target commodities
-  results[,`:=`(continent_origin = io_codes$continent[match(results$iso_origin, io_codes$iso3c)],
-                continent_final = io_codes$continent[match(results$iso_final, io_codes$iso3c)])]
+  results[,`:=`(continent_origin = io$continent[match(results$iso_origin, io$iso3c)],
+                continent_final = io$continent[match(results$iso_final, io$iso3c)])]
   
   # reorder columns
   results <- results %>%
@@ -191,21 +191,21 @@ exports <- data.table()
 
 for(yr in years){
   
-  L <- readRDS(paste0("/mnt/nfs_fineprint/tmp/forbio/",yr,"_L.rds"))
+  L <- readRDS(paste0("/mnt/nfs_fineprint/tmp/forbio/L_",yr,".rds"))
   Xi <- X[, as.character(yr)]
   Yi <- Y[[as.character(yr)]]
   Zi <- Z[[as.character(yr)]]
   
   # calculate RMX/RMM --------------------------------------------------------------
   exports <- cbind(Zi, Yi)
-  exports[io_codes$area!=area,] <- 0
-  exports <- rowSums(exports[, c(io_codes$area!=area, fd_codes$area!=area)])
+  exports[io$area!=area,] <- 0
+  exports <- rowSums(exports[, c(io$area!=area, fd$area!=area)])
   imports <- cbind(Zi, Yi)
-  imports[io_codes$area==area,] <- 0
-  imports <- rowSums(imports[, c(io_codes$area==area, fd_codes$area==area)])
+  imports[io$area==area,] <- 0
+  imports <- rowSums(imports[, c(io$area==area, fd$area==area)])
   
-  final_demand <- rowSums(Yi[, fd_codes$area==area])
-  # input <- rowSums(Zi[,io_codes$area==area]) + rowSums(Yi[, fd_codes$area==area])
+  final_demand <- rowSums(Yi[, fd$area==area])
+  # input <- rowSums(Zi[,io$area==area]) + rowSums(Yi[, fd$area==area])
   
   for(ext in extensions){
     RMX <- RM(extension = as.vector(as.matrix(e[, ..ext])), data_vector = exports, indicator = "RMX")
@@ -229,3 +229,106 @@ setDT(results)
 results[, c("2015", "2016", "2017") := lapply(.SD, function(x) replace(x, is.na(x), 0)), .SDcols = c("2015", "2016", "2017")]
 results[, value := rowMeans(.SD), .SDcols = c("2015", "2016", "2017")]
 fwrite(results, paste0("output/",iso,"/results.csv"))
+
+
+
+
+# plot the results ------------------------
+library(networkD3)
+area <- "Austria"
+yr <- 2017
+
+L <- readRDS(paste0("/mnt/nfs_fineprint/tmp/forbio/L_",yr,".rds"))
+Xi <- X[, as.character(yr)]
+Yi <- Y[[as.character(yr)]]
+Zi <- Z[[as.character(yr)]]
+
+final_demand <- rowSums(Yi[, fd$area==area])
+results <- data.table()
+
+for(ext in extensions){
+  RMC <- RM(extension = as.vector(as.matrix(e[, ..ext])), data_vector = final_demand, indicator = "RMC")
+  results <- rbindlist(list(results,RMC))
+}
+
+results[iso_origin==iso, continent_origin := country]
+results[iso_final==iso, continent_final := country]
+
+
+# Create the Links data frame
+links1 <- results[, .(value = sum(value)), by = .(item_origin, continent_origin)]
+links2 <- results[, .(value = sum(value)), by = .(continent_origin, continent_final)]
+links3 <- results[, .(value = sum(value)), by = .(continent_final, item_final)]
+links4 <- results[, .(value = sum(value)), by = .(item_final)]
+links4[, consumer := area]
+
+links1[, item_origin := paste0(item_origin, " ")]
+links1[, continent_origin := paste0(continent_origin, " ")]
+links2[, continent_origin := paste0(continent_origin, " ")]
+links4[, consumer := paste0(consumer, "  ")]
+# links2[, continent_final := paste0(continent_final, "")]
+# links3[, continent_final := paste0(continent_final, "")]
+# links3[, item_final := paste0(item_final, "")]
+
+# Combine all unique node names
+all_nodes <- unique(c(links1$item_origin, links1$continent_origin, 
+                      links2$continent_origin, links2$continent_final,
+                      links3$continent_final, links3$item_final,
+                      links4$item_final, links4$consumer))
+nodes <- data.frame(name = all_nodes)
+
+# Create the Links data frame
+links <- links1[, .(source = match(item_origin, all_nodes) - 1,
+                    target = match(continent_origin, all_nodes) - 1,
+                    value = value)]
+links <- rbind(links, links2[, .(source = match(continent_origin, all_nodes) - 1,
+                                 target = match(continent_final, all_nodes) - 1,
+                                 value = value)])
+links <- rbind(links, links3[, .(source = match(continent_final, all_nodes) - 1,
+                                 target = match(item_final, all_nodes) - 1,
+                                 value = value)])
+links <- rbind(links, links4[, .(source = match(item_final, all_nodes) - 1,
+                                 target = match(consumer, all_nodes) - 1,
+                                 value = value)])
+
+# Define colors
+unique_nodes <- length(unique(trimws(nodes$name)))
+# colors <- viridis::viridis(unique_nodes)
+# colors <- RColorBrewer::brewer.pal(unique_nodes, "Set3")
+# colors <- colorRampPalette(c("darkorange","darkviolet","orangered","gold","limegreen","olivedrab","yellowgreen","magenta","mediumslateblue","blue","deepskyblue","slategray","turquoise","khaki","royalblue","firebrick","sandybrown","orchid","violet","black","yellow","deeppink","dodgerblue","whitesmoke","darkgreen","darkblue","purple","brown","peru","gray","rosybrown","thistle"))(unique_nodes)
+colors <- c("darkorange","gold","darkviolet","mediumslateblue","limegreen","orangered","slategray","magenta","yellowgreen","blue","olivedrab","deepskyblue","turquoise","khaki","royalblue","firebrick","sandybrown","orchid","violet","yellow","whitesmoke","black","deeppink","dodgerblue","darkgreen","darkblue","purple","brown","peru","gray","rosybrown","thistle")[1:unique_nodes]
+
+node_colors <- setNames(colors, unique(trimws(nodes$name)))
+nodes$color <- node_colors[trimws(nodes$name)]
+# Ensure links have the same colors
+links$color <- node_colors[trimws(nodes$name)[links$source + 1]] # +1 because R is 1-indexed
+
+# Create the Sankey diagram with node colors
+sankey <- sankeyNetwork(Links = links, Nodes = nodes,
+                        Source = "source", Target = "target",
+                        Value = "value", NodeID = "name",
+                        fontSize = 34, nodeWidth = 100, fontFamily = "Calibri",
+                        LinkGroup = "color", NodeGroup = "color", iterations = 0, 
+                        colourScale = JS(sprintf("d3.scaleOrdinal().domain(%s).range(%s)",
+                                                 jsonlite::toJSON(unique(gsub(" ", "", nodes$name))),
+                                                 jsonlite::toJSON(colors))))
+
+htmlwidgets::onRender(
+  sankey,
+  '
+  function(el, x) {
+    d3.selectAll(".node text").attr("text-anchor", "begin").attr("x", 20);
+  }
+  '
+)
+
+# javascript_string <- 
+#   'function(el, x){
+#     d3.select(el).selectAll(".node text")
+#       .text(d => d.name + " (" + d.value + " Mm3" + ")");
+#   }'
+# 
+# htmlwidgets::onRender(x = p, jsCode = javascript_string)
+
+
+

@@ -5,8 +5,7 @@ source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
-products <- fread("inst/products.csv")
-products <- products[-c(10), ]
+products <- fread("inst/items_fao.csv")
 
 
 # MB SUP ---------------------------------------------------------------------------------------------------
@@ -217,12 +216,21 @@ cat("\nStep 1: Build weighted averages for c08 fibreboard.\n")
 # derive fibreboard shares based on production data 
 prod <- readRDS("input/fore_prod_tidy.rds")
 subproducts <- fread("inst/subproducts.csv")
-shares <- prod[item_code %in% c(products[com_code=="c08", item_code], 
+shares <- prod[item_code %in% c(products[com_code=="c08", fao_code], 
   subproducts[com_code=="c08", item_code])] %>% 
-  filter(year > 1996) %>% 
+  mutate(item = fifelse(item == "Medium/high density fibreboard (MDF/HDF)", "MDF/HDF", item)) %>% 
+  # filter(year > 1996) %>% 
   select(area_code, area, item, year, production) %>% 
   spread(item, production) %>% 
-  as.data.table()
+  setDT()
+# calculate global totals for RoW
+row_shares <- shares %>% group_by(year) %>% 
+  summarise(Fibreboard = sum(Fibreboard, na.rm = TRUE), 
+            Hardboard = sum(Hardboard, na.rm = TRUE),
+            `MDF/HDF` = sum(`MDF/HDF`, na.rm = TRUE),
+            `Other fibreboard`= sum(`Other fibreboard`, na.rm = TRUE)) %>% 
+  mutate(area_code = 999, area = "RoW")
+shares <- rbind(shares, row_shares)
 shares[, `:=`(Hardboard = Hardboard / Fibreboard,
   `MDF/HDF` = `MDF/HDF` / Fibreboard,
   `Other fibreboard` = `Other fibreboard` / Fibreboard,
@@ -301,14 +309,22 @@ rm(shares, cf_1, cf_2, cf_3, cf_average, rowsums_means)
 
 cat("\nStep 2: Build average CF for c11b mechanical and semi-chemical wood pulp.\n")
 # derive mech. and semi-chem. pulp shares based on production data 
-shares <- prod[item_code %in% c(products[com_code=="c11b", item_code], 
+shares <- prod[item_code %in% c(products[com_code=="c11b", fao_code], 
   subproducts[com_code=="c11b", item_code])] %>% 
-  filter(year > 1996) %>% 
+  # filter(year > 1996) %>% 
   select(area_code, area, item, year, production) %>% 
   distinct() %>% 
   spread(item, production) %>% 
-  rename(mech = `Mechanical wood pulp`, semi = `Semi-chemical wood pulp`, total = `Mechanical and semi-chemical wood pulp`) %>% 
+  rename(mech = `Mechanical wood pulp (1961-2016)`, semi = `Semi-chemical wood pulp (1961-2016)`, total = `Mechanical and semi-chemical wood pulp`) %>% 
   as.data.table()
+# calculate global totals for RoW
+row_shares <- shares %>% group_by(year) %>%
+  summarise(mech = sum(mech, na.rm = TRUE),
+            semi = sum(semi, na.rm = TRUE),
+            total = sum(total, na.rm = TRUE)) %>%
+  mutate(area_code = 999, area = "RoW")
+shares <- rbind(shares, row_shares)
+# calculate shares
 shares[, `:=`(mech = mech / (mech + semi), semi = semi / (mech + semi),
   com_code = "c11b", item = "Mechanical and semi-chemical wood pulp")]
 
@@ -332,10 +348,12 @@ cf_average <- merge(cf_average,
   by = c("area_code", "area", "com_code", "item"), all = TRUE)
 cf_average <- cf_average %>% complete(year = min(cf_average$year, na.rm = T):max(cf_average$year, na.rm = T), 
   nesting(area_code, area, com_code, item, unit, cf_type), fill = list(cf = 0)) %>% as.data.table
+cf_average[, `:=`(unit = "m3sw/tonne", cf_type = "cf_use")]
+cf_average <- cf_average[!is.na(year)]
 
-cf_1 <- cf_use_prep[subcom_code == "c11b_1"]
+cf_1 <- cf_raw[subcom_code == "c11b_1"]
 cf_1 <- cf_1 %>% rename(cf_1 = cf)
-cf_2 <- cf_use_prep[subcom_code == "c11b_2"]
+cf_2 <- cf_raw[subcom_code == "c11b_2"]
 cf_2 <- cf_2 %>% rename(cf_2 = cf)
 
 cf_average <- merge(cf_average,
@@ -355,23 +373,16 @@ cf_average[area == "Botswana", continent := "AFR"]
 cf_average[area == "Martinique", continent := "LAM"]
 cf_average[area == "China, Taiwan Province of", continent := "ASI"]
 cf_average[, `:=`(cf1_mean = mean(cf_1, na.rm = T), cf2_mean = mean(cf_2, na.rm = T)), by = c("continent", "year")]
+cf_average[, `:=`(cf1_mean_glo = mean(cf_1, na.rm = T), cf2_mean_glo = mean(cf_2, na.rm = T)), by = "year"]
 cf_average[is.na(cf_1), cf_1 := cf1_mean]
 cf_average[is.na(cf_2), cf_2 := cf2_mean]
-
-# apply continental average of whole time series where no country value and no continental average for that year available
-cf_average[, `:=`(cf1_mean = mean(cf_1, na.rm = T), cf2_mean = mean(cf_2, na.rm = T)), by = c("continent")]
-cf_average[is.na(cf_1), cf_1 := cf1_mean]
-cf_average[is.na(cf_2), cf_2 := cf2_mean]
-
-# apply global average of whole time series where no more detail available
-cf_average[, `:=`(cf1_mean = mean(cf_1, na.rm = T), cf2_mean = mean(cf_2, na.rm = T)), by = c("year")]
-cf_average[is.na(cf_1), cf_1 := cf1_mean]
-cf_average[is.na(cf_2), cf_2 := cf2_mean]
+cf_average[is.na(cf_1), cf_1 := cf1_mean_glo]
+cf_average[is.na(cf_2), cf_2 := cf2_mean_glo]
 
 # Calculate weighted averages
 cf_average[, `:=`(cf = (mech * cf_1 + semi * cf_2), 
   literature = "Weighted average based on FAO, ITTO and United Nations (2020) and FAOSTAT (2022)")]
-cf_average <- cf_average[, .(area_code, area, com_code, item, unit, cf, cf_type, year, literature,
+cf_average <- cf_average[!is.na(cf), .(area_code, area, com_code, item, unit, cf, cf_type, year, literature,
   description = NA, subcom_code = NA, subitem = NA, source = NA, source_code = NA)]
 
 # Update cf_use_prep
@@ -383,7 +394,6 @@ rm(shares, cf_1, cf_2, cf_average)
 cat("\nStep 3: Tidy the rest of cf_use_prep table.\n")
 
 # Exclude CF of items that will not be used (c14) or that have already been tidied (c08, c11b)
-cf_use_prep <- cf_use_prep[!com_code == "c14"]
 cf_use_NA <- cf_use_prep[com_code %nin% c("c08", "c11b", "c14")]
 
 # Apply continental average CF where no country-specific value available
@@ -448,12 +458,12 @@ pulp <- fread("inst/pulp_feedstock_raw.csv")
 # Apply EUR continental average to EUR countries
 pulp[, `:=`(continent = regions$continent[match(pulp$area_code, regions$area_code)])]
 pulp[, `:=`(roundwood = if_else(!is.na(roundwood), roundwood, 
-  roundwood[match(paste(pulp$continent, pulp$proc_code), paste(pulp$area, pulp$proc_code))]),
-  chips = if_else(!is.na(chips), chips, 
-  chips[match(paste(pulp$continent, pulp$proc_code), paste(pulp$area, pulp$proc_code))]))]
+                                roundwood[match(paste(pulp$continent, pulp$proc_code), paste(pulp$area, pulp$proc_code))]),
+            chips = if_else(!is.na(chips), chips, 
+                            chips[match(paste(pulp$continent, pulp$proc_code), paste(pulp$area, pulp$proc_code))]))]
 # Use global average for the others
 pulp[, `:=`(roundwood = if_else(!is.na(roundwood), roundwood, mean(roundwood, na.rm = T)),
-  chips = if_else(!is.na(chips), chips, mean(chips, na.rm = T))), by = "process"]
+            chips = if_else(!is.na(chips), chips, mean(chips, na.rm = T))), by = "process"]
 
 # Write file
 fwrite(pulp, "inst/pulp_feedstock_tidy.csv")

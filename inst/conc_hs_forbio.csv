@@ -1,0 +1,126 @@
+code,com_code,item,wood_content,version,start,end
+440110,c03,Wood fuel,100,hs92,1992,2050
+440121,c17,Wood chips and particles,100,hs92,1992,2050
+440122,c17,Wood chips and particles,100,hs92,1992,2050
+440130,c18,Wood residues,100,hs92,1992,2011
+440131,c15,Wood pellets and other agglomerates,100,hs12,2012,2050
+440139,c18,Wood residues,100,hs12,2012,2050
+440200,c16,Wood charcoal,100,hs92,1992,2050
+440310,c01,"Industrial roundwood, coniferous",100,hs92,1992,2050
+440311,c01,"Industrial roundwood, coniferous",100,hs17,2017,2050
+440312,c02,"Industrial roundwood, non-coniferous",100,hs17,2017,2050
+440320,c01,"Industrial roundwood, coniferous",100,hs92,1992,2050
+440331,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440332,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440333,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440334,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440335,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440391,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440392,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440399,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440410,c01,"Industrial roundwood, coniferous",100,hs92,1992,2050
+440420,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
+440500,c21,Wood products nes,100,hs92,1992,2050
+440610,c04,"Sawnwood, coniferous",100,hs92,1992,2050
+440611,c04,"Sawnwood, coniferous",100,hs17,2017,2050
+440612,c05,"Sawnwood, non-coniferous all",100,hs17,2017,2050
+440690,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440691,c04,"Sawnwood, coniferous",100,hs17,2017,2050
+440692,c05,"Sawnwood, non-coniferous all",100,hs17,2017,2050
+440710,c04,"Sawnwood, coniferous",100,hs92,1992,2050
+440721,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440722,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440723,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440791,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440792,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440799,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440810,c06,Veneer sheets,100,hs92,1992,2050
+440820,c06,Veneer sheets,100,hs92,1992,2050
+440890,c06,Veneer sheets,100,hs92,1992,2050
+440910,c04,"Sawnwood, coniferous",100,hs92,1992,2050
+440920,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+441010,c09,Particle board,100,hs92,1992,2001
+441011,c09,Particle board,100,hs07,2007,2050
+441012,c10,OSB,100,hs07,2007,2050
+441019,c09,Particle board,100,hs07,2007,2050
+441021,c10,OSB,100,hs02,2002,2006
+441029,c10,OSB,100,hs02,2002,2006
+441031,c09,Particle board,100,hs02,2002,2006
+441032,c09,Particle board,100,hs02,2002,2006
+441033,c09,Particle board,100,hs02,2002,2006
+441039,c09,Particle board,100,hs02,2002,2006
+441090,c09,Particle board,100,hs92,1992,2050
+441111,c08,Fibreboard,100,hs92,1992,2050
+441119,c08,Fibreboard,100,hs92,1992,2050
+441121,c08,Fibreboard,100,hs92,1992,2050
+441129,c08,Fibreboard,100,hs92,1992,2050
+441131,c08,Fibreboard,100,hs92,1992,2050
+441139,c08,Fibreboard,100,hs92,1992,2050
+441191,c08,Fibreboard,100,hs92,1992,2050
+441199,c08,Fibreboard,100,hs92,1992,2050
+441211,c07,Plywood,100,hs92,1992,2050
+441212,c07,Plywood,100,hs92,1992,2050
+441219,c07,Plywood,100,hs92,1992,2050
+441221,c07,Plywood,100,hs92,1992,2050
+441229,c07,Plywood,100,hs92,1992,2050
+441299,c07,Plywood,100,hs92,1992,2050
+441300,c24,Wood products nes,100,hs92,1992,2050
+441400,c24,Wood products nes,100,hs92,1992,2050
+441510,c24,Wood products nes,100,hs92,1992,2050
+441520,c24,Wood products nes,100,hs92,1992,2050
+441600,c24,Wood products nes,100,hs92,1992,2050
+441700,c24,Wood products nes,100,hs92,1992,2050
+441810,c24,Wood products nes,100,hs92,1992,2050
+441820,c24,Wood products nes,100,hs92,1992,2050
+441830,c24,Wood products nes,100,hs92,1992,2050
+441840,c24,Wood products nes,100,hs92,1992,2050
+441850,c24,Wood products nes,100,hs92,1992,2050
+441881,c24,Wood products nes,100,hs22,2022,2050
+441882,c24,Wood products nes,100,hs22,2022,2050
+441890,c24,Wood products nes,100,hs92,1992,2050
+441900,c24,Wood products nes,100,hs92,1992,2050
+442010,c24,Wood products nes,100,hs92,1992,2050
+442090,c24,Wood products nes,100,hs92,1992,2050
+442110,c24,Wood products nes,90,hs92,1992,2050
+442190,c24,Wood products nes,100,hs92,1992,2050
+470100,c11b,Mechanical and semi-chemical wood pulp,100,hs92,1992,2050
+470200,c11d,Dissolving wood pulp,100,hs92,1992,2050
+470311,c11a,Chemical wood pulp,100,hs92,1992,2050
+470319,c11a,Chemical wood pulp,100,hs92,1992,2050
+470321,c11a,Chemical wood pulp,100,hs92,1992,2050
+470329,c11a,Chemical wood pulp,100,hs92,1992,2050
+470411,c11a,Chemical wood pulp,100,hs92,1992,2050
+470419,c11a,Chemical wood pulp,100,hs92,1992,2050
+470421,c11a,Chemical wood pulp,100,hs92,1992,2050
+470429,c11a,Chemical wood pulp,100,hs92,1992,2050
+470500,c11b,Mechanical and semi-chemical wood pulp,100,hs92,1992,2050
+470610,c11c,Pulp from fibres other than wood,100,hs92,1992,2050
+470620,c13,Recovered fibre pulp,100,hs96,1996,2050
+470630,c11c,Pulp from fibres other than wood,100,hs07,2007,2050
+470691,c11c,Pulp from fibres other than wood,100,hs92,1992,2050
+470692,c11c,Pulp from fibres other than wood,100,hs92,1992,2050
+470693,c11c,Pulp from fibres other than wood,100,hs92,1992,2050
+470710,c12,Recovered paper,100,hs92,1992,2050
+470720,c12,Recovered paper,100,hs92,1992,2050
+470730,c12,Recovered paper,100,hs92,1992,2050
+470790,c12,Recovered paper,100,hs92,1992,2050
+48,c14,Paper and paperboard,100,hs92,1992,2050
+940130,c22,Furniture,4.2,hs92,1992,2021
+940131,c22,Furniture,70,hs22,2022,2050
+940140,c22,Furniture,43.8,hs92,1992,2021
+940141,c22,Furniture,60,hs22,2022,2050
+940150,c22,Furniture,100,hs92,1992,2050
+940161,c22,Furniture,50,hs92,1992,2050
+940169,c22,Furniture,90,hs92,1992,2050
+940180,c22,Furniture,50,hs92,1992,2050
+940190,c22,Furniture,5,hs92,1992,2021
+940191,c22,Furniture,100,hs22,2022,2050
+940330,c22,Furniture,90,hs92,1992,2050
+940340,c22,Furniture,90,hs92,1992,2050
+940350,c22,Furniture,90,hs92,1992,2050
+940360,c22,Furniture,90,hs92,1992,2050
+940380,c22,Furniture,90,hs92,1992,2050
+940390,c22,Furniture,53,hs92,1992,2021
+940391,c22,Furniture,100,hs22,2022,2050
+940600,c23,Prefabricated buildings,25,hs92,1992,2017
+940610,c23,Prefabricated buildings,100,hs17,2017,2050

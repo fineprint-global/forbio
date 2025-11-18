@@ -17,24 +17,24 @@ c08;Fibreboard;c08_3;Fibreboard, other;1650;m3
 c09;Particle board ;NA;NA;NA;NA
 c10;OSB;NA;NA;NA;NA
 c11a;Chemical wood pulp;NA;NA;NA;NA
-c11b;Mechanical and semi-chemical wood pulp;c11b_1;Mechanical wood pulp;1654;tonnes
-c11b;Mechanical and semi-chemical wood pulp;c11b_2;Semi-chemical wood pulp;1655;tonnes
+c11b;Mechanical and semi-chemical wood pulp;c11b_1;Mechanical wood pulp;1654;t
+c11b;Mechanical and semi-chemical wood pulp;c11b_2;Semi-chemical wood pulp;1655;t
 c11c;Pulp from fibres other than wood;NA;NA;NA;NA
 c11d;Dissolving wood pulp;NA;NA;NA;NA
 c12;Recovered paper;NA;NA;NA;NA
 c13;Recovered fibre pulp;NA;NA;NA;NA
-c14;Paper and paperboard;c14_1;Newsprints;1671;tonnes
-c14;Paper and paperboard;c14_2;Printing writing papers;1674;tonnes
-c14;Paper and paperboard;c14_2a;Printing writing papers, uncoated mechanical;1612;tonnes
-c14;Paper and paperboard;c14_2b;Printing writing papers, coated paper;1616;tonnes
-c14;Paper and paperboard;c14_3;Other paper and paperboard;1675;tonnes
-c14;Paper and paperboard;c14_3a;Other paper and paperboard, sanitary and household paper;1676;tonnes
-c14;Paper and paperboard;c14_3b;Other paper and paperboard, packaging materials;1681;tonnes
-c14;Paper and paperboard;c14_3c;Other paper and paperboard, case materials;1617;tonnes
-c14;Paper and paperboard;c14_3d;Other paper and paperboard, cartonboard;1618;tonnes
-c14;Paper and paperboard;c14_3e;Other paper and paperboard, wrapping papers;1621;tonnes
-c14;Paper and paperboard;c14_3f;Other paper and paperboard, other papers mainly for packaging;1622;tonnes
-c14;Paper and paperboard;c14_3g;Other paper and paperboard, nes;1683;tonnes
+c14;Paper and paperboard;c14_1;Newsprints;1671;t
+c14;Paper and paperboard;c14_2;Printing writing papers;1674;t
+c14;Paper and paperboard;c14_2a;Printing writing papers, uncoated mechanical;1612;t
+c14;Paper and paperboard;c14_2b;Printing writing papers, coated paper;1616;t
+c14;Paper and paperboard;c14_3;Other paper and paperboard;1675;t
+c14;Paper and paperboard;c14_3a;Other paper and paperboard, sanitary and household paper;1676;t
+c14;Paper and paperboard;c14_3b;Other paper and paperboard, packaging materials;1681;t
+c14;Paper and paperboard;c14_3c;Other paper and paperboard, case materials;1617;t
+c14;Paper and paperboard;c14_3d;Other paper and paperboard, cartonboard;1618;t
+c14;Paper and paperboard;c14_3e;Other paper and paperboard, wrapping papers;1621;t
+c14;Paper and paperboard;c14_3f;Other paper and paperboard, other papers mainly for packaging;1622;t
+c14;Paper and paperboard;c14_3g;Other paper and paperboard, nes;1683;t
 c15;Wood pellets and other agglomerates;NA;NA;NA;NA
 c16;Wood charcoal;NA;NA;NA;NA
 c17;Wood chips and particles;NA;NA;NA;NA
@@ -42,3 +42,7 @@ c18;Wood residues;c18_1;Sawdust;NA;NA
 c18;Wood residues;c18_2;Shavings;NA;NA
 c19;Post-consumer wood;NA;NA;NA;NA
 c20;Black liquor;NA;NA;NA;NA
+c21;Laminated timber;NA;NA;NA;NA
+c22;Furniture;NA;NA;NA;NA
+c23;Prefabricated buildings;NA;NA;NA;NA
+c24;Wood products nes;NA;NA;NA;NA

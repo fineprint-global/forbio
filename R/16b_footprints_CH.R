@@ -5,8 +5,8 @@ library(Matrix)
 
 # Read data ---------------------------------------------------------------------
 folder_forbio <- "/mnt/nfs_fineprint/tmp/forbio/"
-io_labels <- fread(file=paste0(folder_forbio,"io_codes.csv"))
-fd_labels <- fread(file=paste0(folder_forbio,"fd_codes.csv"))
+io_labels <- fread(file=paste0(folder_forbio,"io_labels.csv"))
+fd_labels <- fread(file=paste0(folder_forbio,"fd_labels.csv"))
 regions <- fread(file=paste0(folder_forbio,"regions.csv"))
 folder_rex <- "/mnt/nfs_fineprint/tmp/rex/"
 regions_rex <- read_csv(file=paste0(folder_rex,"rex3_regions.csv"))
@@ -39,7 +39,7 @@ wood_data <- data.table(
 
 
 # set year
-yr <- 2017
+yr <- 2020
 
 # Load IO data ------------------
 L_forbio <- readRDS(paste0(folder_forbio,"/L_", yr, ".rds"))

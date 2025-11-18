@@ -1,6 +1,10 @@
 
 library(Matrix)
+library(parallel)
+library(data.table)
 library(tidyverse)
+
+agg <- function(x) { as.matrix(x) %*% sapply(unique(colnames(x)),"==",colnames(x)) }
 
 
 # MRIO Table -------------------------------
@@ -9,16 +13,23 @@ mr_sup <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_sup_c.rds")
 mr_use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
 
-# Carbon allocation
-trans <- lapply(mr_sup, function(x) {
-  out <- as.matrix(x / rowSums(x))
-  out[!is.finite(out)] <- 0 # See Issue #75
-  return(as(out, "Matrix"))
-})
 
-Z <- mapply(function(x, y) {
-  x %*% y
-}, x = mr_use, y = trans)
+# --- Step 1: Normalize supply (industry shares of products) ---
+trans <- mclapply(mr_sup, function(x) {
+  rs <- rowSums(x)                # row sums (industry outputs)
+  rs[rs == 0] <- 1                # avoid division by zero
+  out <- x
+  out@x <- out@x / rs[out@i + 1]
+  out
+}, mc.cores = detectCores() - 2)
+
+# --- Step 2: Compute symmetric product × product tables ---
+Z <- mcmapply(function(use, trans) {
+  out <- use %*% trans
+  out[!is.finite(out)] <- 0  # just in case
+  out
+}, mr_use, trans, SIMPLIFY = FALSE, mc.cores = detectCores() - 2)
+
 
 Z <- lapply(Z, round)
 

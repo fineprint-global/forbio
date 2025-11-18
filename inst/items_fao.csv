@@ -1,0 +1,30 @@
+com_code,item,fao_code,fao_item,unit
+c01,"Industrial roundwood, coniferous",1866,"Industrial roundwood, coniferous",m3
+c02,"Industrial roundwood, non-coniferous",1867,"Industrial roundwood, non-coniferous",m3
+c03,Wood fuel,1864,Wood fuel,m3
+c04,"Sawnwood, coniferous",1632,"Sawnwood, coniferous",m3
+c05,"Sawnwood, non-coniferous",1633,"Sawnwood, non-coniferous",m3
+c06,Veneer sheets,1634,Veneer sheets,m3
+c07,Plywood,1640,Plywood and LVL,m3
+c08,Fibreboard,1874,Fibreboard,m3
+c09,Particle board,1646,Particle board and OSB (1961-1994),m3
+c09,Particle board,1697,Particle board,m3
+c10,OSB,1606,Oriented strand board (OSB),m3
+c11a,Chemical wood pulp,1656,Chemical wood pulp,t
+c11b,Mechanical and semi-chemical wood pulp,1685,Mechanical and semi-chemical wood pulp,t
+c11c,Pulp from fibres other than wood,1668,Pulp from fibres other than wood,t
+c11d,Dissolving wood pulp,1667,Dissolving wood pulp,t
+c12,Recovered paper,1669,Recovered paper,t
+c13,Recovered fibre pulp,1600,Recovered post-consumer wood,t
+c14,Paper and paperboard,1876,Paper and paperboard,t
+c15,Wood pellets and other agglomerates,1696,"Wood pellets, briquettes and other agglomerates",t
+c16,Wood charcoal,1630,Wood charcoal,t
+c17,Wood chips and particles,1619,Wood chips and particles,m3
+c18,Wood residues,1620,Wood residues,m3
+c19,Post-consumer wood,1600,Recovered post-consumer wood,t
+c20,Black liquor,,,t
+c21,Laminated timber,1688,Cross-laminated timber (CLT or X-lam),m3
+c21,Laminated timber,1636,Glue-laminated timber (glulam),m3
+c22,Furniture,,,
+c23,Prefabricated buildings,,,
+c24,Wood products nes,,,

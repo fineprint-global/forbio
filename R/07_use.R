@@ -6,10 +6,10 @@ source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
-items <- fread("inst/products.csv")
-items <- items[-c(10), ]
+items <- fread("inst/items.csv")[1:23]
 processes <- fread("inst/processes.csv")
-years <- 1997:2017
+
+years <- 1995:2023
 
 fbs <- readRDS("data/fbs_bal.rds")
 fbs[, processing := dom_supply]
@@ -21,11 +21,10 @@ source_use <- fread("inst/source_use.csv")
 # Use ---------------------------------------------------------------------
 
 # Create long use table
-use <- data.table(expand.grid(area_code = c(regions$area_code, 999), year = years, 
-  com_code = unique(feedstock$com_code)))
+use <- data.table(expand.grid(area_code = regions$area_code, year = years, 
+                              com_code = sort(unique(feedstock$com_code))))
 use[, `:=`(area = regions$area[match(use$area_code, regions$area_code)],
   item = items$item[match(use$com_code, items$com_code)])]
-# use[, area := ifelse(area_code == 999, "RoW", area)]
 use <- merge(
   use[, .(area_code, area, year, com_code, item)],
   feedstock[, .(proc_code, process, com_code, item, type)],
@@ -102,6 +101,14 @@ cf <- rbind(cf[!item %in% cf_board$item], cf_board)
 cf_codes <- list(sort(unique(fbs$area_code[fbs$area_code %in% cf$area_code])), sort(unique(cf$com_code)),
   sort(unique(cf$source_code)))
 
+full_grid <- CJ(
+  source_code = cf_codes[[3]],
+  com_code = cf_codes[[2]],
+  area_code = cf_codes[[1]]
+)
+
+cf_complete <- cf[full_grid, on = .(source_code, com_code, area_code)]
+
 
 cat("\nStep 2: Calculate hypothetical inputs.\n")
 
@@ -109,12 +116,12 @@ cat("\nStep 2: Calculate hypothetical inputs.\n")
 Cs_list <- list()
 for(y in years){
   Cs <- lapply(cf_codes[[1]], function(x) {
-    out <- data.table::dcast(cf[(is.na(year) | year == y) & area_code == x], com_code ~ source_code, fill = 0,
+    out <- data.table::dcast(cf_complete[(is.na(year) | year == y) & area_code == x], com_code ~ source_code, fill = 0,
                              fun.aggregate = na_sum, value.var = "cf")
     setkey(out, com_code)
     out <- as(out[, -1], "Matrix")
   })
-  Cs <- lapply(Cs, `dimnames<-`, list(cf_codes[[2]], cf_codes[[3]]))
+  Cs <- lapply(Cs, `rownames<-`, cf_codes[[2]])
   names(Cs) <- cf_codes[[1]]
   Cs_list[[y]] <- Cs
 }

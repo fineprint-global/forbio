@@ -23,14 +23,14 @@ link <- "http://fenixservices.fao.org/faostat/static/bulkdownloads/"
 # Column types to possibly skip some
 col_types <- list(
   "fore_prod" = c("numeric", "character", "character", "numeric", "character", 
-    "numeric", "character", "numeric", "numeric", "character", "numeric", "character"),
+    "numeric", "character", "numeric", "numeric", "character", "numeric", "character", "character"),
   "fore_trad" = c("numeric", "character", "character", "numeric", "character", 
     "character", "numeric", "character", "numeric", "character", "numeric", "numeric", 
-    "character", "numeric", "character")
+    "character", "numeric", "character", "character")
 )
 
 
-# Execute -----------------------------------------------------------------
+# Download and extract -----------------------------------------------------------------
 
 fa_dl(file = files, link = link, path = path_fao)
 

@@ -5,8 +5,7 @@ source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
-products <- fread("inst/products.csv")
-products <- products[-c(10), ]
+products <- fread("inst/items.csv")
 
 
 # CF CARBON -------------------------------------------------------------------------------------------------------------
@@ -72,7 +71,7 @@ share_irwc <- fread("inst/share_irwc.csv")
 cf_average <- unique(cf_carbon_prep[com_code == "c01",
                                     .(area_code, area, com_code, item, unit, cf_type, description)])
 cf_average[, `:=` (cf = NA, literature = NA)]
-cf_average <- cf_average[, `:=`(cf = as.numeric(cf), literature = as.character(literature))]
+cf_average[, `:=`(cf = as.numeric(cf), literature = as.character(literature))]
 cf_average <- merge(cf_average,
                     share_irwc[, .(area_code, area, com_code, item, c01_1_share, c01_2_share)],
                     by = c("area_code", "area", "com_code", "item"),all.x = TRUE)
@@ -90,9 +89,9 @@ cf_average <- merge(cf_average,
                     all.x = TRUE)
 
 # Calculate (weighted - if info available) average CF
-cf_average[!is.na(cf_1) & !is.na(cf_2)
-           , `:=`(cf = ((c01_1_share * cf_1 + c01_2_share * cf_2) / 100),
-                  literature = "Weighted average based on FAO, ITTO and United Nations (2020) and FAOSTAT (2022)")]
+cf_average[!is.na(cf_1) & !is.na(cf_2), 
+           `:=`(cf = ((c01_1_share * cf_1 + c01_2_share * cf_2) / 100),
+                literature = "Weighted average based on FAO, ITTO and United Nations (2020) and FAOSTAT (2022)")]
 cf_average[is.na(c01_1_share) & is.na(c01_2_share) & !is.na(cf_1) & !is.na(cf_2),
            `:=`(cf = (cf_1 + cf_2)/2, literature = "Average based on FAO, ITTO and United Nations (2020)")]
 cf_average[c01_1_share == "0" & c01_2_share == "0" & !is.na(cf_1) & !is.na(cf_2),
@@ -519,6 +518,7 @@ cf_residues <- merge(cf_residues,
 cf_residues[, `:=` (unit = "m3/tonne", cf = NA, literature = NA)]
 cf_residues <- cf_residues[, `:=`(cf = as.numeric(cf), literature = as.character(literature))]
 cf_residues[,`:=`(cf = cf.x/cf.y, literature = "Based on FAO, ITTO and United Nations (2020)")]
+cf_residues[,`:=`(cf.x = NULL, cf.y = NULL)]
 
 cf_btd <- rbind(cf_btd, cf_residues, fill = TRUE)
 cf_btd <- cf_btd[!is.na(area_code)]

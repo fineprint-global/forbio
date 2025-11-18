@@ -2,10 +2,11 @@
 library("data.table")
 library("Matrix")
 library("mipfp")
+library("future.apply")
 
 source("R/01_tidy_functions.R")
 
-years <- 1997:2017
+years <- 1995:2023
 
 
 # BTD ---------------------------------------------------------------------
@@ -14,15 +15,16 @@ btd <- readRDS("data/btd.rds")
 btd_est <- readRDS("data/btd_est.rds")
 fbs <- readRDS("data/fbs.rds")
 
-areas <- unique(fbs$area_code)
-items <- unique(fbs$com_code)
+areas <- sort(unique(c(btd$from_code,btd$to_code)))
+items <- sort(unique(btd$com_code))
 
 
 # Prepare for creating balanced BTD sheets --------------------------------
 
 # Subset to only keep relevant units, years and items
-btd <- btd[unit %in% c("tonnes", "m3") & com_code %in% items &
+btd <- btd[unit %in% c("t", "m3") & com_code %in% items &
              from_code %in% areas & to_code %in% areas, ]
+btd[, `:=`(value = value_max, value_fao = NULL, value_baci = NULL, value_max = NULL)]
 btd_est <- btd_est[year %in% years & com_code %in% items &
                      from_code %in% areas & to_code %in% areas, ]
 
@@ -47,6 +49,8 @@ names(btd_bal) <- as.character(years)
 
 for(i in seq_along(years)) {
   y <- years[i]
+  cat("Calculating year ", y, ".\n", sep = "")
+  
   # Add BTD values to the template
   mapping <- merge(mapping_templ,
     btd[year == y, c("from_code", "to_code", "com_code", "value")],
@@ -88,33 +92,72 @@ for(i in seq_along(years)) {
 
   # Assign estimates to value column with a weight of 10%
   mapping[, `:=`(
-    value = ifelse(is.na(value), ifelse(is.na(val_est), 0, val_est * 0.10), value))]
+    value = ifelse(is.na(value), ifelse(is.na(val_est), 0, val_est * 0.05), value))]
 
-
+  # start parallel processing
+  plan(multicore, workers = parallel::detectCores() - 2)
+  
   # Restructure in a list with matrices per item
-  mapping_ras <- lapply(
+  mapping_ras <- future_lapply(
     split(mapping, by = "com_code", keep.by = FALSE),
     function(x) {
-      out <- data.table::dcast(x, from_code ~ to_code,
-        fun.aggregate = sum, value.var = "value")[, -"from_code"]
-      as(out, "Matrix")})
+      out <- data.table::dcast(
+        x,
+        from_code ~ to_code,
+        fun.aggregate = sum,
+        value.var = "value"
+      )[, -"from_code"]
+      as(out, "matrix")
+    })
 
   # Run iterative proportional fitting per item
-  for(j in items) {
-    mapping_ras[[j]] <- Ipfp(mapping_ras[[j]],
-      target.list = list(1, 2), iter = 100, tol.margins = 1E5,
-      target.data = constraint[com_code == j, .(round(exports), round(imports))])$x.hat
-  }
-
-  btd_bal[[i]] <- lapply(names(mapping_ras), function(name) {
+  results <- future_lapply(as.character(items), function(j) {
+    
+    # re-scale btd data to match constraints
+    seed_matrix <- mapping_ras[[j]]
+    
+    if (sum(seed_matrix) == 0) {
+      return(seed_matrix)
+    }
+    
+    current_constraint <- constraint[com_code == j, .(V1 = round(exports), V2 = round(imports))]
+    sum_V1 <- sum(current_constraint$V1)
+    sum_V2 <- sum(current_constraint$V2)
+    
+    # Calculate the target total (average V1/V2)
+    target_total <- (sum_V1 + sum_V2) / 2
+    
+    # Scale the seed matrix to the target total
+    seed_matrix <- seed_matrix * (target_total / sum(seed_matrix))
+    
+    Ipfp(
+      seed_matrix,
+      target.list = list(1, 2),
+      iter        = 100,
+      tol.margins = 1e3,
+      target.data = current_constraint
+    )$x.hat
+  })
+  
+  
+  # assign results back to mapping_ras
+  # for (k in seq_along(items)) {
+  #   mapping_ras[[as.character(items[k])]] <- results[[k]]
+  # }
+  mapping_ras[as.character(items)] <- setNames(results, as.character(items)) # does the same as the for loop
+  
+  btd_bal[[i]] <- future_lapply(names(mapping_ras), function(name) {
     out <- mapping_ras[[name]]
     out <- data.table(from_code = colnames(out), as.matrix(out))
     out <- melt(out, id.vars = c("from_code"), variable.name = "to_code", variable.factor = FALSE)
-    out[, .(year = y, com_code = name,
-      from_code = as.integer(from_code), to_code = as.integer(to_code), value)]
+    out[, .(
+      year      = y,
+      com_code = name,
+      from_code = as.integer(from_code),
+      to_code   = as.integer(to_code),
+      value
+    )]
   })
-
-  cat("Calculated year ", y, ".\n", sep = "")
 }
 
 # One datatable per year
@@ -127,7 +170,7 @@ imports <- btd_bal %>% group_by(year, com_code, area_code = to_code) %>%
   summarise(value = na_sum(value))
 exports <- btd_bal %>% group_by(year, com_code, area_code = from_code) %>% 
   summarise(value = na_sum(value))
-fbs <- merge(fbs, imports, by = c("year", "com_code", "area_code"), all.x = TRUE)
+fbs <- merge(fbs[year %in% years], imports, by = c("year", "com_code", "area_code"), all.x = TRUE)
 fbs[!is.na(value), imports := value]
 fbs[, value := NULL]
 fbs <- merge(fbs, exports, by = c("year", "com_code", "area_code"), all.x = TRUE)

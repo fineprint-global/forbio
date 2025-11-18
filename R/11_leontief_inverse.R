@@ -25,7 +25,7 @@ prep_solve <- function(year, Z, Y, X,
 }
 
 
-years <- seq(1997, 2017)
+years <- seq(1995, 2023)
 # years_singular <- c(1986,1994,2002,2009)
 
 Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
@@ -42,7 +42,7 @@ for(year in years){
   L <- prep_solve(year = year, Z = Z[[as.character(year)]],
                   Y = Y[[as.character(year)]], X = X[, as.character(year)],
                   adj_diag = adjust)
-  saveRDS(L, paste0("/mnt/nfs_fineprint/tmp/forbio/", year, "_L.rds"))
+  saveRDS(L, paste0("/mnt/nfs_fineprint/tmp/forbio/L_", year, ".rds"))
   
 }
 

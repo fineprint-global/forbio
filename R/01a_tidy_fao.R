@@ -3,7 +3,9 @@ library("data.table")
 source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
-products <- fread("inst/products.csv")
+items_fao <- fread("inst/items_fao.csv")
+subproducts <- fread("inst/subproducts.csv")
+
 
 # Colnames ----------------------------------------------------------------
 
@@ -32,6 +34,8 @@ rename <- c(
   "Production" = "production",
   "Import Quantity" = "imports",
   "Export Quantity" = "exports",
+  "Import quantity" = "imports",
+  "Export quantity" = "exports",
   "Domestic supply quantity" = "total_supply",
   "Losses" = "losses",
   "Food supply quantity (tonnes)" = "food",
@@ -62,7 +66,6 @@ rename <- c(
 
 cat("\nTidying forestry.\n")
 
-#
 # Production
 fore_prod <- readRDS("input/fore_prod.rds")
 
@@ -77,31 +80,148 @@ fore_prod <- area_fix(fore_prod, regions)
 
 # merge mechanical and semi-chemical wood pulp
 msc_pulp <- fore_prod[item_code %in% c(1654, 1655), list(value = na_sum(value)), 
-  by = c("area_code", "area", "item", "element", "year", "unit")]
-msc_pulp[, item_code := 1685]
+  by = c("area_code", "area", "element", "year", "unit")]
+msc_pulp[, `:=`(item_code = 1685, item = "Mechanical and semi-chemical wood pulp")]
 fore_prod <- rbind(fore_prod, msc_pulp)
 
 # Cut down to certain products
-subproducts <- fread("inst/subproducts.csv")
-fore_prod <- dt_filter(fore_prod, item_code %in% c(products$item_code, subproducts[com_code != "c14", item_code]) |
-  grepl("sulphate", item))
+fore_prod <- dt_filter(fore_prod, item_code %in% items_fao$fao_code | item_code %in% subproducts$item_code)
 fore_prod <- dt_filter(fore_prod, value >= 0)
-# Recode "1000 US$" to "usd"
-fore_prod[unit == "1000 US$", `:=`(value = value * 1000, unit = "usd")]
 
-fore_prod[, imex := factor(gsub("^(Import|Export) (.*)$", "\\1", element))]
+# Recode "1000 USD" to "usd"
+fore_prod[unit == "1000 USD", `:=`(value = value * 1000, unit = "usd")]
 
-# Get this in the format of FBS (Forestry Balance Sheet)
-fore_prod <- data.table::dcast(fore_prod[unit != "usd"],
-  area_code + area + item_code + item + year + unit ~ imex, value.var = "value")
+
+
+# Fill gaps in import and export data ------------------------------------------------------------------------
+
+setDT(fore_prod)
+
+# Keep only trade rows for price + imputation
+trade <- fore_prod[element %in% c(
+  "Import quantity", "Import value",
+  "Export quantity", "Export value"
+)]
+
+# Derive trade group and type
+trade[, trade_group := ifelse(grepl("Import", element), "Import", "Export")]
+trade[, type := ifelse(grepl("quantity", element), "qty", "val")]
+
+# ---- 1. Identify all expected rows ----
+scope <- unique(trade[, .(area_code, area, item_code, item, year, trade_group)])
+
+expected <- rbind(
+  scope[, .(area_code, area, item_code, item, year, trade_group,
+            type = "qty", element = paste(trade_group, "quantity"))],
+  scope[, .(area_code, area, item_code, item, year, trade_group,
+            type = "val", element = paste(trade_group, "value"))]
+)
+
+# Add missing records
+trade <- merge(expected, trade,
+               by = c("area_code","area","item_code","item","year",
+                      "trade_group","type","element"),
+               all.x = TRUE)
+
+# Merge the correct quantity unit (m3 or t) from the items_fao data frame
+trade <- merge(trade, unique(items_fao[, .(item = fao_item, correct_unit = unit)]),
+               by = "item", all.x = TRUE)
+
+# Assign proper units for all NA rows
+trade[is.na(unit) & type == "val", unit := "usd"]
+trade[is.na(unit) & type == "qty", unit := correct_unit]
+
+# Remove temporary unit column
+trade[, correct_unit := NULL]
+
+# ---- 2. Wide format (fast imputation) ----
+wide <- dcast(trade,
+              area_code + area + item_code + item + year + trade_group ~ type,
+              value.var = "value",
+              fun.aggregate = sum,
+              fill = NA_real_)
+
+# ---- 3. Compute Weighted Avg Price per (item, year, trade_group) ----
+valid <- wide[qty > 0 & val > 0,
+              .(total_qty = sum(qty), total_val = sum(val)),
+              by = .(item_code, year, trade_group)]
+valid[, avg_price := total_val / total_qty]
+
+wide <- merge(wide, valid[, .(item_code, year, trade_group, avg_price)],
+              by = c("item_code","year","trade_group"),
+              all.x = TRUE)
+
+# ---- 4. Impute Missing Trade Values ----
+wide[is.na(qty) & !is.na(val) & val > 0, qty := round(val / avg_price)]
+wide[is.na(val) & !is.na(qty) & qty > 0, val := round(qty * avg_price)]
+
+# ---- 5. Return to Long Format ----
+imp_trade <- melt(wide,
+                  id.vars = c("area_code","area","item_code","item","year","trade_group","avg_price"),
+                  measure.vars = c("qty","val"),
+                  variable.name = "type",
+                  value.name = "value")
+
+# Merge the correct quantity unit (m3 or t) from the items_fao data frame
+imp_trade <- merge(imp_trade, unique(trade[unit != "usd", .(item, unit)]),
+                   by = "item", all.x = TRUE)
+
+# Assign proper units for all NA rows
+imp_trade[type == "val", unit := "usd"]
+
+imp_trade[, element := paste(
+  trade_group,
+  ifelse(type == "qty", "quantity", "value")
+)]
+imp_trade[, element := trimws(element)]  # Ensure no double space
+imp_trade[, c("type", "avg_price") := NULL]
+
+# ---- 6. Merge Imputed Trade Back with Production ----
+# Keep only production + quantities and pivot to wide format
+fore_prod <- rbind(fore_prod[element == "Production"], imp_trade, fill = TRUE)
+
+fore_prod <- dcast(
+  fore_prod[element %in% c("Production", "Import quantity", "Export quantity")],
+  area_code + area + item_code + item + year + unit ~ element,
+  value.var = "value",
+  fun.aggregate = sum,
+  fill = NA_real_
+)
+
+# Rename output columns
 fore_prod <- dt_rename(fore_prod, rename, drop = FALSE)
+# setnames(fore_prod,
+#          old = c("Production", "Import quantity", "Export quantity"),
+#          new = c("production", "imports", "exports"))
+
+# Replace NA with 0
+fore_prod[is.na(imports), imports := 0]
+fore_prod[is.na(exports), exports := 0]
+fore_prod[is.na(production), production := 0]
+fore_prod <- fore_prod[(imports + exports + production) > 0]
+
+
+# Convert FAO items to FORBIO products ------------------------------------------------
+fore_prod[, com_code := items_fao$com_code[match(fore_prod$item_code, items_fao$fao_code)]]
+fore_prod[is.na(com_code), com_code := subproducts$com_code[match(fore_prod[is.na(com_code), item_code], subproducts$item_code)]]
+
+# Aggregate the trade and production metrics by the defined groups
+fore_prod <- fore_prod[, .(
+  exports = sum(exports, na.rm = TRUE),
+  imports = sum(imports, na.rm = TRUE),
+  production = sum(production, na.rm = TRUE)
+), by = c("area_code", "area", "com_code", "item_code", "item", "year", "unit")]
+
+setorder(fore_prod, area_code, com_code, year)
 
 # Store
 saveRDS(fore_prod, "input/fore_prod_tidy.rds")
-rm(fore_prod, msc_pulp)
+rm(fore_prod, msc_pulp, wide, valid, trade, scope, imp_trade, expected)
 
 
-# Trade
+
+
+# Trade  ---------------------------------- ----------------------------------
 fore_trad <- readRDS("input/fore_trad.rds")
 items_trade <- fread("inst/items_trade.csv")
 
@@ -127,7 +247,7 @@ for(col in c("reporter_code", "partner_code")) {
 fore_trad <- dt_filter(fore_trad, item_code %in% items_trade$trade_code)
 
 # Recode "1000 US$" to "usd"
-fore_trad[unit == "1000 US$", `:=`(value = value * 1000, unit = "usd")]
+fore_trad[unit == "1000 USD", `:=`(value = value * 1000, unit = "usd")]
 
 fore_trad[, imex := factor(gsub("^(Import|Export) (.*)$", "\\1", element))]
 

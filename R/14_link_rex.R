@@ -77,9 +77,9 @@ hybridise <- function(Sup, Use, Cou, Y, Z) {
 # Start timer for the entire script
 start_time_total <- Sys.time()
 
-years <- 1997:2017
+years <- 1995:2022
 
-year <- 2017
+year <- 2022
 
 Y_forbio_all <- readRDS(file.path(forbio_path, paste0("Y.rds")))
 
@@ -103,6 +103,7 @@ for(year in years){
   Z_rex_agg <- t(agg(t(Z_rex)))
   x_rex <- rowSums(Z_rex_agg) + rowSums(Y_rex_agg)
   Y_rex_shares <- Y_rex_agg / x_rex
+  colnames(Y_rex_shares) <- seq(1, ncol(Y_rex_shares))
   
   # align the columns of Y_rex_shares to match those of Y_forbio
   # Step 1: Add missing columns to Y_rex_shares
@@ -130,7 +131,7 @@ for(year in years){
   Y_rex_shares <- t(sapply(indices, function(idx) {
     if (!is.na(idx)) Y_rex_shares[idx, ] else rep(0, ncol(Y_rex_shares))
   }))
-  Y_rex_shares <- matrix(rep(Y_rex_shares, times = 220), nrow = 23*220, ncol = 220)
+  Y_rex_shares <- kronecker(matrix(1, 220, 1), Y_rex_shares)
   Y_rex_shares[!is.finite(Y_rex_shares)] <- 0
   Y_hh <- Y_forbio * Y_rex_shares
   Y_forbio_ex_hh <- Y_forbio - Y_hh

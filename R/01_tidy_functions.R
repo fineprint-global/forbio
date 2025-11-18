@@ -264,6 +264,35 @@ replace_RoW <- function(x, cols = "area_code", codes) {
   return(x)
 }
 
+# Fill gaps in baci's quantity data using prices (exporter or global averages)
+fill_missing_q <- function(dt) {
+  stopifnot(is.data.table(dt))
+  
+  # Exporter-specific avg price p̄_ikt
+  exporter_avg <- dt[q > 0, .(
+    avg_price_exp = sum(v) / sum(q)
+  ), by = .(t, i, k)]
+  
+  # Global avg price p̄_kt
+  global_avg <- dt[q > 0, .(
+    avg_price_glob = sum(v) / sum(q)
+  ), by = .(t, k)]
+  
+  # Merge avg prices into original data
+  dt <- merge(dt, exporter_avg, by = c("t", "i", "k"), all.x = TRUE)
+  dt <- merge(dt, global_avg,   by = c("t", "k"),    all.x = TRUE)
+  
+  # Fill missing quantities
+  dt[q <= 0 | is.na(q), q := fifelse(
+    !is.na(avg_price_exp), v / avg_price_exp,
+    v / avg_price_glob
+  )]
+  
+  # Cleanup helper columns
+  dt[, c("avg_price_exp", "avg_price_glob") := NULL]
+  
+  return(dt)
+}
 
 # Fill processing from outputs (y) and inputs (z), given CF (C)
 fill_cf <- function(y, z, C, cap = TRUE) {
@@ -286,6 +315,7 @@ fill_cf <- function(y, z, C, cap = TRUE) {
 # Split processing use over processes
 split_cf <- function(y, z, C, cap = TRUE) {
   X <- C * y
+  X[is.na(X)] <- 0
   x <- rowSums(X)
   exists <- x != 0 # exists kicks 0 potential outputs
   if(!any(exists)) {return(NA)}

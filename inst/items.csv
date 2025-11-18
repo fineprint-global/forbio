@@ -1,0 +1,28 @@
+com_code,item,unit
+c01,"Industrial roundwood, coniferous",m3
+c02,"Industrial roundwood, non-coniferous",m3
+c03,Wood fuel,m3
+c04,"Sawnwood, coniferous",m3
+c05,"Sawnwood, non-coniferous",m3
+c06,Veneer sheets,m3
+c07,Plywood,m3
+c08,Fibreboard,m3
+c09,Particle board ,m3
+c10,OSB,m3
+c11a,Chemical wood pulp,t
+c11b,Mechanical and semi-chemical wood pulp,t
+c11c,Pulp from fibres other than wood,t
+c11d,Dissolving wood pulp,t
+c12,Recovered paper,t
+c13,Recovered fibre pulp,t
+c14,Paper and paperboard,t
+c15,Wood pellets and other agglomerates,t
+c16,Wood charcoal,t
+c17,Wood chips and particles,m3
+c18,Wood residues,m3
+c19,Post-consumer wood,t
+c20,Black liquor,t
+c21,Laminated timber,m3
+c22,Furniture,
+c23,Prefabricated buildings,
+c24,Wood products nes,

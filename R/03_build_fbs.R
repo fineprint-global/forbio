@@ -4,7 +4,7 @@ library("Matrix")
 source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
-items <- fread("inst/products.csv")
+items <- fread("inst/items.csv")
 
 
 # Forestry commodity balances ------------------------------------------------------
@@ -19,22 +19,21 @@ btd <- readRDS("input/btd_tidy.rds")
 data1 <- fore[grepl("sulphate", item), .(area_code, area, year, unit, production)]
 data1 <- data1[, list(production = sum(production, na.rm = TRUE)), by = c("area_code", "area", "year", "unit")]
 # 1.5 tonnes of 'black liquor solids' per 1 air-dried tonne of sulphate pulp (FAO/ITTO/UNECE 2020)
-data1[, `:=`(item = "Black liquor", item_code = 9999, imports = 0, exports = 0, production = production * 1.5)]
+data1[, `:=`(item = "Black liquor", item_code = 9999, com_code = "c20", imports = 0, exports = 0, production = production * 1.5)]
 # from dissolving wood pulp production
 data2 <- fore[grepl("Dissolving", item), .(area_code, area, year, unit, production)]
 data2 <- data2[, list(production = sum(production, na.rm = TRUE)), by = c("area_code", "area", "year", "unit")]
 # 1.75 tonnes of 'black liquor solids' per dissolving wood pulp (based on Clay 2008)
-data2[, `:=`(item = "Black liquor", item_code = 9999, imports = 0, exports = 0, production = production * 1.75)]
+data2[, `:=`(item = "Black liquor", item_code = 9999, com_code = "c20", imports = 0, exports = 0, production = production * 1.75)]
 
 # Merge two lists
-data <- merge(data1, data2, by = c("area_code", "area", "year", "unit", "item", "item_code", "imports", "exports"), all = TRUE)
+data <- merge(data1, data2, by = c("area_code", "area", "year", "unit", "com_code", "item", "item_code", "imports", "exports"), all = TRUE)
 data <- data[,`:=`(production = na_sum(production.x, production.y))]
 data <- data[,`:=`(production.x = NULL, production.y = NULL)]
 
-fore <- rbind(fore[!grepl("sulphate", item) & item_code %in% items$item_code], data)
-fore[, `:=`(com_code = items$com_code[match(fore$item_code, items$item_code)],
-  item = items$item[match(fore$item_code, items$item_code)],
-  item_code = NULL)]
+fore <- rbind(fore[!grepl("sulphate", item)], data)
+fore[, `:=`(item = items$item[match(fore$com_code, items$com_code)],
+            item_code = NULL)]
 
 # Remove outliers
 fore[area_code==108 & com_code=="c02" & year %in% 2000:2001, exports := 0]
