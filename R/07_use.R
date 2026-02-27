@@ -9,10 +9,9 @@ regions <- regions[forbio==TRUE]
 items <- fread("inst/items.csv")[1:23]
 processes <- fread("inst/processes.csv")
 
-years <- 1995:2023
 
 fbs <- readRDS("data/fbs_bal.rds")
-fbs[, processing := dom_supply]
+fbs[, processing := supply]
 sup <- readRDS("data/sup.rds")
 feedstock <- fread("inst/use.csv")
 source_use <- fread("inst/source_use.csv")
@@ -551,11 +550,12 @@ use <- use[!is.na(use) & use != 0]
 cat("\nUpdate FBS and allocation of final demand\nStep 1: Update FBS.\n")
 
 # Subtract use variable from fbs processing variable (per item) 
-fbs <- merge(fbs[!is.na(com_code) & year %in% use$year], 
-             use[, list(use = na_sum(use)), by = c("area_code", "area", "year", "com_code", "item")],
+years <- unique(use$year)
+fbs <- merge(fbs[!is.na(com_code) & year %in% years], 
+             use[, list(use_use = na_sum(use)), by = c("area_code", "area", "year", "com_code", "item")],
              by = c("area_code", "area", "year", "com_code", "item"), all = TRUE)
-fbs[, processing := na_sum(processing, -use)]
-fbs[, use := NULL]
+fbs[, processing := na_sum(processing, -use_use)]
+fbs[, use_use := NULL]
 
 
 # fbs <- merge(fbs, bal_c)
@@ -582,7 +582,10 @@ cat("\nStep 3: Calculate final balances.\n")
 # Balance processing
 fbs[, bal_processing := 0]
 fbs[processing < 0, `:=`(bal_processing = -processing, processing = 0)]
-fbs[, `:=`(dom_supply = na_sum(dom_supply, bal_processing), total_supply = na_sum(total_supply, bal_processing))]
+fbs[, `:=`(domestic_supply = na_sum(domestic_supply, bal_processing), 
+           supply = na_sum(supply, bal_processing),
+           domestic_use = na_sum(domestic_use, bal_processing),
+           use = na_sum(use, bal_processing))]
 
 # Add supply from unknown sources (bal_processing)
 # to supply_bal
@@ -608,16 +611,16 @@ sup <- sup[, list(production = na_sum(production)),
 # Check supply and use balances
 sup_total <- merge(fbs[, .(area_code, com_code, year, 
                            fbs_prod = na_sum(production, bal_prod, bal_byprod, bal_processing),
-                           fbs_sup = dom_supply)],
+                           fbs_sup = supply)],
                    sup[, list(sup_prod = na_sum(production)), 
                        by = c("area_code", "com_code", "year")],
                    by = c("area_code", "com_code", "year"), all = TRUE)
 use_total <- merge(fbs[, .(area_code, com_code, year, 
                            fbs_use = processing, fbs_energy = energy)],
-                   use[, list(use = na_sum(use)), 
+                   use[, list(use_use = na_sum(use)), 
                        by = c("area_code", "com_code", "year")],
                    by = c("area_code", "com_code", "year"), all = TRUE)
-use_total[, total_use := na_sum(use, fbs_use, fbs_energy)]
+use_total[, total_use := na_sum(use_use, fbs_use, fbs_energy)]
 
 totals <- merge(sup_total, use_total, all = TRUE)
 totals <- totals[year %in% years]
@@ -628,7 +631,7 @@ cat(paste("There are", totals[diff > 0, .N], "cases, where supply > use and",
 # Remove unnecessary variables and rename material and energetic final use
 totals[, `:=`(material_use = fbs_use, energy_use = fbs_energy)]
 totals[, `:=`(fbs_prod = NULL, fbs_sup = NULL, sup_prod = NULL, diff = NULL, 
-              fbs_use = NULL, use = NULL, total_use = NULL, fbs_energy = NULL)]
+              fbs_use = NULL, use_use = NULL, total_use = NULL, fbs_energy = NULL)]
 
 # Tidy
 totals[, area := regions$area[match(totals$area_code, regions$area_code)]]

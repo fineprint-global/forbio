@@ -8,9 +8,9 @@ agg <- function(x) {
 
 
 # Read data ---------------------------------------------------------------------
-io_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/io_codes.csv")
-su_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/su_codes.csv")
-fd_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/fd_codes.csv")
+io_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/io_labels.csv")
+su_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/su_labels.csv")
+fd_codes <- fread(file="/mnt/nfs_fineprint/tmp/forbio/fd_labels.csv")
 regions <- fread(file="/mnt/nfs_fineprint/tmp/forbio/regions.csv")
 Z <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Z.rds")
 Y <- readRDS("/mnt/nfs_fineprint/tmp/forbio/Y.rds")
@@ -23,13 +23,13 @@ iso <- regions$iso3c[regions$area==area]
 
 # define extension
 extensions <- c("roundwood", "secondary")
-ext <- extensions[2]
+ext <- extensions[1]
 
 
 # Run footprint calculations ----------------------------------------------------
 yr <- 2017
-for(yr in 1997:2017){
-  L <- readRDS(paste0("/mnt/nfs_fineprint/tmp/forbio/",yr,"_L.rds"))
+for(yr in 1995:2023){
+  L <- readRDS(paste0("/mnt/nfs_fineprint/tmp/forbio/L_",yr,".rds"))
   Xi <- X[, as.character(yr)]
   Yi <- Y[[as.character(yr)]]
   Zi <- Z[[as.character(yr)]]
@@ -46,7 +46,7 @@ for(yr in 1997:2017){
   y <- rowSums(as.matrix(Yi)[, fd_codes$area==area])
   FP <- t(t(as.vector(as.matrix(e[, ..ext]))*L) * y)
   colnames(FP) <- rownames(FP) <- short_index <- paste0(io_codes$iso3c, "_", io_codes$item)
-  FP <- as(FP, "dgTMatrix")
+  FP <- as(FP, "TsparseMatrix")
   results <- data.table(origin = rownames(FP)[FP@i + 1], target = colnames(FP)[FP@j + 1], value = FP@x)
   results[,`:=`(iso_origin = str_sub(origin, 1, 3),
                 item_origin = str_sub(origin, 5, 100),

@@ -11,7 +11,7 @@ path_trade <- "/mnt/nfs_fineprint/tmp/baci/"
 
 # define baci hs versions and data version to be downloaded
 yrs <- c("92","96","02","07","12","17","22")
-version <- "V202501"
+version <- "V202601"
 
 name <- paste0("baci_hs", yrs)
 files <- setNames(paste0("BACI_HS", yrs, "_", version, ".zip"), name)

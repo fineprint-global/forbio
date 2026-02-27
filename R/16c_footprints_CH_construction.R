@@ -5,18 +5,18 @@ library(Matrix)
 
 # Read data ---------------------------------------------------------------------
 folder_forbio <- "/mnt/nfs_fineprint/tmp/forbio/"
-io_labels <- fread(file=paste0(folder_forbio,"io_codes.csv"))
-fd_labels <- fread(file=paste0(folder_forbio,"fd_codes.csv"))
+io_labels <- fread(file=paste0(folder_forbio,"io_labels.csv"))
+fd_labels <- fread(file=paste0(folder_forbio,"fd_labels.csv"))
 regions <- fread(file=paste0(folder_forbio,"regions.csv"))
 items <- fread(file=paste0(folder_forbio,"items.csv"))
 folder_rex <- "/mnt/nfs_fineprint/tmp/rex/"
 regions_rex <- read_csv(file=paste0(folder_rex,"rex3_regions.csv"))
 io_labels_rex <- read_csv(file=paste0(folder_rex,"rex3_io_labels.csv"), col_names = FALSE)
 names(io_labels_rex) <- c("area", "product")
-cf <- fread("inst/biodiv_cf.csv")
+cf_biodiv <- fread("inst/biodiv_cf.csv")
 
 # set year
-yr <- 2017
+yr <- 2022
 
 # Load IO data ------------------
 L_forbio <- readRDS(paste0(folder_forbio,"/L_", yr, ".rds"))
@@ -46,7 +46,7 @@ e[, roundwood := 1]
 e[!com_code %in% c("c01","c02","c03"), roundwood := 0]
 e[, secondary := 1]
 e[!com_code %in% c("c12","c19"), secondary := 0]
-e[, cf := cf$cf[match(e$iso3c, cf$iso3c)]]
+e[, cf := cf_biodiv$cf[match(e$iso3c, cf_biodiv$iso3c)]]
 e[is.na(cf) | roundwood != 1, cf := 0]
 
 wood_data <- data.table(
@@ -162,7 +162,7 @@ fwrite(results1c, paste0("output/",iso,"/",iso,"_",yr,"_construction_part1_biodi
 
 
 # restructure and save part2 -------
-part2 <- readRDS(paste0("output/",iso,"/",iso,"_",yr,"_part2.rds"))
+part2 <- readRDS(paste0("output/",iso,"/",iso,"_",yr,"_construction_part2.rds"))
 colnames(part2) <- paste0(io_labels_rex$area, "_", io_labels_rex$product)
 rownames(part2) <- paste0(io_labels$iso3c, "_", io_labels$item)
 part2 <- as(part2, "TsparseMatrix")

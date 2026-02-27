@@ -87,62 +87,14 @@ for(year in years){
   print(year)
   
   Y_forbio <- Y_forbio_all[[as.character(year)]]
-  # separate Y_energy and Y_material
-  Y_energy <- Y_forbio[, grepl("energy_use", colnames(Y_forbio))]
-  Y_forbio <- Y_forbio[, grepl("material_use", colnames(Y_forbio))]
-  colnames(Y_forbio) <- sub("_.*", "", colnames(Y_forbio))
+  Y_material <- Y_forbio[, grepl("material_use", colnames(Y_forbio))]
+  colnames(Y_material) <- sub("_.*", "", colnames(Y_material))
   Z_rex <- readRDS(file.path(rex3_path, paste0("REX3_", year, "/Z.rds")))
-  Y_rex <- readRDS(file.path(rex3_path, paste0("REX3_", year, "/Y.rds")))
-  labels_rex <- read.csv(file.path(rex3_path, "rex3_io_labels.csv"), header = FALSE)
-  colnames(labels_rex) <- c("area", "sector")
   
-  # calculate Y_shares for REX sectors
-  rownames(Y_rex) <- labels_rex$sector
-  Y_rex_agg <- t(agg(t(Y_rex)))
-  rownames(Z_rex) <- labels_rex$sector
-  Z_rex_agg <- t(agg(t(Z_rex)))
-  x_rex <- rowSums(Z_rex_agg) + rowSums(Y_rex_agg)
-  Y_rex_shares <- Y_rex_agg / x_rex
-  colnames(Y_rex_shares) <- seq(1, ncol(Y_rex_shares))
-  
-  # align the columns of Y_rex_shares to match those of Y_forbio
-  # Step 1: Add missing columns to Y_rex_shares
-  for (i in conc$forbio_code) {
-    if (!(conc$rex_code[conc$forbio_code == i] %in% colnames(Y_rex_shares))) {
-      Y_rex_shares <- cbind(Y_rex_shares, rep(1, nrow(Y_rex_shares)))
-      colnames(Y_rex_shares)[ncol(Y_rex_shares)] <- as.character(i)
-    }
-  }
-  # Step 2: Reorder Y_rex_shares columns to match Y_forbio
-  matched_rex_codes <- conc$rex_code[match(colnames(Y_forbio), conc$forbio_code)]
-  Y_rex_shares <- Y_rex_shares[, matched_rex_codes, drop = FALSE]
-  # Step 3: Rename Y_rex_shares columns to match Y_forbio
-  colnames(Y_rex_shares) <- colnames(Y_forbio)
-  
-  # align Y_rex_shares with Y_forbio according to the sup table 
-  indices <- as.integer(unlist(apply(Sup, 1, function(row) {
-    index <- which(row == 1)
-    # If there is no '1', return NA, otherwise return the index
-    if (length(index) == 0) { return(NA)
-    } else { return(index) }
-  })))
-  
-  # make Y_hh
-  Y_rex_shares <- t(sapply(indices, function(idx) {
-    if (!is.na(idx)) Y_rex_shares[idx, ] else rep(0, ncol(Y_rex_shares))
-  }))
-  Y_rex_shares <- kronecker(matrix(1, 220, 1), Y_rex_shares)
-  Y_rex_shares[!is.finite(Y_rex_shares)] <- 0
-  Y_hh <- Y_forbio * Y_rex_shares
-  Y_forbio_ex_hh <- Y_forbio - Y_hh
-  saveRDS(Y_hh, file.path(forbio_path, paste0("Y_hh_", year, ".rds")))
-  saveRDS(Y_energy, file.path(forbio_path, paste0("Y_energy_", year, ".rds")))
-  saveRDS(Y_forbio_ex_hh, file.path(forbio_path, paste0("Y_material_", year, ".rds")))
-  
-  Z_b <- hybridise(Sup, Use, Cou, Y_forbio_ex_hh, Z_rex)
+  Z_b <- hybridise(Sup, Use, Cou, Y_material, Z_rex)
   saveRDS(Z_b, file.path(output_path, paste0("Z_b_", year, ".rds")))
   
-  rm(Y_forbio, Z_rex, Y_rex, Z_b)
+  rm(Y_forbio, Y_material, Z_rex, Y_rex, Z_b)
   gc()
   
 }

@@ -1,0 +1,164 @@
+industry,group_code,group
+Cultivation of paddy rice,a01,"Agriculture, Forestry, Fishing"
+Cultivation of wheat,a01,"Agriculture, Forestry, Fishing"
+Cultivation of cereal grains nec,a01,"Agriculture, Forestry, Fishing"
+"Cultivation of vegetables, fruit, nuts",a01,"Agriculture, Forestry, Fishing"
+Cultivation of oil seeds,a01,"Agriculture, Forestry, Fishing"
+"Cultivation of sugar cane, sugar beet",a01,"Agriculture, Forestry, Fishing"
+Cultivation of plant-based fibers,a01,"Agriculture, Forestry, Fishing"
+Cultivation of crops nec,a01,"Agriculture, Forestry, Fishing"
+Cattle farming,a01,"Agriculture, Forestry, Fishing"
+Pigs farming,a01,"Agriculture, Forestry, Fishing"
+Poultry farming,a01,"Agriculture, Forestry, Fishing"
+Meat animals nec,a01,"Agriculture, Forestry, Fishing"
+Animal products nec,a01,"Agriculture, Forestry, Fishing"
+Raw milk,a01,"Agriculture, Forestry, Fishing"
+"Wool, silk-worm cocoons",a01,"Agriculture, Forestry, Fishing"
+"Manure treatment (conventional), storage and land application",a01,"Agriculture, Forestry, Fishing"
+"Manure treatment (biogas), storage and land application",a01,"Agriculture, Forestry, Fishing"
+"Forestry, logging and related service activities",a01,"Agriculture, Forestry, Fishing"
+"Fishing, operating of fish hatcheries and fish farms; service activities incidental to fishing",a01,"Agriculture, Forestry, Fishing"
+Mining of coal and lignite; extraction of peat,a02,Mining & Quarrying
+"Extraction of crude petroleum and services related to crude oil extraction, excluding surveying",a02,Mining & Quarrying
+"Extraction of natural gas and services related to natural gas extraction, excluding surveying",a02,Mining & Quarrying
+"Extraction, liquefaction, and regasification of other petroleum and gaseous materials",a02,Mining & Quarrying
+Mining of uranium and thorium ores,a02,Mining & Quarrying
+Mining of iron ores,a02,Mining & Quarrying
+Mining of copper ores and concentrates,a02,Mining & Quarrying
+Mining of nickel ores and concentrates,a02,Mining & Quarrying
+Mining of aluminium ores and concentrates,a02,Mining & Quarrying
+Mining of precious metal ores and concentrates,a02,Mining & Quarrying
+"Mining of lead, zinc and tin ores and concentrates",a02,Mining & Quarrying
+Mining of other non-ferrous metal ores and concentrates,a02,Mining & Quarrying
+Quarrying of stone,a02,Mining & Quarrying
+Quarrying of sand and clay,a02,Mining & Quarrying
+"Mining of chemical and fertilizer minerals, production of salt, other mining and quarrying n.e.c.",a02,Mining & Quarrying
+Processing of meat cattle,a03,Food & Beverages
+Processing of meat pigs,a03,Food & Beverages
+Processing of meat poultry,a03,Food & Beverages
+Production of meat products nec,a03,Food & Beverages
+Processing vegetable oils and fats,a03,Food & Beverages
+Processing of dairy products,a03,Food & Beverages
+Processed rice,a03,Food & Beverages
+Sugar refining,a03,Food & Beverages
+Processing of Food products nec,a03,Food & Beverages
+Manufacture of beverages,a03,Food & Beverages
+Manufacture of fish products,a03,Food & Beverages
+Manufacture of tobacco products,a03,Food & Beverages
+Manufacture of textiles,a04,Textiles & Leather
+Manufacture of wearing apparel; dressing and dyeing of fur,a04,Textiles & Leather
+"Tanning and dressing of leather; manufacture of luggage, handbags, saddlery, harness and footwear",a04,Textiles & Leather
+"Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",a05,Wood products
+Re-processing of secondary wood material into new wood material,a05,Wood products
+Pulp,a06,Paper products
+Re-processing of secondary paper into new pulp,a06,Paper products
+Paper,a06,Paper products
+"Publishing, printing and reproduction of recorded media",a06,Paper products
+Manufacture of coke oven products,a07,"Fuels, Chemicals & Plastics"
+Petroleum Refinery,a07,"Fuels, Chemicals & Plastics"
+Processing of nuclear fuel,a07,"Fuels, Chemicals & Plastics"
+"Plastics, basic",a07,"Fuels, Chemicals & Plastics"
+Re-processing of secondary plastic into new plastic,a07,"Fuels, Chemicals & Plastics"
+N-fertiliser,a07,"Fuels, Chemicals & Plastics"
+P- and other fertiliser,a07,"Fuels, Chemicals & Plastics"
+Chemicals nec,a07,"Fuels, Chemicals & Plastics"
+Manufacture of rubber and plastic products,a07,"Fuels, Chemicals & Plastics"
+Manufacture of glass and glass products,a08,Basic Manufacturing
+Re-processing of secondary glass into new glass,a08,Basic Manufacturing
+Manufacture of ceramic goods,a08,Basic Manufacturing
+"Manufacture of bricks, tiles and construction products, in baked clay",a08,Basic Manufacturing
+"Manufacture of cement, lime and plaster",a08,Basic Manufacturing
+Re-processing of ash into clinker,a08,Basic Manufacturing
+Manufacture of other non-metallic mineral products n.e.c.,a08,Basic Manufacturing
+Manufacture of basic iron and steel and of ferro-alloys and first products thereof,a08,Basic Manufacturing
+Re-processing of secondary steel into new steel,a08,Basic Manufacturing
+Precious metals production,a08,Basic Manufacturing
+Re-processing of secondary preciuos metals into new preciuos metals,a08,Basic Manufacturing
+Aluminium production,a08,Basic Manufacturing
+Re-processing of secondary aluminium into new aluminium,a08,Basic Manufacturing
+"Lead, zinc and tin production",a08,Basic Manufacturing
+Re-processing of secondary lead into new lead,a08,Basic Manufacturing
+Copper production,a08,Basic Manufacturing
+Re-processing of secondary copper into new copper,a08,Basic Manufacturing
+Other non-ferrous metal production,a08,Basic Manufacturing
+Re-processing of secondary other non-ferrous metals into new other non-ferrous metals,a08,Basic Manufacturing
+Casting of metals,a08,Basic Manufacturing
+"Manufacture of fabricated metal products, except machinery and equipment",a08,Basic Manufacturing
+Manufacture of machinery and equipment n.e.c.,a09,"Mashinery, Vehicles, Equipment"
+Manufacture of office machinery and computers,a09,"Mashinery, Vehicles, Equipment"
+Manufacture of electrical machinery and apparatus n.e.c.,a09,"Mashinery, Vehicles, Equipment"
+"Manufacture of radio, television and communication equipment and apparatus",a09,"Mashinery, Vehicles, Equipment"
+"Manufacture of medical, precision and optical instruments, watches and clocks",a09,"Mashinery, Vehicles, Equipment"
+"Manufacture of motor vehicles, trailers and semi-trailers",a09,"Mashinery, Vehicles, Equipment"
+Manufacture of other transport equipment,a09,"Mashinery, Vehicles, Equipment"
+Manufacture of furniture; manufacturing n.e.c.,a10,Furniture
+Recycling of waste and scrap,a13,Services
+Recycling of bottles by direct reuse,a13,Services
+Production of electricity by coal,a11,Energy & Water
+Production of electricity by gas,a11,Energy & Water
+Production of electricity by nuclear,a11,Energy & Water
+Production of electricity by hydro,a11,Energy & Water
+Production of electricity by wind,a11,Energy & Water
+Production of electricity by petroleum and other oil derivatives,a11,Energy & Water
+Production of electricity by biomass and waste,a11,Energy & Water
+Production of electricity by solar photovoltaic,a11,Energy & Water
+Production of electricity by solar thermal,a11,Energy & Water
+"Production of electricity by tide, wave, ocean",a11,Energy & Water
+Production of electricity by Geothermal,a11,Energy & Water
+Production of electricity nec,a11,Energy & Water
+Transmission of electricity,a11,Energy & Water
+Distribution and trade of electricity,a11,Energy & Water
+Manufacture of gas; distribution of gaseous fuels through mains,a11,Energy & Water
+Steam and hot water supply,a11,Energy & Water
+"Collection, purification and distribution of water",a11,Energy & Water
+Construction,a12,Construction
+Re-processing of secondary construction material into aggregates,a12,Construction
+"Sale, maintenance, repair of motor vehicles, motor vehicles parts, motorcycles, motor cycles parts and accessoiries",a13,Services
+Retail sale of automotive fuel,a13,Services
+"Wholesale trade and commission trade, except of motor vehicles and motorcycles",a13,Services
+"Retail trade, except of motor vehicles and motorcycles; repair of personal and household goods",a13,Services
+Hotels and restaurants,a13,Services
+Transport via railways,a13,Services
+Other land transport,a13,Services
+Transport via pipelines,a13,Services
+Sea and coastal water transport,a13,Services
+Inland water transport,a13,Services
+Air transport,a13,Services
+Supporting and auxiliary transport activities; activities of travel agencies,a13,Services
+Post and telecommunications,a13,Services
+"Financial intermediation, except insurance and pension funding",a13,Services
+"Insurance and pension funding, except compulsory social security",a13,Services
+Activities auxiliary to financial intermediation,a13,Services
+Real estate activities,a13,Services
+Renting of machinery and equipment without operator and of personal and household goods,a13,Services
+Computer and related activities,a13,Services
+Research and development,a13,Services
+Other business activities,a13,Services
+Public administration and defence; compulsory social security,a13,Services
+Education,a13,Services
+Health and social work,a13,Services
+Incineration of waste: Food,a13,Services
+Incineration of waste: Paper,a13,Services
+Incineration of waste: Plastic,a13,Services
+Incineration of waste: Metals and Inert materials,a13,Services
+Incineration of waste: Textiles,a13,Services
+Incineration of waste: Wood,a13,Services
+Incineration of waste: Oil/Hazardous waste,a13,Services
+"Biogasification of food waste, incl. land application",a13,Services
+"Biogasification of paper, incl. land application",a13,Services
+"Biogasification of sewage slugde, incl. land application",a13,Services
+"Composting of food waste, incl. land application",a13,Services
+"Composting of paper and wood, incl. land application",a13,Services
+"Waste water treatment, food",a13,Services
+"Waste water treatment, other",a13,Services
+Landfill of waste: Food,a13,Services
+Landfill of waste: Paper,a13,Services
+Landfill of waste: Plastic,a13,Services
+Landfill of waste: Inert/metal/hazardous,a13,Services
+Landfill of waste: Textiles,a13,Services
+Landfill of waste: Wood,a13,Services
+Activities of membership organisation n.e.c.,a13,Services
+"Recreational, cultural and sporting activities",a13,Services
+Other service activities,a13,Services
+Private households with employed persons,a13,Services
+Extra-territorial organizations and bodies,a13,Services

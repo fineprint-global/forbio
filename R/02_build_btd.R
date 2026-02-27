@@ -4,7 +4,6 @@ library(tidyverse)
 source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
-# items <- fread("inst/products.csv")
 items <- fread("inst/items_fao.csv")
 
 
@@ -64,7 +63,36 @@ btd <- merge(btd, baci, by = c("from_code", "from", "to_code", "to", "com_code",
              all = TRUE, suffixes = c("_fao", "_baci")) # including suffixes renames 'value' to 'value_fao' and 'value_baci'
 
 
-# Remove outlier ---------------------------------------------------------
+# Remove outliers ---------------------------------------------------------
+
+btd[from_code==33  & com_code=="c02" & to_code==231 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==156 & com_code=="c02" & to_code==10  & year %in% 2004, value_fao := value_fao/1000000]
+btd[from_code==10  & com_code=="c02" & to_code==41  & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==10  & com_code=="c02" & to_code==156 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==202 & com_code=="c02" & to_code==237 & year %in% 2004, value_fao := value_fao/1000]
+
+btd[from_code==131 & com_code=="c04" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==162 & com_code=="c04" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==194 & com_code=="c04" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==200 & com_code=="c04" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+
+btd[from_code==276 & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==225 & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==210 & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==200 & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==194 & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==100 & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==11  & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==40  & com_code=="c05" & to_code==249 & year %in% 2004, value_fao := value_fao/1000]
+
+btd[from_code==138 & com_code=="c14" & to_code==231 & year %in% 2004, value_baci := value_baci/100]
+btd[from_code==200 & com_code=="c14" & to_code==216 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==200 & com_code=="c14" & to_code==116 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==200 & com_code=="c14" & to_code==237 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==200 & com_code=="c14" & to_code==131 & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==131 & com_code=="c14" & to_code==10  & year %in% 2004, value_fao := value_fao/1000]
+btd[from_code==121 & com_code=="c14" & to_code==10  & year %in% 2004, value_fao := value_fao/1000000]
+btd[from_code==202 & com_code=="c14" & to_code==105 & year %in% 2004, value_fao := value_fao/1000]
 
 btd[from_code==156 & com_code=="c17" & to_code==110 & year %in% 2004, value_fao := value_fao/1000]
 

@@ -12,6 +12,8 @@ items <- fread("inst/items.csv")
 cat("\nBuilding forestry commodity balances.\n")
 
 fore <- readRDS("input/fore_prod_tidy.rds")
+fore <- fore[forbio==TRUE]
+fore <- fore[, forbio := NULL]
 btd <- readRDS("input/btd_tidy.rds")
 
 # Estimate black liquor production

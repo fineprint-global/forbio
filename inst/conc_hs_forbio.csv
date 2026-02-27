@@ -6,7 +6,7 @@ code,com_code,item,wood_content,version,start,end
 440131,c15,Wood pellets and other agglomerates,100,hs12,2012,2050
 440139,c18,Wood residues,100,hs12,2012,2050
 440200,c16,Wood charcoal,100,hs92,1992,2050
-440310,c01,"Industrial roundwood, coniferous",100,hs92,1992,2050
+440310,c01,"Industrial roundwood, coniferous",100,hs92,1992,2016
 440311,c01,"Industrial roundwood, coniferous",100,hs17,2017,2050
 440312,c02,"Industrial roundwood, non-coniferous",100,hs17,2017,2050
 440320,c01,"Industrial roundwood, coniferous",100,hs92,1992,2050
@@ -21,10 +21,10 @@ code,com_code,item,wood_content,version,start,end
 440410,c01,"Industrial roundwood, coniferous",100,hs92,1992,2050
 440420,c02,"Industrial roundwood, non-coniferous",100,hs92,1992,2050
 440500,c21,Wood products nes,100,hs92,1992,2050
-440610,c04,"Sawnwood, coniferous",100,hs92,1992,2050
+440610,c04,"Sawnwood, coniferous",100,hs92,1992,2016
 440611,c04,"Sawnwood, coniferous",100,hs17,2017,2050
 440612,c05,"Sawnwood, non-coniferous all",100,hs17,2017,2050
-440690,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2050
+440690,c05,"Sawnwood, non-coniferous all",100,hs92,1992,2016
 440691,c04,"Sawnwood, coniferous",100,hs17,2017,2050
 440692,c05,"Sawnwood, non-coniferous all",100,hs17,2017,2050
 440710,c04,"Sawnwood, coniferous",100,hs92,1992,2050

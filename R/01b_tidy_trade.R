@@ -63,4 +63,3 @@ baci[, unit_fao := NULL]
 
 # Store
 saveRDS(baci, "input/baci_tidy.rds")
-rm(baci, importer_match, exporter_match)

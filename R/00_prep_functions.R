@@ -1,3 +1,7 @@
+# define years to be compiled
+years <- 1995:2024
+
+
 #' @title FABIO download
 #'
 #' @param file Files to download.

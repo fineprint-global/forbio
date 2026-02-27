@@ -6,7 +6,6 @@ source("R/01_tidy_functions.R")
 regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
 items <- fread("inst/items.csv")
-years <- 1995:2023
 
 
 # BTD ---------------------------------------------------------------------
@@ -20,9 +19,6 @@ n <- length(areas)
 
 
 # Prepare reallocation of re-exports --------------------------------------
-
-fbs[, dom_use := dom_supply]
-fbs[, total_use := total_supply]
 
 # Create a structure to map importers to exporters per item (+ targets)
 mapping_templ <- data.table(
@@ -61,7 +57,7 @@ for(i in seq_along(years)) {
   mapping_shares <- copy(mapping_reex)
 
   # Slice fbs once for the year
-  fbs_slice <- fbs[year == y, .(area_code, com_code, dom_supply, dom_use, total_supply)]
+  fbs_slice <- fbs[year == y, .(area_code, com_code, domestic_supply, domestic_use, supply)]
   setkey(fbs_slice, com_code, area_code)
   
   # Run re-export reallocation per item
@@ -70,15 +66,15 @@ for(i in seq_along(years)) {
     data_item <- fbs_slice[.(j, areas)]
     
     # domestic supply vector (same order as 'areas' because `data` was merged by area_code)
-    DS <- pmax(0, data_item$dom_supply)
+    DS <- pmax(0, data_item$domestic_supply)
     DS[is.na(DS)] <- 0
     
     # total supply vector (same order as 'areas' because `data` was merged by area_code)
-    TS <- pmax(0, data_item$total_supply)
+    TS <- pmax(0, data_item$supply)
     TS[is.na(TS)] <- 0
     
     # domestic use vector (same order as 'areas' because `data` was merged by area_code)
-    DU <- pmax(0, data_item$dom_use)
+    DU <- pmax(0, data_item$domestic_use)
     DU[is.na(DU)] <- 0
     
     # bilateral trade matrix
@@ -179,20 +175,20 @@ saveRDS(sup_shares, "data/sup_shares.rds")
 
 #     data <- merge(data.table(area_code = areas),
 #                   fbs[year==y & com_code==j,
-#                       .(area_code, production, dom_use, total_use, dom_share = production / total_use)],
+#                       .(area_code, production, domestic_use, use, dom_share = production / use)],
 #                   by = "area_code", all = TRUE)
-#     data[is.na(dom_use), dom_use := 0]
-#     data[is.na(total_use), total_use := 0]
+#     data[is.na(domestic_use), domestic_use := 0]
+#     data[is.na(use), use := 0]
 #     data[is.na(dom_share), dom_share := 0]
 # 
-#     denom <- data$total_use
+#     denom <- data$use
 #     denom[denom == 0] <- 1
 #     mat <- mapping_reex[[j]]
 #     mat <- t(t(mat) / denom)
 #     mat <- diag(nrow(mat)) - mat
 #     mat <- solve(mat)
 #     mat <- mat * data$dom_share
-#     mat <- t(t(mat) * data$dom_use)
+#     mat <- t(t(mat) * data$domestic_use)
 # 
 #     mapping_reex[[j]] <- mat
 #   }

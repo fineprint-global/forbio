@@ -7,6 +7,7 @@ library(Matrix)
 folder_forbio <- "/mnt/nfs_fineprint/tmp/forbio/"
 io_labels <- fread(file=paste0(folder_forbio,"io_labels.csv"))
 fd_labels <- fread(file=paste0(folder_forbio,"fd_labels.csv"))
+# fd_labels <- unique(fd_labels[, .(area_code, iso3c, area, continent)])
 regions <- fread(file=paste0(folder_forbio,"regions.csv"))
 items <- fread(file=paste0(folder_forbio,"items.csv"))
 folder_rex <- "/mnt/nfs_fineprint/tmp/rex/"
@@ -33,7 +34,7 @@ Y_rex <- readRDS(paste0(folder_rex, "REX3_", yr, "/Y.rds"))
 y_rex <- as.matrix(Y_rex)[, regions_rex$country==country]
 Z_b <- readRDS(paste0(folder_forbio,"/forbio-rex/Z_b_", yr, ".rds"))
 Y_forbio <- readRDS(paste0(folder_forbio,"/Y.rds"))
-y_forbio <- Y_forbio[[as.character(yr)]][,fd_labels$iso3c==iso]
+y_forbio <- Y_forbio[[as.character(yr)]]
 
 
 # Derive A_b ------------------
@@ -52,16 +53,6 @@ e[, cf := cf$cf[match(e$iso3c, cf$iso3c)]]
 e[is.na(cf) | roundwood != 1, cf := 0]
 
 
-wood_data <- data.table(
-  commodity = c("Fibreboard", "Industrial roundwood, coniferous", "Industrial roundwood, non-coniferous",
-                "OSB", "Paper and paperboard", "Particle board", "Plywood", "Sawnwood, coniferous",
-                "Sawnwood, non-coniferous", "Veneer sheets", "Wood charcoal", "Wood chips and particles",
-                "Wood fuel", "Wood pellets and other agglomerates"),
-  category = c("Boards & panels", "Roundwood", "Roundwood", "Boards & panels", "Paper", "Boards & panels", 
-               "Boards & panels", "Sawnwood", "Sawnwood", "Boards & panels", "Wood fuels", "Wood fuels", "Wood fuels", "Wood fuels")
-)
-
-
 
 # Footprint calculations
 
@@ -69,11 +60,46 @@ wood_data <- data.table(
 part3 <- t(t(L_rex) * y_rex)
 part2 <- A_b %*% part3
 part1 <- t(t(e[, roundwood] * L_forbio) * rowSums(part2))
+part1e <- as(t(t(e[, roundwood] * L_forbio) * y_forbio[, fd_labels$iso3c==iso & fd_labels$fd=="energy use"]), "TsparseMatrix")
 # part1_secondary <- t(t(e[, secondary] * L_forbio) * rowSums(part2))
 # part1_biodiv <- t(t(e[, cf] * L_forbio) * rowSums(part2))
 
+# check
+data <- data.table(io_labels, part2 = round(rowSums(part2)), L = round(colSums(e[, roundwood] * L_forbio), 2))
+data %>% group_by(item) %>% summarise(max= max(L), min = min(L), mean = round(mean(L),2), median = median(L)) %>% View()
+
 
 # restructure and save part1 -------
+colnames(part1e) <- rownames(part1e) <- short_index <- paste0(io_labels$iso3c, "_", io_labels$item)
+results_e <- data.table(origin = rownames(part1e)[part1e@i + 1], 
+                        target = colnames(part1e)[part1e@j + 1], 
+                        value = part1e@x)
+results_e[,`:=`(iso_origin = str_sub(origin, 1, 3),
+                item_origin = str_sub(origin, 5, 100),
+                iso_intermed = str_sub(target, 1, 3),
+                item_intermed = str_sub(target, 5, 100),
+                consumer = country,
+                year = yr,
+                value = value)]
+
+# add auxiliary info on origin and target commodities
+results_e[,`:=`(continent_origin = io_labels$continent[match(results_e$iso_origin, io_labels$iso3c)],
+                continent_intermed = io_labels$continent[match(results_e$iso_intermed, io_labels$iso3c)])]
+results_e[,`:=`(item_group_intermed = items$item_group[match(results_e$item_intermed, items$item)])]
+
+# reorder columns
+results_e <- results_e %>%
+  mutate(value = round(value)) %>% 
+  filter(value > 0) %>% 
+  select(-origin, -target) %>% 
+  relocate(c(consumer, year, continent_origin), .before = iso_origin) %>% 
+  relocate(continent_intermed, .before = iso_intermed) %>% 
+  relocate(value, .after = item_group_intermed)
+
+fwrite(results_e, paste0("output/",iso,"/",iso,"_",yr,"_part1e_roundwood.csv"))
+
+
+
 colnames(part1) <- rownames(part1) <- short_index <- paste0(io_labels$iso3c, "_", io_labels$item)
 part1 <- as(part1, "TsparseMatrix")
 results1 <- data.table(origin = rownames(part1)[part1@i + 1], 
@@ -90,7 +116,7 @@ results1[,`:=`(iso_origin = str_sub(origin, 1, 3),
 # add auxiliary info on origin and target commodities
 results1[,`:=`(continent_origin = io_labels$continent[match(results1$iso_origin, io_labels$iso3c)],
                 continent_intermed = io_labels$continent[match(results1$iso_intermed, io_labels$iso3c)])]
-results1[,`:=`(item_group_intermed = wood_data$category[match(results1$item_intermed, wood_data$commodity)])]
+results1[,`:=`(item_group_intermed = items$item_group[match(results1$item_intermed, items$item)])]
 
 # reorder columns
 results1 <- results1 %>%
@@ -105,6 +131,9 @@ fwrite(results1, paste0("output/",iso,"/",iso,"_",yr,"_part1_roundwood.csv"))
 
 
 # restructure and save part2 -------
+rex_ind <- fread("inst/forbio-rex/rex_industries.csv")
+rex_prod <- read.csv("inst/forbio-rex/rex_products.csv")
+rex_ind$industry <- rex_prod$items
 colnames(part2) <- paste0(io_labels_rex$area, "_", io_labels_rex$product)
 rownames(part2) <- paste0(io_labels$iso3c, "_", io_labels$item)
 part2 <- as(part2, "TsparseMatrix")
@@ -121,7 +150,8 @@ results2[,`:=`(continent_intermed = io_labels$continent[match(results2$iso_inter
                country_intermed = io_labels$area[match(results2$iso_intermed, io_labels$iso3c)],
                iso_final = regions_rex$iso3c[match(results2$country_final, regions_rex$country)])]
 results2[,`:=`(continent_final = regions_rex$continent[match(results2$iso_final, regions_rex$iso3c)])]
-results2[,`:=`(item_group_intermed = wood_data$category[match(results2$item_intermed, wood_data$commodity)])]
+results2[,`:=`(item_group_intermed = items$item_group[match(results2$item_intermed, items$item)])]
+results2[,`:=`(item_group_final = rex_ind$group[match(results2$item_final, rex_ind$industry)])]
 
 # reorder columns
 results2 <- results2 %>%
@@ -159,7 +189,7 @@ results1[iso_intermed==iso, continent_intermed := country]
 links1 <- results1[, .(value = sum(value)), by = .(item_origin, continent_origin)]
 links2 <- results1[, .(value = sum(value)), by = .(continent_origin, continent_intermed)]
 links3 <- results1[, .(value = sum(value)), by = .(continent_intermed, item_group_intermed)]
-links4 <- results2[, .(value = sum(value)), by = .(item_group_intermed,item_final)]
+links4 <- results2[, .(value = sum(value)), by = .(item_group_intermed,item_group_final)]
 # links4[, consumer := "Construction"]
 
 links1[, item_origin := paste0(item_origin, " ")]
@@ -173,7 +203,7 @@ links2[, continent_origin := paste0(continent_origin, " ")]
 all_nodes <- unique(c(links1$item_origin, links1$continent_origin, 
                       links2$continent_origin, links2$continent_intermed,
                       links3$continent_intermed, links3$item_group_intermed,
-                      links4$item_group_intermed, links4$item_final))
+                      links4$item_group_intermed, links4$item_group_final))
 nodes <- data.frame(name = all_nodes)
 
 # Create the Links data frame
@@ -187,7 +217,7 @@ links <- rbind(links, links3[, .(source = match(continent_intermed, all_nodes) -
                                  target = match(item_group_intermed, all_nodes) - 1,
                                  value = value)])
 links <- rbind(links, links4[, .(source = match(item_group_intermed, all_nodes) - 1,
-                                 target = match(item_final, all_nodes) - 1,
+                                 target = match(item_group_final, all_nodes) - 1,
                                  value = value)])
 
 # Define colors

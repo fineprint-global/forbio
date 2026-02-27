@@ -1,28 +1,28 @@
-com_code,item,unit
-c01,"Industrial roundwood, coniferous",m3
-c02,"Industrial roundwood, non-coniferous",m3
-c03,Wood fuel,m3
-c04,"Sawnwood, coniferous",m3
-c05,"Sawnwood, non-coniferous",m3
-c06,Veneer sheets,m3
-c07,Plywood,m3
-c08,Fibreboard,m3
-c09,Particle board ,m3
-c10,OSB,m3
-c11a,Chemical wood pulp,t
-c11b,Mechanical and semi-chemical wood pulp,t
-c11c,Pulp from fibres other than wood,t
-c11d,Dissolving wood pulp,t
-c12,Recovered paper,t
-c13,Recovered fibre pulp,t
-c14,Paper and paperboard,t
-c15,Wood pellets and other agglomerates,t
-c16,Wood charcoal,t
-c17,Wood chips and particles,m3
-c18,Wood residues,m3
-c19,Post-consumer wood,t
-c20,Black liquor,t
-c21,Laminated timber,m3
-c22,Furniture,
-c23,Prefabricated buildings,
-c24,Wood products nes,
+com_code,item,unit,item_group
+c01,"Industrial roundwood, coniferous",m3,"Roundwood"
+c02,"Industrial roundwood, non-coniferous",m3,"Roundwood"
+c03,Wood fuel,m3,"Wood fuels"
+c04,"Sawnwood, coniferous",m3,"Sawnwood"
+c05,"Sawnwood, non-coniferous",m3,"Sawnwood"
+c06,Veneer sheets,m3,"Boards & panels"
+c07,Plywood,m3,"Boards & panels"
+c08,Fibreboard,m3,"Boards & panels"
+c09,Particle board,m3,"Boards & panels"
+c10,OSB,m3,"Boards & panels"
+c11a,Chemical wood pulp,t,"Pulp"
+c11b,Mechanical and semi-chemical wood pulp,t,"Pulp"
+c11c,Pulp from fibres other than wood,t,"Pulp"
+c11d,Dissolving wood pulp,t,"Pulp"
+c12,Recovered paper,t,"Paper"
+c13,Recovered fibre pulp,t,"Pulp"
+c14,Paper and paperboard,t,"Paper"
+c15,Wood pellets and other agglomerates,t,"Wood fuels"
+c16,Wood charcoal,t,"Wood fuels"
+c17,Wood chips and particles,m3,"Wood fuels"
+c18,Wood residues,m3,"Wood fuels"
+c19,Post-consumer wood,t,"Post-consumer wood"
+c20,Black liquor,t,"Wood fuels"
+c21,Laminated timber,m3,"Wood products"
+c22,Furniture,,"Wood products"
+c23,Prefabricated buildings,,"Wood products"
+c24,Wood products nes,,"Wood products"

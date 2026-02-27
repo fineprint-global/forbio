@@ -1,13 +1,13 @@
 
 library("data.table")
-library(tidyverse)
+library("tidyverse")
 source("R/01_tidy_functions.R")
 
 regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
 items <- fread("inst/items.csv")[1:23]
+processes <- fread("inst/processes.csv")
 
-years <- 1995:2023
 
 # Supply ------------------------------------------------------------------
 
@@ -29,9 +29,9 @@ sup_fbs <- merge(
 
 # Create supply table template for p04-p07
 sup <- data.table(expand.grid(area_code = c(regions$area_code), year = years,
-                                  com_code = unique(sup_structure$com_code)))
+                              com_code = unique(sup_structure$com_code)))
 sup[, `:=`(area = regions$area[match(sup$area_code, regions$area_code)],
-               item = items$item[match(sup$com_code, items$com_code)])]
+           item = items$item[match(sup$com_code, items$com_code)])]
 sup <- merge(
   sup[, .(area_code, area, year, com_code, item)],
   sup_structure[, .(proc_code, process, com_code, item, type)],
@@ -75,13 +75,13 @@ shares <- merge(shares, sup_structure[type=="100%", c("proc_code", "com_code")],
                 by = "proc_code", all.x = TRUE)
 
 shares <- merge(shares, fbs[, .(area_code, year, com_code, production)],
-  by = c("area_code", "com_code"), allow.cartesian = TRUE)
+                by = c("area_code", "com_code"), allow.cartesian = TRUE)
 
 ## Step 3a
 # Derive roundwood equivalents (rwe) and calculate process-specific byproducts production
 shares[, rwe := production / product]
 shares[, `:=`(chips = round(chips * rwe), residues = round(residues * rwe),
-  product = production, production = NULL, rwe = NULL)]
+              product = production, production = NULL, rwe = NULL)]
 
 ## Step 3b
 # Comparison with reported (FBS) data
@@ -97,8 +97,8 @@ shares <- merge(shares, fbs[com_code=="c18", .(area_code, year, residues_fbs = p
                 by = c("area_code","year"), all.x = TRUE)
 
 # Calculate (FBS) reported scaled production
-shares[, `:=`(chips_scaled = chips_fbs*(chips/chips_total), 
-              residues_scaled = residues_fbs*(residues/residues_total))]
+shares[, `:=`(chips_scaled = round(chips_fbs*(chips/chips_total)), 
+              residues_scaled = round(residues_fbs*(residues/residues_total)))]
 
 ## Step 3c
 # Calculate gaps (FBS < MB ; negative values)
@@ -130,9 +130,9 @@ sup_reported[proc_code %in% c("p04","p05","p06","p07") & com_code=="c17" & is.fi
 sup_reported[, `:=`(chips = NULL)]
 
 chips_pxy <- merge(unique(shares[!is.na(chips_surplus) & chips_surplus >= 0,
-                             .(area_code, proc_code = "pxy", year, com_code = "c17", production = chips_surplus, 
-                               process = "Unknown source", type = NA)]), unique(sup[, .(area_code, area, com_code, item)]), 
-               by = c("area_code", "com_code"), all.x = TRUE)
+                                 .(area_code, proc_code = "pxy", year, com_code = "c17", production = chips_surplus, 
+                                   process = "Unknown source", type = NA)]), unique(sup[, .(area_code, area, com_code, item)]), 
+                   by = c("area_code", "com_code"), all.x = TRUE)
 chips_pxy <- chips_pxy %>% 
   group_by(area_code, com_code, proc_code, year, process, type, area, item) %>%
   summarize(production = na_sum(production))
@@ -149,9 +149,9 @@ sup_reported[proc_code %in% c("p04","p05","p06","p07") & com_code=="c18" & is.fi
 sup_reported[, `:=`(residues = NULL)]
 
 residues_pxy <- merge(unique(shares[!is.na(residues_surplus) & residues_surplus >= 0,
-                                 .(area_code, proc_code = "pxy", year, com_code = "c18", production = residues_surplus, 
-                                   process = "Unknown source", type = NA)]), unique(sup[, .(area_code, area, com_code, item)]), 
-                   by = c("area_code", "com_code"), all.x = TRUE)
+                                    .(area_code, proc_code = "pxy", year, com_code = "c17", production = residues_surplus, 
+                                      process = "Unknown source", type = NA)]), unique(sup[, .(area_code, area, com_code, item)]), 
+                      by = c("area_code", "com_code"), all.x = TRUE)
 residues_pxy <- residues_pxy %>% 
   group_by(area_code, com_code, proc_code, year, process, type, area, item) %>%
   summarize(production = na_sum(production))
@@ -168,11 +168,11 @@ sup_reported[proc_code %in% c("p04","p05","p06","p07") & com_code=="c17" & is.fi
 sup_reported[, `:=`(chips_scaled = NULL)]
 
 sup_bal <- merge(sup, shares[, .(area_code, proc_code, year, chips_gap)],
-                      by = c("area_code", "proc_code", "year"), all = TRUE)
+                 by = c("area_code", "proc_code", "year"), all = TRUE)
 
 sup_bal[, `:=`(production = 0)]
 sup_bal[proc_code %in% c("p04","p05","p06","p07") & com_code=="c17" & is.finite(chips_gap), 
-             production := chips_gap]
+        production := chips_gap]
 sup_bal[, `:=`(chips_gap = NULL)]
 
 # Allocation of byproducts - Case 3A: total gap chips
@@ -188,7 +188,7 @@ sup_bal[, `:=`(chips_gap = NULL)]
 # If there is residues_gap, allocate residues_scaled to process in "sup_reported"
 # And allocate residues_gap to process in "sup_bal"
 sup_reported <- merge(sup_reported, shares[!is.na(residues_gap) & residues_gap < 0, 
-                                  .(area_code, proc_code, year, residues_scaled)], 
+                                           .(area_code, proc_code, year, residues_scaled)], 
                       by = c("area_code", "proc_code", "year"), all = TRUE)
 sup_reported[proc_code %in% c("p04","p05","p06","p07") & com_code=="c18" & is.finite(residues_scaled), 
              production := residues_scaled]
@@ -211,7 +211,7 @@ rm(chips_pxy, residues_pxy)
 cat("\nStep 4: Merge intermediary supply totals into one.\n")
 
 sup <- merge(sup_reported, sup_bal[, .(com_code, item, area_code, area, year, proc_code, process, type, production_bal = production)], 
-                 by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type"), all = TRUE)
+             by = c("com_code", "item", "area_code", "area", "year", "proc_code", "process", "type"), all = TRUE)
 sup[, `:=`(production = na_sum(production, production_bal))]
 sup[, `:=`(production_bal = NULL)]
 
@@ -224,11 +224,18 @@ cat("\nStep 5: Adapt and re-balance FBS.\n")
 fbs <- merge(fbs, sup[, list(production_new = na_sum(production)), 
   by = c("area_code", "com_code", "year")], by = c("area_code", "com_code", "year"),
   all = TRUE)
+
 fbs[, bal_byprod := round(na_sum(production_new, -production))]
-fbs[, `:=`(total_supply = na_sum(production, bal_byprod, imports), bal_prod = 0,
-  dom_supply = na_sum(production, bal_byprod, imports, -exports), production_new = NULL)]
-fbs[dom_supply < 0, `:=`(bal_prod = -dom_supply, dom_supply = 0, 
-  total_supply = na_sum(production, bal_byprod, bal_prod, imports))]
+
+fbs[, `:=`(bal_prod = 0, production_new = NULL)]
+fbs[na_sum(production, bal_byprod, imports, -exports) < 0, 
+    `:=`(bal_prod = -na_sum(production, bal_byprod, imports, -exports))]
+
+fbs[, `:=`(domestic_supply = na_sum(production, bal_byprod, bal_prod))]
+fbs[, `:=`(supply = na_sum(domestic_supply, imports))]
+fbs[, `:=`(domestic_use = na_sum(supply, -exports))]
+fbs[, `:=`(use = na_sum(domestic_use, exports))]
+
 
 
 # Update Supply  -----------------------------------------------------------

@@ -34,3 +34,6 @@ p15;Pellet and agglomerate production;c03;Wood fuel;0.15;cf_pellets
 p15;Pellet and agglomerate production;c17;Wood chips and particles;0.2;cf_pellets
 p15;Pellet and agglomerate production;c18;Wood residues;0.65;cf_pellets
 p16;Charcoal production;c03;Wood fuel;1;cf
+p18;Wood chips production;c01;Industrial roundwood, coniferous;1;cf
+p18;Wood chips production;c02;Industrial roundwood, non-coniferous;1;cf
+p18;Wood chips production;c03;Wood fuel;1;cf

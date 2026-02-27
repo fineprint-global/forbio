@@ -1,4 +1,8 @@
 
+# define years to be compiled
+years <- 1995:2024
+
+
 # Rename variables in a datatable, drop unspecified ones
 dt_rename <- function(x, rename, drop = TRUE) {
 

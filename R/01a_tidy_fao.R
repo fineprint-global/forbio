@@ -203,6 +203,8 @@ fore_prod <- fore_prod[(imports + exports + production) > 0]
 
 # Convert FAO items to FORBIO products ------------------------------------------------
 fore_prod[, com_code := items_fao$com_code[match(fore_prod$item_code, items_fao$fao_code)]]
+fore_prod[, forbio := TRUE]
+fore_prod[is.na(com_code), forbio := FALSE]
 fore_prod[is.na(com_code), com_code := subproducts$com_code[match(fore_prod[is.na(com_code), item_code], subproducts$item_code)]]
 
 # Aggregate the trade and production metrics by the defined groups
@@ -210,7 +212,7 @@ fore_prod <- fore_prod[, .(
   exports = sum(exports, na.rm = TRUE),
   imports = sum(imports, na.rm = TRUE),
   production = sum(production, na.rm = TRUE)
-), by = c("area_code", "area", "com_code", "item_code", "item", "year", "unit")]
+), by = c("area_code", "area", "com_code", "item_code", "item", "year", "unit", "forbio")]
 
 setorder(fore_prod, area_code, com_code, year)
 
@@ -232,14 +234,10 @@ fore_trad <- fore_trad[!partner_code %in% c(252,254),]
 
 # Country / Area adjustments
 for(col in c("reporter_code", "partner_code")) {
-  fore_trad <- area_kick(fore_trad, code = 351, pattern = "China",
-    groups = TRUE, col = col)
-  fore_trad <- area_kick(fore_trad, code = 30, pattern = "Antarctica",
-    col = col)
-  fore_trad <- area_merge(fore_trad, orig = 62, dest = 238,
-    pattern = "Ethiopia", col = col)
-  fore_trad <- area_merge(fore_trad, orig = 206, dest = 276,
-    pattern = "Sudan", col = col)
+  fore_trad <- area_kick(fore_trad, code = 30, pattern = "Antarctica", col = col)
+  fore_trad <- area_merge(fore_trad, orig = 351, dest = 41, pattern = "China", col = col)
+  fore_trad <- area_merge(fore_trad, orig = 62, dest = 238, pattern = "Ethiopia", col = col)
+  fore_trad <- area_merge(fore_trad, orig = 206, dest = 276, pattern = "Sudan", col = col)
   fore_trad <- area_fix(fore_trad, regions, col = col)
 }
 
@@ -263,4 +261,3 @@ cat("Aggregation from", length(item_match), "to",
 
 # Store
 saveRDS(fore_trad, "input/fore_trad_tidy.rds")
-rm(fore_trad, item_match)

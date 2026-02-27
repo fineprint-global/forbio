@@ -5,9 +5,9 @@ p03;Wood fuel production;c03;Wood fuel;100%
 p04;Sawmill industry, coniferous;c04;Sawnwood, coniferous;100%
 p04;Sawmill industry, coniferous;c17;Wood chips and particles;cf
 p04;Sawmill industry, coniferous;c18;Wood residues;cf
-p05;Sawmill industry, non-coniferous;c05;Sawnwood, non-coniferous all;100%
-p05;Sawmill industry, non-coniferous all;c17;Wood chips and particles;cf
-p05;Sawmill industry, non-coniferous all;c18;Wood residues;cf
+p05;Sawmill industry, non-coniferous;c05;Sawnwood, non-coniferous;100%
+p05;Sawmill industry, non-coniferous;c17;Wood chips and particles;cf
+p05;Sawmill industry, non-coniferous;c18;Wood residues;cf
 p06;Veneer production;c06;Veneer sheets;100%
 p06;Veneer production;c17;Wood chips and particles;cf
 p06;Veneer production;c18;Wood residues;cf
@@ -32,3 +32,4 @@ p14;Paper and paperboard production;c14;Paper and paperboard;100%
 p15;Pellet and agglomerate production;c15;Wood pellets and other agglomerates;100%
 p16;Charcoal production;c16;Wood charcoal;100%
 p17;Wood recovery;c19;Post-consumer wood;100%
+p18;Wood chips production;c17;Wood chips and particles;cf
