@@ -117,16 +117,17 @@ btd_cast <- mclapply(years, function(x, btd_x) {
   out <- data.table::dcast(merge(template,
                                  btd_x[year == x, .(from_code, to_code, com_code, value)],
                                  by = c("from_code", "to_code", "com_code"), all.x = TRUE),
-                           from_code + com_code ~ to_code,
+                           to_code + com_code ~ from_code,
                            value.var = "value", fun.aggregate = sum, na.rm = TRUE, fill = 0)
 
   return(Matrix(data.matrix(out[, c(-1, -2)]), sparse = TRUE,
-                dimnames = list(paste0(out$from_code, "-", out$com_code),
+                dimnames = list(paste0(out$to_code, "-", out$com_code),
                                 colnames(out)[c(-1, -2)])))
 
 }, btd_x = btd[, .(year, from_code, to_code, com_code, value)], mc.cores = detectCores() - 2)
 
 names(btd_cast) <- years
+
 
 # # Get commodities and their positions from total supply for domestic use
 # comms <- gsub("(^[0-9]+)-(c[0-9]+)", "\\2", rownames(btd_cast[[1]]))
@@ -221,14 +222,14 @@ mr_use <- mcmapply(function(x, y) {
   R  <- ncol(y)     # number of regions
   P  <- RP / R      # processes
   
-  # Expand x and y to dimension (R * C) × (R * P) = 23001 × 22253
+  # Expand x and y to dimension (R * C) × (R * P) = 5060 × 4620
   
   # Expand x: replicate each commodity row for each region
-  # dim(x) = C × (R * P) = 123 × 22253
+  # dim(x) = C × (R * P) = 23 × 4620
   X_expanded <- kronecker(Matrix::Matrix(1, R, 1), x)
   
   # Expand y: replicate supply shares for each process
-  # dim(y) = (R * C) × R = 23001 × 187
+  # dim(y) = (R * C) × R = 5060 × 220
   Y_expanded <- kronecker(y, Matrix::Matrix(1, 1, P))
   Y_expanded <- Y_expanded[, order(rep(1:ncol(y), each = P))]
   
@@ -245,14 +246,21 @@ saveRDS(mr_use, "/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 
 # Final Demand -----------------------------
 
+# move negatives to a balancing element
+# use_fd[, `:=`(balancing = pmin(material_use, 0), material_use = pmax(material_use, 0))]
+balancing <- use_fd[material_use < 0]
+use_fd[, `:=`(material_use = pmax(material_use, 0))]
+
 # Template to always get full tables
 template <- data.table(expand.grid(
   area_code = areas, com_code = commodities,
+  # variable = c("material_use", "energy_use", "balancing"),
   variable = c("material_use", "energy_use"),
   stringsAsFactors = FALSE))
 setkey(template, area_code, com_code, variable)
 
 use_fd <- melt(use_fd[, .(year, area_code, com_code,
+  # material_use, energy_use, balancing)],
   material_use, energy_use)],
   id.vars = c("year", "area_code", "com_code"))
 
@@ -264,6 +272,17 @@ use_fd_cast <- mclapply(years, function(x, use_fd_x) {
     by = c("area_code", "com_code", "variable"), all.x = TRUE),
     com_code ~ area_code + variable,
     value.var = "value", fun.aggregate = sum, na.rm = TRUE, fill = 0)
+  
+  # Make sure the columns are sorted correctly 
+  cols <- colnames(out)[-1]
+  area_codes <- sort(unique(template$area_code))
+  ordered_cols <- c("com_code",
+                    unlist(lapply(area_codes, function(ac) {
+                      # paste0(ac, c("_material_use", "_energy_use", "_balancing"))
+                      paste0(ac, c("_material_use", "_energy_use"))
+                    })))
+  ordered_cols <- ordered_cols[ordered_cols %in% colnames(out)]
+  out <- out[, ..ordered_cols]
 
   Matrix(data.matrix(out[, -1]), sparse = TRUE,
     dimnames = list(out$com_code, colnames(out)[-1]))
@@ -314,3 +333,4 @@ mr_use_fd <- lapply(mr_use_fd, round)
 names(mr_use_fd) <- years
 
 saveRDS(mr_use_fd, "/mnt/nfs_fineprint/tmp/forbio/Y.rds")
+saveRDS(balancing, "/mnt/nfs_fineprint/tmp/forbio/balancing.rds")

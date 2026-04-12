@@ -282,10 +282,9 @@ cf_average[is.na(cf_3) | cf_3 == 0, cf_3 := cf3c]
 cf_average[, `:=`(cf1c = NULL, cf2c = NULL, cf3c = NULL)]
 
 # apply continental average for shares where no country value available
-cf_average[is.na(c08_1_share), c08_1_share := 0]
-cf_average[is.na(c08_2_share), c08_2_share := 0]
-cf_average[is.na(c08_3_share), c08_3_share := 0]
-cf_average[, `:=`(mean_s1 = mean(c08_1_share), mean_s2 = mean(c08_2_share), mean_s3 = mean(c08_3_share)), by = continent]
+cf_average[, `:=`(mean_s1 = mean(c08_1_share, na.rm=TRUE), 
+                  mean_s2 = mean(c08_2_share, na.rm=TRUE), 
+                  mean_s3 = mean(c08_3_share, na.rm=TRUE)), by = continent]
 rowsums_means <- rowSums(cf_average[,.(mean_s1, mean_s2, mean_s3)])
 cf_average[, `:=`(mean_s1 = mean_s1 / rowsums_means, mean_s2 = mean_s2 / rowsums_means, mean_s3 = mean_s3 / rowsums_means)]
 cf_average[rowSums(cf_average[,.(c08_1_share, c08_2_share, c08_3_share)]) == 0, 
@@ -428,13 +427,23 @@ cf_missing <- unique(cf_raw[com_code %in% c("c01", "c02", "c03", "c17", "c18"),
   .(area_code, area, com_code, item)])
 cf_missing[, `:=` (unit = "m3rw/m3p", cf = "1", cf_type = "cf_use")]
 
+
+# Add CF for wood chips and residues, assuming residues to have only 85% of the density of wood chips
+cf_chips <- fread("inst/cf_density_tidy.csv")[com_code=="c17" & unit=="m3/m3", .(area_code, cf)]
+cf_chips <- merge(unique(cf_raw[com_code %in% c("c17", "c18"),
+                                .(area_code, area, com_code, item)]),
+                  cf_chips, by = c("area_code"), all.x = TRUE)
+cf_chips[, `:=` (unit = "m3rw/m3p", cf_type = "cf_use")]
+cf_chips <- cf_chips[!is.na(area_code)]
+cf_chips[com_code=="c18", cf := cf / 0.85]
+
 # Create CFs for c19 from own assumption CF is 1.5 m3/tonne
 cf_postconswood <- unique(cf_raw[com_code == "c15",
   .(area_code, area, com_code, item, unit, cf_type)])
 cf_postconswood[, `:=` (cf = 1.5, com_code = "c19", item = products$item[products$com_code == "c19"], literature = "Own assumption")]
 
 # Write final cf_use_tidy as csv
-cf_use <- rbind(cf_use_prep, cf_osb, cf_missing, cf_postconswood, fill = TRUE)
+cf_use <- rbind(cf_use_prep, cf_osb, cf_missing, cf_postconswood, cf_chips, fill = TRUE)
 cf_use <- cf_use[, `:=`(subitem = NULL, subcom_code = NULL)]
 cf_use <- cf_use[is.na(literature), `:=` (literature = "Own assumption")]
 cf_use <- unique(cf_use[order(cf_use$com_code, cf_use$area_code),])

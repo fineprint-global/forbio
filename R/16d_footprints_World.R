@@ -164,7 +164,7 @@ fwrite(results1c, paste0("output/",iso,"/",iso,"_",yr,"_construction_part1_biodi
 
 
 # restructure and save part2 -------
-part2 <- readRDS(paste0("output/",iso,"/",iso,"_",yr,"_part2.rds"))
+part2 <- readRDS(paste0("output/",iso,"/",yr,"_part2.rds"))
 colnames(part2) <- paste0(io_labels_rex$area, "_", io_labels_rex$product)
 rownames(part2) <- paste0(io_labels$iso3c, "_", io_labels$item)
 part2 <- as(part2, "TsparseMatrix")

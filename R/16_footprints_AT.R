@@ -22,12 +22,14 @@ e[, roundwood := 1]
 e[!com_code %in% c("c01","c02","c03"), roundwood := 0]
 e[, secondary := 1]
 e[!com_code %in% c("c12","c19"), secondary := 0]
+items <- fread("inst/items.csv")[1:23]
 
 
 # Set parameter ---------------------------------------------------------------------
 # define country
 area <- "Austria"
 iso <- regions$iso3c[regions$area==area]
+code <- regions$area_code[regions$area==area]
 
 # define extension
 extensions <- c("roundwood", "secondary")
@@ -71,24 +73,32 @@ yr <- 2020
 # fwrite(at_exports, "output/AUT/exports.csv")
 
 
-# comparison of import data ---------------------------------------------------------------------
+
+
+# comparison of trade data ---------------------------------------------------------------------
 btd_final <- readRDS("data/btd_final.rds")
 btd_final[, `:=`(item = io[1:23, item][match(btd_final$com_code, io[1:23, com_code])],
                  from = regions$area[match(btd_final$from_code, regions$area_code)],
                  to = regions$area[match(btd_final$to_code, regions$area_code)])]
+btd_bal <- readRDS("data/btd_bal.rds")
+btd_bal[, `:=`(from = regions$area[match(btd_bal$from_code, regions$area_code)],
+               to = regions$area[match(btd_bal$to_code, regions$area_code)],
+               item = items$item[match(btd_bal$com_code, items$com_code)])]
 btd <- readRDS("data/btd.rds")
 mr_use <- readRDS("/mnt/nfs_fineprint/tmp/forbio/mr_use.rds")
 
+
+# comparison of import data ---------------------------------------------------------------------
 results <- data.table()
 for(yr in years){
-  at_btd <- btd[year==yr & to==area & round(value) != 0]
+  at_btd <- btd[year==yr & to==area & round(value_fao) != 0]
   at_btd_final <- btd_final[year==yr & from!=area & to==area & round(value) != 0]
   at_use <- as.matrix(mr_use[[as.character(yr)]][, su$iso3c==iso])
   at_y <- Y[[as.character(yr)]][, fd$area==area]
   at_use <- cbind(io, use = rowSums(at_use) + rowSums(at_y))
   
   results <- rbindlist(list(results, 
-                            at_btd[,.(from_code,from,com_code,item,year,source="FAO_btd",value=round(value))],
+                            at_btd[,.(from_code,from,com_code,item,year,source="FAO_btd",value=round(value_fao))],
                             at_btd_final[,.(from_code,from,com_code,item,year,source="FORBIO_btd",value=round(value))],
                             at_use[round(use) != 0 & area != "Austria",
                                    .(from_code=area_code,from=area,com_code,item,year=yr,source="FORBIO_use",value=round(use))]))
@@ -109,11 +119,11 @@ fwrite(results, paste0("output/",iso,"/imports.csv"))
 
 
 # comparison of export data ---------------------------------------------------------------------
-
 results <- data.table()
 for(yr in years){
-  at_btd <- btd[year==yr & from==area & round(value) != 0]
+  at_btd <- btd[year==yr & from==area & round(value_max) != 0]
   at_btd_final <- btd_final[year==yr & from==area & to!=area & round(value) != 0]
+  at_btd_bal <- btd_bal[year==yr & from==area & to!=area & round(value) != 0]
   
   at_exp <- as.matrix(mr_use[[as.character(yr)]][io$iso3c==iso, su$iso3c!=iso])
   rownames(at_exp) <- io$com_code[io$iso3c==iso]
@@ -134,23 +144,27 @@ for(yr in years){
   at_exp[, value := value.x + value.y]
   
   results <- rbindlist(list(results, 
-                            at_btd[,.(to_code,to,com_code,item,year,source="FAO_btd",value=round(value))],
+                            at_btd[,.(to_code,to,com_code,item,year,source="FAO_btd",value=round(value_fao))],
+                            at_btd[,.(to_code,to,com_code,item,year,source="BACI_btd",value=round(value_baci))],
                             at_btd_final[,.(to_code,to,com_code,item,year,source="FORBIO_btd",value=round(value))],
+                            at_btd_bal[,.(to_code,to,com_code,item,year,source="btd_bal",value=round(value))],
                             at_exp[round(value) != 0, .(to_code=area_code,to=area,com_code,item,year=yr,source="FORBIO_use",value=round(value))]))
 }
 
 # calculate average and write results
-results <- results %>% 
+results_yr <- results %>% 
   spread(year, value, fill = 0)
-setDT(results)
-results[, value := round(rowMeans(.SD),2), .SDcols = c("2015", "2016", "2017")]
-fwrite(results, paste0("output/",iso,"/exports_all_years.csv"))
+setDT(results_yr)
+fwrite(results_yr, paste0("output/",iso,"/exports_all_years.csv"))
 
-results <- results %>% 
-  select(-"2015", -"2016", -"2017") %>% 
+results_23 <- results %>% 
+  filter(year==2023) %>% 
   spread(source, value, fill = 0)
-fwrite(results, paste0("output/",iso,"/exports.csv"))
+fwrite(results_23, paste0("output/",iso,"/exports_2023.csv"))
 
+results_20 <- results %>% 
+  filter(year==2020) %>% 
+  spread(source, value, fill = 0)
 
 
 # define RM function --------------------------------------------------------------

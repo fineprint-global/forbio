@@ -24,16 +24,15 @@ p11b;Mechanical and semi-chemical pulp production;c17;Wood chips and particles;c
 p11d;Dissolving pulp production;c01;Industrial roundwood, coniferous;c11d;Dissolving wood pulp;cf_pulp
 p11d;Dissolving pulp production;c02;Industrial roundwood, non-coniferous;c11d;Dissolving wood pulp;cf_pulp
 p11d;Dissolving pulp production;c17;Wood chips and particles;c11d;Dissolving wood pulp;cf_pulp
-p13;Recovered pulp production;c12;Recovered paper;c13;Recovered fibre pulp;cf
+p13;Recovered pulp production;c12;Recovered paper;c13;Recovered fibre pulp;100%
 p14;Paper and paperboard production;c11a;Chemical wood pulp;c14;Paper and paperboard;100%
 p14;Paper and paperboard production;c11b;Mechanical and semi-chemical wood pulp;c14;Paper and paperboard;100%
 p14;Paper and paperboard production;c11c;Pulp from fibres other than wood;c14;Paper and paperboard;100%
-p14;Paper and paperboard production;c12;Recovered paper;c14;Paper and paperboard;100%
 p14;Paper and paperboard production;c13;Recovered fibre pulp;c14;Paper and paperboard;cf_fill
 p15;Pellet and agglomerate production;c03;Wood fuel;c15;Wood pellets and other agglomerates;cf_pellets
 p15;Pellet and agglomerate production;c17;Wood chips and particles;c15;Wood pellets and other agglomerates;cf_pellets
 p15;Pellet and agglomerate production;c18;Wood residues;c15;Wood pellets and other agglomerates;cf_pellets
 p16;Charcoal production;c03;Wood fuel;c16;Wood charcoal;cf
-p18;Wood chips production;c01;Industrial roundwood, coniferous;c17;Wood chips and particles;
-p18;Wood chips production;c02;Industrial roundwood, non-coniferous;c17;Wood chips and particles;
-p18;Wood chips production;c03;Wood fuel;c17;Wood chips and particles;
+p18;Wood chips production;c01;Industrial roundwood, coniferous;c17;Wood chips and particles;cf
+p18;Wood chips production;c02;Industrial roundwood, non-coniferous;c17;Wood chips and particles;cf
+p18;Wood chips production;c03;Wood fuel;c17;Wood chips and particles;cf
