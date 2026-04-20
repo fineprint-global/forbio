@@ -1,7 +1,7 @@
 # The Forestry Biomass Input-Output database
 
 FORBIO provides a set of multi-regional physical supply-use and input-output tables covering the global forestry sector. The work is based on mostly freely available data from FAOSTAT and BACI.
-FORBIO currently covers 219 countries/territories + 1 RoW, 20 processes and 23 commodities for the time period 1997-2017.
+FORBIO currently covers 219 countries/territories + 1 RoW, 20 processes and 23 commodities for the time period 1995-2024.
 
 This repository provides all scripts and auxiliary data used to generate the beta version of the FORBIO database.
 The documentation is work in progress.
