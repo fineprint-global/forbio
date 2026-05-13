@@ -22,9 +22,11 @@ forestry_area <- min((forestArea - prim_biodiv), plantedForest).
 
 
 
+
 # Biodiversity ---------------------------------------------------------------------
 
 # match with CFs
+
 
 
 
