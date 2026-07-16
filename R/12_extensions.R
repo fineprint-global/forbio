@@ -63,30 +63,23 @@ forestry_df <- forestry_df %>%
     flag = ifelse(is.na(flag), "Linear interpolation", flag)
   ) %>%
   ungroup() %>%
-  filter(year >= 2010 & year <= 2023)  # TODO: provide Gloria for years back until 1995, to cover all years in the variable years
-
+  filter(year >= 1990 & year <= 2024)
 
 # estimate forestry area
-# forestry_df <- min((forestArea - prim_biodiv), plantedForest)
-
-# Estimate forestry area using element-wise minimum
+# Formula: forestry_df <- min((forestArea - prim_biodiv), plantedForest)
 forestry_df <- forestry_df %>%
   mutate(
     forestry_area = pmin(
-      `1a_forestArea` - `3a_prim_biodiv`,
+      coalesce(`1a_forestArea`, 0) - coalesce(`3a_prim_biodiv`, 0), # forestArea - prim_biodiv; treats NA as 0
       `1b_plantedForest`,
       na.rm = TRUE
     )
   )
 
-forestry_df <- merge(regions, forestry_df, by.x = "iso3c", by.y = "iso3", all.x = T, sort = F)
-
-
-
 # Emissions ---------------------------------------------------------------------
 
 # get total on-farm energy use from FAO
-energy_emissions_FAO <- readRDS("input/energy_emissions_tidy.rds") # TODO: provide tidy function for website data
+energy_emissions_FAO <- readRDS("input/energy_emissions_tidy_since_1990.rds") # TODO: provide tidy function for website data
 energy_emissions_FAO <- energy_emissions_FAO[element != "Energy use in agriculture" & 
                                                 item == "Total Energy"]
 
@@ -103,32 +96,13 @@ energy_emissions_FAO <- dcast(energy_emissions_FAO, iso3c + year ~ colname, valu
 
 energy_emissions_FAO <- merge(regions, energy_emissions_FAO, by = "iso3c", all.x = T, sort = F)
 
-# get Gloria emissions data (prepared in 00_8_gloria_intensity.R) to compute share of forestry from agriculture emissions, which needs to be substracted
-gloria_satellite_e <- readRDS("input/gloria_satellite_e.rds")
-gloria_satellite_e <- gloria_satellite_e[year %in% years]
 
-# Remove 249/Yemen "DYE" area code, as only the "YEM" area code is used in the FAO data concordance
-# gloria_satellite_e <- gloria_satellite_e[gloria_region_code != "DYE"]
+# get Gloria emissions data (prepared in 00_8_gloria_intensity.R) to compute share of forestry from agriculture emissions, which needs to be substracted
+gloria_satellite_e <- readRDS("input/gloria_satellite_since_1990.rds")
+gloria_satellite_e <- gloria_satellite_e[year %in% years]
 
 # use OECD or EDGAR for calculations
 gloria_satellite_e$gloria_e <- gloria_satellite_e$`'co2_excl_short_cycle_org_c_total_EDGAR_consistent'`
-
-# optional: view unmerged regions (should be empty)
-setdiff(unique(regions$code), unique(gloria_satellite_e$fabio_area_code))
-
-# sum up ROW regions
-# gloria_satellite_e <- rbind(
-#   gloria_satellite_e[fabio_area_code != 999],
-#   gloria_satellite_e[fabio_area_code == 999,
-#                      c(list(gloria_region_code = "ROW",
-#                             fabio_area         = "Rest of World",
-#                             gloria_region_name = "Rest of World"),
-#                        lapply(.SD, sum, na.rm = TRUE)),
-#                      by = .(year, gloria_sector_code, gloria_sector_name),
-#                      .SDcols = setdiff(names(gloria_satellite_e)[sapply(gloria_satellite_e, is.numeric)],
-#                                        c("fabio_area_code", "year", "gloria_sector_code"))
-#   ][, fabio_area_code := 999]
-# )
 
 # compute shares of each of the 23 Gloria sectors of emissions within a year and Fabio regions (XEU, XUS etc gloria regions will all get the same shares; a technological assumption)
 gloria_satellite_e[, total_e_region_year := sum(gloria_e, na.rm = TRUE), 
@@ -136,8 +110,7 @@ gloria_satellite_e[, total_e_region_year := sum(gloria_e, na.rm = TRUE),
 gloria_satellite_e[, emission_share := gloria_e / total_e_region_year]
 
 
-# Montenegro and Serbia do not have emissions data in Gloria, so Rest-of-World sector shares can be copied (only shares, not totals, so no double-counting)
-# this was done with Gloria XEU shares before, but that results in double-execution of share calculations with current filtering, so it is skipped here
+# apply ROW shares to data where there are no emissions availible
 row_shares <- gloria_satellite_e[, 
                                  .(emission_share = sum(gloria_e, na.rm = TRUE)), 
                                  by = .(year, gloria_sector_code)
@@ -150,21 +123,18 @@ row_shares[, row_share := emission_share / sum(emission_share, na.rm = TRUE),
 # Verify it sums to 1
 row_shares[, sum(emission_share), by = year]
 
-# Assign ROW shares to Montenegro and Serbia
+# Assign ROW shares to countries with no emissions data
 gloria_satellite_e[is.na(emission_share),
                    emission_share := row_shares[.SD,
                                                 on = c("year", "gloria_sector_code"),
                                                 x.row_share]]
 
-# Sanity check: the shares need to be one for all gloria countries and years
-# stopifnot(all(round(gloria_satellite_e[, .(total = sum(emission_share)), by = .(year, fabio_area_code)]$total, 12) == 1)) # small deviations due to floating-point are caught by round
+# Verify each year has all countries now
+gloria_satellite_e[, sum(emission_share), by = year]
 
 # this step splits out forestry emissions from the agriculture sector
 forestry_shares <- gloria_satellite_e[, .(
-  crop_share     = sum(emission_share[gloria_sector_code %in% 1:15]),
-  animal_share   = sum(emission_share[gloria_sector_code %in% 16:20]),
   forestry_share = sum(emission_share[gloria_sector_code == 21]),
-  fishery_share  = sum(emission_share[gloria_sector_code %in% c(22, 23)]),
   other_share = sum(emission_share[gloria_sector_code != 21])
 ), by = .(gloria_region_code, year)]
 
@@ -176,13 +146,13 @@ energy_emissions_FAO <- energy_emissions_FAO[
 
 # calculate the parts of the total assigned to forestry and agriculture (incl. fishery) respectively
 energy_emissions_FAO <- rbindlist(list(
-  energy_emissions_FAO[, .(area_code,
+  energy_emissions_FAO[, .(iso3c,
                            year,
                            sector = "Forestry", # for Forbio
                            ch4_energy_area_total = ch4_energy_area_total * forestry_share,
                            co2_energy_area_total = co2_energy_area_total * forestry_share,
                            n2o_energy_area_total = n2o_energy_area_total * forestry_share )],
-  energy_emissions_FAO[, .(area_code,
+  energy_emissions_FAO[, .(iso3c,
                            year,
                            sector = "Agriculture/fish",
                            ch4_energy_area_total = ch4_energy_area_total * other_share,
@@ -191,56 +161,65 @@ energy_emissions_FAO <- rbindlist(list(
 ))
 
 # Sort the result to original column order
-setorder(energy_emissions_FAO, area_code, year, sector)
-
-# There are 181 Fabio area codes, but FAO has data for 156 only, so that the FAO ROW account has to be further subdivided off 
-
-# display unmatched areas
-setdiff(unique(regions$area_code), unique(energy_emissions_FAO$area_code))
-fao_unassigned_areas <- c(setdiff(unique(regions$area_code), unique(energy_emissions_FAO$area_code)), 999L)
-
-# split the FAO totals by estimated GLORIA-based emissions, with the same table as the one used for forestry shares
-fao_totals_split_key <- gloria_satellite_e[
-  fabio_area_code %in% fao_unassigned_areas,
-  .(gloria_e = sum(gloria_e, na.rm = TRUE)),
-  by = .(fabio_area_code, year)
-]
-
-# calculate shares
-fao_totals_split_key[, share := gloria_e / sum(gloria_e, na.rm = TRUE), by = year]
-
-# distribute FAO ROW totals to shares of areas, by-year
-fao_totals_redistributed <- fao_totals_split_key[
-  energy_emissions_FAO[area_code == 999L],
-  on = "year",
-  allow.cartesian = TRUE
-]
-
-# calculate supplementary table with imputed emissions shares for the rest-of-world countries
-fao_totals_redistributed <- fao_totals_redistributed[, .(
-  area_code             = fabio_area_code,
-  year                  = year,
-  sector                = sector,
-  ch4_energy_area_total = ch4_energy_area_total * share,
-  co2_energy_area_total = co2_energy_area_total * share,
-  n2o_energy_area_total = n2o_energy_area_total * share
-)]
-
-# re-combine with main FAO data
-# resulting table has 181 regions, sums to the same totals as original FAO account sans forestry
-energy_emissions_FAO <- rbind(
-  energy_emissions_FAO[area_code != 999L],
-  fao_totals_redistributed
-)
+setorder(energy_emissions_FAO, iso3c, year, sector)
 
 # Keep only forestry part
 energy_emissions_FAO <- energy_emissions_FAO[sector == "Forestry"]
 
-forestry_df <- merge(forestry_df, energy_emissions_FAO, by = c("area_code", "year"), all.x = T, sort = F)
 
-forestry_df <- forestry_df %>% select(-c("area", "continent", "forbio", "baci_code", "name", "sector"))
+# load production data
+fbs <- readRDS("data/fbs_trade_bal.rds")
+fbs <- merge(regions[, -c("area", "continent", "forbio", "baci_code")], fbs, by = c("area_code"), all = T)
+fbs <- fbs[item %in% c("Industrial roundwood, coniferous", "Industrial roundwood, non-coniferous", "Wood fuel")]
+fbs <- fbs[, c("area_code", "year", "item", "com_code", "production")]
+
+fbs <- fbs %>% complete(area_code, year, nesting(item, com_code))
+fbs$production <- replace_na(fbs$production, 0)
+
+# Filter items
+items_filter <- items[item %in% c("Industrial roundwood, coniferous",
+                               "Industrial roundwood, non-coniferous",
+                               "Wood fuel"),
+                   .(item, com_code)]
+
+# build structure of result DF
+regions_years_items <- CJ(
+  area_code = regions$area_code,
+  year      = years,
+  com_code  = items_filter$com_code,
+  unique    = TRUE
+)
+
+regions_years_items <- regions[regions_years_items, on = "area_code"]
+
+# merge values to the structure DF
+result <- merge(regions_years_items, forestry_df, by.x = c("iso3c", "year"), by.y = c("iso3", "year"), all.x = T, sort = F)
+
+result <- merge(result, energy_emissions_FAO, by = c("iso3c", "year"), all.x = T, sort = F)
+
+result <- merge(result, fbs, by = c("area_code", "year", "com_code"), all.x = T)
 
 
+# calulate intensity
+
+gwp <- c(ch4 = 27, n2o = 273, co2 = 1)
+
+result$co2e <- result$ch4_energy_area_total * gwp["ch4"] + result$n2o_energy_area_total * gwp["n2o"] + result$co2_energy_area_total * gwp["co2"]
+
+result$intensity <- result$co2e / result$forestry_area
+
+# assign world-average intensities for missing data
+
+setDT(result)
+
+# Weighted world-average intensity:
+world_avg_intensity <- unique(result, by = c("area_code", "year"))[
+  is.finite(intensity),
+  sum(co2e) / sum(forestry_area)
+]
+
+# 3. Impute
+result[!is.finite(intensity) | is.na(intensity), intensity := world_avg_intensity]
 
 # Biodiversity ---------------------------------------------------------------------
 
