@@ -69,10 +69,14 @@ forestry_df <- forestry_df %>%
 # Formula: forestry_df <- min((forestArea - prim_biodiv), plantedForest)
 forestry_df <- forestry_df %>%
   mutate(
-    forestry_area = pmin(
+    forestry_area = if_else(
+      is.na(`1b_plantedForest`) | `1b_plantedForest` == 0, 
       coalesce(`1a_forestArea`, 0) - coalesce(`3a_prim_biodiv`, 0), # forestArea - prim_biodiv; treats NA as 0
-      `1b_plantedForest`,
-      na.rm = TRUE
+      pmin(
+        coalesce(`1a_forestArea`, 0) - coalesce(`3a_prim_biodiv`, 0), # forestArea - prim_biodiv; treats NA as 0
+        `1b_plantedForest`,
+        na.rm = TRUE
+      )
     )
   )
 
@@ -228,8 +232,10 @@ world_land_int <- world_aveage_int[total_production > 0, sum(forestry_area, na.r
 world_gwp_int  <- world_aveage_int[total_production > 0, sum(co2e, na.rm = TRUE)          / sum(total_production)]
 
 # Impute
-result[is.na(land_use_intensity), land_use_intensity := world_land_int]
-result[is.na(gwp_intensity),      gwp_intensity      := world_gwp_int]
+result[is.na(land_use_intensity) | land_use_intensity < 1e-06,   land_use_intensity := world_land_int]
+result[is.na(gwp_intensity)                                  ,   gwp_intensity      := world_gwp_int]
+result[, land_km2 := production * land_use_intensity / 100]
+result[, gwp_kg_co2e  := production * gwp_intensity * 1000]
 
 
 # Biodiversity ---------------------------------------------------------------------
@@ -237,6 +243,23 @@ result[is.na(gwp_intensity),      gwp_intensity      := world_gwp_int]
 # match with CFs
 
 
+
+
+
+
+
+# IO structure ---------------------------------------------------------------------
+
+io <- read.csv("/mnt/nfs_fineprint/tmp/forbio/io_labels.csv")
+E <- list()
+for(yr in years){
+  res_yr <- result[year == yr, .(area_code, com_code, land_km2, gwp_kg_co2e)]
+  extension <- res_yr[io, on = .(area_code, com_code)]
+  # reorder columns to match io + your value columns
+  setcolorder(extension, c(names(io), "land_km2", "gwp_kg_co2e"))
+  
+  E[[as.character(yr)]] <- extension
+}
 
 
 
