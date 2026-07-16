@@ -202,24 +202,35 @@ result <- merge(result, fbs, by = c("area_code", "year", "com_code"), all.x = T)
 
 # calulate intensity
 
+# calculate GWP (co2e)
 gwp <- c(ch4 = 27, n2o = 273, co2 = 1)
+result[, co2e := ch4_energy_area_total * gwp["ch4"] +
+         n2o_energy_area_total * gwp["n2o"] +
+         co2_energy_area_total * gwp["co2"]]
 
-result$co2e <- result$ch4_energy_area_total * gwp["ch4"] + result$n2o_energy_area_total * gwp["n2o"] + result$co2_energy_area_total * gwp["co2"]
-
-result$intensity <- result$co2e / result$forestry_area
-
-# assign world-average intensities for missing data
-
+# Calculate intensities
 setDT(result)
+result[, total_production := sum(production, na.rm = TRUE),
+       by = .(area_code, year)]
 
-# Weighted world-average intensity:
-world_avg_intensity <- unique(result, by = c("area_code", "year"))[
-  is.finite(intensity),
-  sum(co2e) / sum(forestry_area)
-]
+result[, `:=`(
+  land_use_intensity = forestry_area / total_production,   # ha / m³
+  gwp_intensity      = co2e          / total_production    # t CO2e / m³
+)]
 
-# 3. Impute
-result[!is.finite(intensity) | is.na(intensity), intensity := world_avg_intensity]
+# Clean Inf/NA values with a worldwide fallbacks (production-weighted)
+result[!is.finite(land_use_intensity), land_use_intensity := NA_real_]
+result[!is.finite(gwp_intensity),      gwp_intensity      := NA_real_]
+
+world_aveage_int <- unique(result[, .(area_code, year, forestry_area, co2e, total_production)],
+             by = c("area_code", "year"))
+world_land_int <- world_aveage_int[total_production > 0, sum(forestry_area, na.rm = TRUE) / sum(total_production)]
+world_gwp_int  <- world_aveage_int[total_production > 0, sum(co2e, na.rm = TRUE)          / sum(total_production)]
+
+# Impute
+result[is.na(land_use_intensity), land_use_intensity := world_land_int]
+result[is.na(gwp_intensity),      gwp_intensity      := world_gwp_int]
+
 
 # Biodiversity ---------------------------------------------------------------------
 
