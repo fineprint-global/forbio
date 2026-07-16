@@ -60,14 +60,24 @@ saveRDS(mr_sup, "/mnt/nfs_fineprint/tmp/forbio/mr_sup.rds")
 # Convert Supply matrix to tonnes of Carbon -------------------------------------
 # in order to allocate process inputs to outputs proportional to their C weight
 cf <- fread("inst/cf_carbon_tidy.csv")
-cf <- unique(cf[subcom_code=="",])
-# build average of year-specific fibreboard carbon conversion factors
-cf <- cf[, list(cf = mean(cf)), by = .(area_code, area, com_code, item, unit)]
+cf <- unique(cf[subcom_code=="", .(area_code, area, com_code, item, year, unit, cf)])
 # fill gaps with average value
 cf[is.na(cf), cf := 0.24]
 
-sup <- merge(sup, cf[,c("area_code", "com_code", "cf")], by = c("area_code", "com_code"), all.x = TRUE)
-sup[, production := production * cf]
+# Calculate global averages per com_code (and year if applicable)
+cf_global <- cf[, .(cf_global = mean(cf, na.rm = TRUE)), by = .(com_code, year)]
+
+# Join Country-Specific CF (where year matches)
+sup[cf[!is.na(year)], cf_final := i.cf, on = .(area_code, com_code, year)]
+# Fill remaining with Country-General CF (where year is NA in cf)
+sup[cf[is.na(year)], cf_final := fcoalesce(cf_final, i.cf), on = .(area_code, com_code)]
+# Fill remaining with Global Average (matching year)
+sup[cf_global[!is.na(year)], cf_final := fcoalesce(cf_final, i.cf_global), on = .(com_code, year)]
+# Final Fallback: average value of 0.24 where no value available
+sup[is.na(cf_final), cf_final := 0.24]
+# Convert production into tonnes of Carbon
+sup[, production := production * cf_final]
+sup[, cf_final := NULL]
 
 
 # List with block-diagonal supply matrices, per year

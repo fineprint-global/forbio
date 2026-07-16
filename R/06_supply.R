@@ -139,14 +139,23 @@ shares <- merge(shares, fbs[com_code=="c18", .(area_code, year, residues_fbs = p
 # convert chips and residues from m3p to rwe
 # assuming that residues have a 15% lower density than chips
 # cf <- fread("inst/cf_use_tidy.csv")[com_code %in% c("c04","c05","c06","c07")]
-cf_chips <- fread("inst/cf_density_tidy.csv")[com_code=="c17" & unit=="m3/m3"]
-shares <- merge(shares, cf_chips[,.(area_code, cf)], by="area_code", all.x = TRUE)
-shares[, `:=`(chips_fbs_rwe = chips_fbs / cf, residues_fbs_rwe = residues_fbs / cf * 0.85)]
+# cf_chips <- fread("inst/cf_density_tidy.csv")[com_code=="c17" & unit=="m3/m3"]
+cf_chips <- fread("inst/cf_density_tidy.csv")[com_code %in% c("c03", "c17", "c18")]
+# Convert t/m3p into m3rwe/m3p
+c03 <- cf_chips[com_code == "c03", .(area_code, cf_c03 = cf)]
+cf_chips[c03, on = .(area_code), 
+         cf := ifelse(com_code %in% c("c17", "c18"), cf / i.cf_c03, cf)]
+cf_chips <- cf_chips[com_code != "c03"][, unit := "m3/m3"]
+# Pivot the table to wide format
+cf_chips <- dcast(cf_chips, area_code ~ com_code, value.var = "cf")
+# merge with shares
+shares <- merge(shares, cf_chips, by="area_code", all.x = TRUE)
+shares[, `:=`(chips_fbs_rwe = chips_fbs / c17, residues_fbs_rwe = residues_fbs / c18)]
 shares[, `:=`(by_products_total_fbs_rwe = chips_fbs_rwe + residues_fbs_rwe,
               by_products_total = chips_total + residues_total)]
 
 # use estimated chips and residues production data for these 4 processes as the baseline
-shares[, `:=`(chips_final = chips * cf, residues_final = residues * cf / 0.85)]
+shares[, `:=`(chips_final = chips * c17, residues_final = residues * c18)]
 
 # Calculate remaining chips and residues production which is not yet covered
 shares <- merge(shares, 
@@ -162,16 +171,16 @@ shares[, ':='(chips_remainder_total = chips_fbs - chips_final_total,
 # Downscale chips production and increase residues production, if more of the 
 # latter is produced according to fbs than according to our own estimates
 shares[(residues_remainder_total > 0) & (residues_fbs_rwe < by_products_total), 
-       ':='(residues_final = (chips + residues) * cf / 0.85 * residues_fbs_rwe / by_products_total,
-            chips_final = ((chips + residues) * (1 - residues_fbs_rwe / by_products_total)) * cf)]
+       ':='(residues_final = (chips + residues) * c18 * residues_fbs_rwe / by_products_total,
+            chips_final = ((chips + residues) * (1 - residues_fbs_rwe / by_products_total)) * c17)]
 
 shares[(residues_remainder_total > 0) & (residues_fbs_rwe > by_products_total), 
-       ':='(residues_final = (chips + residues) * cf / 0.85,
+       ':='(residues_final = (chips + residues) * c18,
             chips_final = 0)]
 
 shares[(chips_remainder_total > 0) & (residues_remainder_total < 0), 
        ':='(residues_final = residues / residues_total * residues_fbs,
-            chips_final = ((chips + residues) - (residues / residues_total * residues_fbs) / cf * 0.85) * cf)]
+            chips_final = ((chips + residues) - (residues / residues_total * residues_fbs) / c18) * c17)]
 
 
 # Re-calculate remaining chips and residues production which is not yet covered

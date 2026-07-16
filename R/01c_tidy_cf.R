@@ -208,6 +208,32 @@ cat("\nTidying forestry product conversion factors (CFs) for use tables calculat
 
 # Read main file and select specific cf
 cf_raw <- fread("inst/cf_raw.csv")
+cf_raw <- merge(cf_raw, regions[, .(area_code, continent)], by = "area_code", all.x = TRUE)
+# fill gaps
+continental_cf <- cf_raw[area %in% continent, .(
+  continent = area, com_code, item, subcom_code, subitem,
+  source_code, source, unit, cf_type, description,
+  cont_cf = cf)]
+
+# Estimate continental averages
+continental_cf_avg <- cf_raw[!is.na(continent), .(
+  cf_avg = mean(cf, na.rm = TRUE),
+  n_obs  = sum(!is.na(cf))
+), by = .(continent, com_code, item, subcom_code, subitem, unit, cf_type)]
+# Estimate global averages
+global_cf_avg <- cf_raw[, .(
+  cf_global = mean(cf, na.rm = TRUE)
+), by = .(com_code, item, subcom_code, subitem, unit, cf_type)]
+# Fill cf_avg ONLY where it is currently NA/NaN
+continental_cf_avg[global_cf_avg,
+                   cf_avg := fcoalesce(cf_avg, i.cf_global), 
+                   on = .(com_code, item, subcom_code, subitem, unit, cf_type)]
+# Join and update cf where it is currently NA
+cf_raw <- cf_raw[!is.na(area_code)]
+cf_raw[continental_cf_avg, 
+       cf := fcoalesce(cf, i.cf_avg), 
+       on = .(continent, com_code, item, subcom_code, subitem, unit, cf_type)]
+
 cf_use_prep <- cf_raw[cf_type == "cf_use"]
 
 
@@ -217,7 +243,8 @@ cat("\nStep 1: Build weighted averages for c08 fibreboard.\n")
 prod <- readRDS("input/fore_prod_tidy.rds")
 subproducts <- fread("inst/subproducts.csv")
 shares <- prod[item_code %in% c(products[com_code=="c08", fao_code], 
-  subproducts[com_code=="c08", item_code])] %>% 
+                                subproducts[com_code=="c08", item_code]) & 
+                                  year %in% years] %>% 
   mutate(item = fifelse(item == "Medium/high density fibreboard (MDF/HDF)", "MDF/HDF", item)) %>% 
   # filter(year > 1996) %>% 
   select(area_code, area, item, year, production) %>% 
@@ -291,7 +318,7 @@ cf_average[rowSums(cf_average[,.(c08_1_share, c08_2_share, c08_3_share)]) == 0,
   `:=` (c08_1_share = mean_s1, c08_2_share = mean_s2, c08_3_share = mean_s3)]
 
 # save fibreboard shares
-fwrite(cf_average[, .(area_code, area, com_code, item, year, c08_1_share, c08_2_share, c08_3_share)], "inst/share_fb_tidy.csv")
+fwrite(cf_average[, .(area_code, area, com_code, item, year, c08_1_share, c08_2_share, c08_3_share, cf_1, cf_2, cf_3)], "inst/share_fb_tidy.csv")
 
 # Calculate weighted averages
 cf_average[, `:=`(cf = (c08_1_share * cf_1 + c08_2_share * cf_2 + c08_3_share * cf_3), 
@@ -301,6 +328,7 @@ cf_average[, `:=`(cf = (c08_1_share * cf_1 + c08_2_share * cf_2 + c08_3_share * 
 cf_average <- cf_average[, .(area_code, area, com_code, item, unit, cf, cf_type, year, literature,
   description = NA, subcom_code = NA, subitem = NA, source = NA, source_code = NA)]
 cf_use_prep[, year := NA]
+cf_use_prep[, continent := NULL]
 cf_use_prep <- rbind(cf_use_prep[com_code != "c08"], cf_average)
 
 rm(shares, cf_1, cf_2, cf_3, cf_average, rowsums_means)
@@ -429,11 +457,11 @@ cf_missing[, `:=` (unit = "m3rw/m3p", cf = "1", cf_type = "cf_use")]
 
 
 # Add CF for wood chips and residues, assuming residues to have only 85% of the density of wood chips
-cf_chips <- fread("inst/cf_density_tidy.csv")[com_code=="c17" & unit=="m3/m3", .(area_code, cf)]
+cf_chips <- fread("inst/cf_density_tidy.csv")[com_code=="c17", .(area_code, unit, cf)]
 cf_chips <- merge(unique(cf_raw[com_code %in% c("c17", "c18"),
                                 .(area_code, area, com_code, item)]),
                   cf_chips, by = c("area_code"), all.x = TRUE)
-cf_chips[, `:=` (unit = "m3rw/m3p", cf_type = "cf_use")]
+cf_chips[, `:=` (unit = "odmt/m3p", cf_type = "cf_use")]
 cf_chips <- cf_chips[!is.na(area_code)]
 cf_chips[com_code=="c18", cf := cf / 0.85]
 

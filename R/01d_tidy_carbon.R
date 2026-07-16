@@ -301,98 +301,175 @@ rm(cf_average, cf_raw)
 
 cat("\nStep 5: Build weighted average CFs for c08 fibreboard.\n")
 
-# Read file
+# --- 1. Load and Prepare Data ---
 share_fb <- fread("inst/share_fb_tidy.csv")
+cf_raw   <- fread("inst/cf_raw.csv")
 
-# Prepare structure to calculate weighted average CFs
-cf_average <- unique(cf_carbon_prep[com_code == "c08",
+# Ensure regions are mapped to both tables
+# This is crucial so that countries missing in cf_raw still have a continent assigned in share_fb
+geo_map  <- regions[, .(area_code, continent)]
+cf_raw   <- merge(cf_raw, geo_map, by = "area_code", all.x = TRUE)
+share_fb <- merge(share_fb, geo_map, by = "area_code", all.x = TRUE)
+
+# --- 2. Calculate Averages (Hierarchical) ---
+# Continental averages
+continental_cf_avg <- cf_raw[!is.na(continent), .(
+  cf_avg = mean(cf, na.rm = TRUE)
+), by = .(continent, com_code, item, subcom_code, subitem, unit, cf_type)]
+
+# Global averages (Fallback for the Fallback)
+global_cf_avg <- cf_raw[, .(
+  cf_global = mean(cf, na.rm = TRUE)
+), by = .(com_code, item, subcom_code, subitem, unit, cf_type)]
+
+# Fill Continental gaps with Global
+continental_cf_avg[global_cf_avg, 
+                   cf_avg := fcoalesce(cf_avg, i.cf_global), 
+                   on = .(com_code, item, subcom_code, subitem, unit, cf_type)]
+
+# --- 3. Update cf_raw (Fill Country Gaps) ---
+cf_raw[continental_cf_avg, 
+       cf := fcoalesce(cf, i.cf_avg), 
+       on = .(continent, com_code, item, subcom_code, subitem, unit, cf_type)]
+
+# --- 4. Prepare Wide Reference Tables ---
+# Table A: Specific Area Codes
+cf_wide_area <- dcast(
+  cf_raw[com_code == "c08" & unit == "kg/m3" & !is.na(area_code)], 
+  area_code ~ subcom_code, value.var = "cf"
+)
+setnames(cf_wide_area, c("c08_1", "c08_2", "c08_3"), c("cf_1", "cf_2", "cf_3"))
+
+# Table B: Continental Averages (for those 14+ missing countries)
+cf_wide_cont <- dcast(
+  continental_cf_avg[com_code == "c08" & unit == "kg/m3"], 
+  continent ~ subcom_code, value.var = "cf_avg"
+)
+setnames(cf_wide_cont, c("c08_1", "c08_2", "c08_3"), c("c_cf_1", "c_cf_2", "c_cf_3"))
+
+# --- 5. Final Update share_fb ---
+share_fb[, c("cf_1", "cf_2", "cf_3") := NA_real_]
+
+# Step A: Update by Area Code (Overwrites with specific country data where available)
+share_fb[cf_wide_area, `:=`(
+  cf_1 = i.cf_1,
+  cf_2 = i.cf_2,
+  cf_3 = i.cf_3
+), on = .(area_code)]
+
+# Step B: Update by Continent (Only for rows that are still NA or for your specific list)
+# Using fcoalesce here ensures we don't overwrite the good data we just put in
+share_fb[cf_wide_cont, `:=`(
+  cf_1 = fcoalesce(cf_1, i.c_cf_1),
+  cf_2 = fcoalesce(cf_2, i.c_cf_2),
+  cf_3 = fcoalesce(cf_3, i.c_cf_3)
+), on = .(continent)]
+
+# Optional: Clean up
+share_fb[, continent := NULL]
+
+
+
+# --- 1. Prepare Structure ---
+# Using .() is the shorthand for list()
+cf_average <- unique(cf_carbon_prep[com_code == "c08" & !is.na(area_code) & unit == "kg/m3",
                                     .(area_code, area, com_code, item, unit, description, cf_type)])
-cf_average[, `:=` (cf = NA, literature = NA)]
-cf_average <- cf_average[, `:=`(cf = as.numeric(cf), literature = as.character(literature))]
-cf_average <- merge(cf_average,
-                    share_fb[, .(area_code, area, com_code, item,
-                                 c08_1_share, c08_2_share, c08_3_share)],
-                    by = c("area_code", "area", "com_code", "item"),all.x = TRUE)
-cf_1 <- cf_carbon_prep[subcom_code == "c08_1"]
-cf_1 <- cf_1 %>% rename(cf_1 = cf)
-cf_2 <- cf_carbon_prep[subcom_code == "c08_2"]
-cf_2 <- cf_2 %>% rename(cf_2 = cf)
-cf_3 <- cf_carbon_prep[subcom_code == "c08_3"]
-cf_3 <- cf_3 %>% rename(cf_3 = cf)
-cf_average <- merge(cf_average, cf_1[, .(area_code, area, com_code, item, unit, cf_type, cf_1)],
-                    by = c("area_code", "area", "com_code", "item", "unit", "cf_type"), all.x = TRUE)
-cf_average <- merge(cf_average, cf_2[, .(area_code, area, com_code, item, unit, cf_type, cf_2)],
-                    by = c("area_code", "area", "com_code", "item", "unit", "cf_type"), all.x = TRUE)
-cf_average <- merge(cf_average, cf_3[, .(area_code, area, com_code, item, unit, cf_type, cf_3)],
-                    by = c("area_code", "area", "com_code", "item", "unit", "cf_type"), all.x = TRUE)
-rm(cf_1, cf_2, cf_3)
+# Merge with shares and CFs
+cf_average <- merge(cf_average, share_fb, 
+                    by = c("area_code", "area", "com_code", "item"), all = TRUE)
 
-# Calculate (weighted - if info available) average CFs
-cf_average[, `:=`(cf = (c08_1_share * cf_1 + c08_2_share * cf_2 + c08_3_share * cf_3)
-                  / (c08_1_share + c08_2_share + c08_3_share))]
-cf_average[is.na(cf) & !is.na(c08_1_share) & !is.na(c08_2_share) & !is.na(c08_3_share) & is.na(cf_1),
-           `:=`(cf = (c08_2_share * cf_2 + c08_3_share * cf_3)/(c08_2_share + c08_3_share))]
-cf_average[is.na(cf) & !is.na(c08_1_share) & !is.na(c08_2_share) & !is.na(c08_3_share) & is.na(cf_2),
-           `:=`(cf = (c08_1_share * cf_1 + c08_3_share * cf_3)/(c08_1_share + c08_3_share))]
-cf_average[is.na(cf) & !is.na(c08_1_share) & !is.na(c08_2_share) & !is.na(c08_3_share) & is.na(cf_3),
-           `:=`(cf = (c08_1_share * cf_1 + c08_2_share * cf_2)/(c08_1_share + c08_2_share))]
-cf_average[!is.na(cf), `:=`(literature = "Weighted average based on FAO, ITTO and United Nations (2020) and FAOSTAT (2022)")]
-cf_average[is.na(c08_1_share) & is.na(c08_2_share) & is.na(c08_3_share) & 
-             !is.na(cf_1) & !is.na(cf_2) & !is.na(cf_3),
-           `:=`(cf = (cf_1 + cf_2 + cf_3)/3, literature = "Average based on FAO, ITTO and United Nations (2020)")]
-cf_average[is.na(c08_1_share) & is.na(c08_2_share) & is.na(c08_3_share) &
-             !is.na(cf_1) & !is.na(cf_2),
-           `:=`(cf = (cf_1 + cf_2)/2, literature = "Average based on FAO, ITTO and United Nations (2020)")]
-cf_average[is.na(cf) & is.na(cf_2) & is.na(cf_3) & !is.na(cf_1),
-           `:=`(cf = cf_1, literature = "Based on FAO, ITTO and United Nations (2020)")]
-cf_average[is.na(cf) & is.na(cf_1) & is.na(cf_3) & !is.na(cf_2),
-           `:=`(cf = cf_2, literature = "Based on FAO, ITTO and United Nations (2020)")]
-cf_average[is.na(cf) & is.na(cf_1) & is.na(cf_2) & !is.na(cf_3),
-           `:=`(cf = cf_3, literature = "Based on FAO, ITTO and United Nations (2020)")]
+# --- 2. Calculate Weighted Average ---
+# We calculate the numerator and denominator separately to handle NAs gracefully
+cf_average[, `:=`(
+  # Sum of (Share * CF) for all 3 categories
+  num = rowSums(.SD[, .(c08_1_share * cf_1, c08_2_share * cf_2, c08_3_share * cf_3)], na.rm = TRUE),
+  # Sum of Shares for which we actually had a CF value
+  den = rowSums(.SD[, .(
+    if (exists("cf_1")) c08_1_share * !is.na(cf_1) else 0,
+    if (exists("cf_2")) c08_2_share * !is.na(cf_2) else 0,
+    if (exists("cf_3")) c08_3_share * !is.na(cf_3) else 0
+  )], na.rm = TRUE)
+)]
+# Assign weighted average
+cf_average[den > 0, `:=`(
+  cf = num / den,
+  literature = "Weighted average based on FAO, ITTO and United Nations (2020) and FAOSTAT (2022)"
+)]
 
-# Leave out outlier China since CF does not correspond to the main subitem produced
-cf_average <- cf_average[area_code==41, `:=`(cf = NA, literature = NA)]
+# --- 3. Fallback: Simple Average (if shares are missing) ---
+# If cf is still NA but we have the individual CFs, take a simple mean
+cf_cols <- c("cf_1", "cf_2", "cf_3")
+cf_average[is.na(cf), `:=`(
+  cf = rowMeans(.SD, na.rm = TRUE),
+  literature = "Average based on FAO, ITTO and United Nations (2020)"
+), .SDcols = cf_cols]
 
-cf_average[, `:=`(c08_1_share = NULL, c08_2_share = NULL, c08_3_share = NULL, cf_1 = NULL, cf_2 = NULL, cf_3 = NULL)]
+# --- 4. Cleanup ---
+cf_average[, c("num", "den", "c08_1_share", "c08_2_share", "c08_3_share", "cf_1", "cf_2", "cf_3") := NULL]
 rm(share_fb)
 
+
+
 # Recalculate continental average CFs and apply where no country-specific value available
-cf_average <- merge(cf_average, regions[, .(area_code, continent)],
-                    by = "area_code",
-                    all.x = TRUE)
-cf_cont <- cf_average %>%
-  group_by(continent, com_code, item, cf_type, unit) %>%
-  summarize(cf = mean(cf, na.rm = TRUE)) %>%
-  ungroup()
-setnames(cf_cont,c("continent"),c("area"))
-setDT(cf_cont)
-cf_cont <- cf_cont[!area=='ROW' & !is.na(area)]
-cf_average <- cf_average[!is.na(area_code)]
-cf_average <- rbind(cf_average, cf_cont, fill=TRUE)
+# 0. Fill in the missing metadata for Fibreboard rows that are 'empty'
+cf_average[com_code == "c08" & is.na(unit), `:=`(
+  unit = "kg/m3",
+  cf_type = "cf_pdensity",
+  description = "product basic density"
+)]
 
-cf_average <- merge(cf_average, cf_cont[, .(continent = area, com_code, cf_type, c_cf = cf)],
-                    by = c("continent", "com_code", "cf_type"), all.x = TRUE)
-cf_average[is.na(cf), `:=`(cf = c_cf, literature = "Continental average based on FAO, ITTO and United Nations (2020)")]
-cf_average[, `:=`(c_cf = NULL)]
+# 1. Ensure continent is present
+if(!"continent" %in% names(cf_average)) {
+  cf_average[regions, continent := i.continent, on = .(area_code)]
+}
 
-# Apply world average CF where no continental average available
-cf_wrld <- cf_cont %>% 
-  group_by(com_code, cf_type) %>% 
-  summarize(w_cf = mean(cf, na.rm = TRUE)) %>% 
-  ungroup()
-cf_average <- merge(cf_average, cf_wrld,
-                    by = c("com_code", "cf_type"), all.x = TRUE)
-cf_average[is.na(cf), `:=`(cf = w_cf, literature = "World average based on FAO, ITTO and United Nations (2020)")]
-cf_average[cf== "NaN", `:=`(cf = w_cf, literature = "World average based on FAO, ITTO and United Nations (2020)")]
-cf_average[, `:=`(w_cf = NULL, continent = NULL)]
-cf_average <- cf_average[is.na(literature), `:=`(literature = "Continental average based on FAO, ITTO and United Nations (2020)")]
-cf_average <- cf_average[is.na(description), `:=`(description = "product basic density")]
+# 2. Calculate Continental Fallbacks (Pure data.table)
+cf_cont <- cf_average[!is.na(cf), .(
+  c_cf = mean(cf, na.rm = TRUE)
+), by = .(continent, com_code, item, cf_type, unit)]
+
+# 3. Calculate World Fallbacks
+cf_wrld <- cf_cont[, .(
+  w_cf = mean(c_cf, na.rm = TRUE)
+), by = .(com_code, item, cf_type, unit)]
+
+# 4. Apply Continental Fallback
+cf_average[cf_cont, `:=`(
+  # Update literature ONLY if cf is currently NA and we have a continental value to plug in
+  literature = ifelse(is.na(cf) & !is.na(i.c_cf), 
+                      "Continental average based on FAO, ITTO and United Nations (2020)", 
+                      literature),
+  
+  # Fill the CF gaps
+  cf = fcoalesce(cf, i.c_cf)
+), 
+on = .(continent, com_code, item, cf_type, unit)
+]
+
+# 5. Apply World Fallback
+cf_average[cf_wrld, `:=`(
+  # If cf is NA, take the world value
+  cf = fcoalesce(cf, i.w_cf),
+  
+  # If cf was NA (and is now being filled), update the literature
+  literature = ifelse(is.na(cf), 
+                      "World average based on FAO, ITTO and United Nations (2020)", 
+                      literature)
+), 
+on = .(com_code, item, cf_type, unit)
+]
+
+# 6. Final Cleanup
+cf_average[, continent := NULL] # Remove helper column
 rm(cf_cont, cf_wrld)
+
+
 
 # Put in right order and update cf_carbon_prep
 cf_carbon_prep <- cf_carbon_prep[com_code != "c08"]
 cf_carbon_prep <- rbind(cf_carbon_prep, cf_average, fill = TRUE)
 rm(cf_average)
+
 
 
 cat("\nStep 6: Build averages of c18 wood residues subitems.\n")
@@ -582,7 +659,8 @@ cf_density <- cf_carbon_prep[cf_type %in% c("cf_wdensity", "cf_pdensity", "cf_de
 cf_density <- cf_density[com_code %nin% c("c17","c18") | cf_type != "cf_pdensity"]
 cf_density <- cf_density[, `:=`(cf = as.numeric(cf))]
 cf_density <- cf_density[com_code %in% c("c17","c18"), `:=` (cf = 1/cf)]
-cf_density <- cf_density[com_code %in% c("c17","c18"), `:=`(unit = "odmt/m3")]
+cf_density <- cf_density[com_code %in% c("c17","c18"), `:=`(unit = "odmt/m3sw")]
+cf_density <- cf_density[com_code %in% c("c17","c18"), `:=`(cf = cf / 2.65, unit = "odmt/m3p")]
 
 cf_density <- cf_density[!is.na(area_code)]
 cf_density <- unique(cf_density)
@@ -613,7 +691,7 @@ cf_carbon <- cf_carbon[is.na(carbon_cf), `:=`(unit = "tC/m3", cf = cf * carbon_f
                                               literature = source)]
 
 # Tidy and save
-cf_carbon <- cf_carbon[, .(area_code, area, com_code, item, subcom_code, subitem, unit, cf, cf_type = "cf_carbon",
+cf_carbon <- cf_carbon[, .(area_code, area, com_code, item, subcom_code, subitem, year, unit, cf, cf_type = "cf_carbon",
                            description, literature, carbon_fraction = NULL, carbon_cf = NULL, source = NULL)]
 cf_carbon <- cf_carbon[order(cf_carbon$com_code, cf_carbon$area_code),]
 fwrite(cf_carbon, "inst/cf_carbon_tidy.csv")
