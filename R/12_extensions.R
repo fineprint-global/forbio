@@ -9,9 +9,9 @@ regions <- regions[forbio==TRUE]
 items <- fread("inst/items.csv")[1:23]
 
 # Land use ---------------------------------------------------------------------
-forestArea <- read_csv("input/FRA_Years_variables/1a_forestArea_2026-07-15.csv")
-plantedForest <- read_csv("input/FRA_Years_variables/1b_plantedForest_2026-07-15.csv")
-prim_biodiv <- read_csv("input/FRA_Years_variables/3a_prim_biodiv_2026-07-15.csv")
+forestArea <- read_csv("input/FRA_Years_variables/1a_forestArea_2026-05-13.csv")
+plantedForest <- read_csv("input/FRA_Years_variables/1b_plantedForest_2026-05-13.csv")
+prim_biodiv <- read_csv("input/FRA_Years_variables/3a_prim_biodiv_2026-05-13.csv")
 
 relevant_cols <- c("iso3", "name", "1990", "2000", "2010", "2015", "2020", "2025")
 
@@ -172,7 +172,6 @@ energy_emissions_FAO <- energy_emissions_FAO[sector == "Forestry"]
 
 
 # load production data
-fbs <- readRDS("data/fbs_trade_bal.rds")
 fbs <- merge(regions[, -c("area", "continent", "forbio", "baci_code")], fbs, by = c("area_code"), all = T)
 fbs <- fbs[item %in% c("Industrial roundwood, coniferous", "Industrial roundwood, non-coniferous", "Wood fuel")]
 fbs <- fbs[, c("area_code", "year", "item", "com_code", "production")]
@@ -234,16 +233,109 @@ world_gwp_int  <- world_aveage_int[total_production > 0, sum(co2e, na.rm = TRUE)
 # Impute
 result[is.na(land_use_intensity) | land_use_intensity < 1e-06,   land_use_intensity := world_land_int]
 result[is.na(gwp_intensity)                                  ,   gwp_intensity      := world_gwp_int]
+
+#in IBIF units
 result[, land_km2 := production * land_use_intensity / 100]
 result[, gwp_kg_co2e  := production * gwp_intensity * 1000]
 
 
+
+
 # Biodiversity ---------------------------------------------------------------------
 
-# match with CFs
+
+# Read and tidy IBIF characterization factors -----------------------------------
+ibif_cf <- as.data.table(readxl::read_excel("input/biodiversity/IBIF.xlsx", sheet = "BIFs per pressure"))
+ibif_cf <- ibif_cf[, .(iso3c = ISO3, CO2_plants, CO2_vert, CO2_overall,
+                       LU_Pl_plants, LU_Pl_vert, LU_Pl_overall)]
+
+cols <- setdiff(names(ibif_cf), "iso3c")
+
+# keep only countries tracked by FORBIO ----------------------------------------------------
+ibif_cf <- ibif_cf[iso3c %in% regions$iso3c]
+
+# build ROW as a world average across the tracked countries themselves, matching "result's ROW"
+row_avg <- ibif_cf[, lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+row_avg[, iso3c := "ROW"]
+setcolorder(row_avg, c("iso3c", cols))
+
+ibif_cf <- rbind(ibif_cf, row_avg)
+
+# use "China, mainland" factors for Hong Kong and Macao
+ibif_cf <- rbind(ibif_cf,
+                 ibif_cf[iso3c == "CHN"][, iso3c := "HKG"],
+                 ibif_cf[iso3c == "CHN"][, iso3c := "MAC"])
 
 
+# fill NA with avg of columns
+cols <- c("CO2_plants", "CO2_vert", "CO2_overall",
+          "LU_Pl_plants", "LU_Pl_vert", "LU_Pl_overall")
 
+for (col in cols) {
+  col_mean <- mean(ibif_cf[[col]], na.rm = TRUE)
+  ibif_cf[is.na(get(col)) | is.nan(get(col)), (col) := col_mean]}
+
+
+#missing countries from IBIF -------------------------------------------------------------------------------------
+setdiff(regions$iso3c, ibif_cf$iso3c)
+
+# BLX: average of Belgium and Luxembourg
+blx <- ibif_cf[iso3c %in% c("BEL", "LUX"), lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+blx[, iso3c := "BLX"]
+
+# SCG: average of Serbia and Montenegro
+scg <- ibif_cf[iso3c %in% c("SRB", "MNE"), lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+scg[, iso3c := "SCG"]
+
+# GRL: average of neighboring countries (Nordic/Arctic) - Denmark technically "owns" Greenland politically,
+grl <- ibif_cf[iso3c %in% c("ISL", "NOR", "DNK", "SWE", "FIN"), lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+grl[, iso3c := "GRL"]
+
+# TKL: average of neighboring Pacific Island countries
+tkl <- ibif_cf[iso3c %in% c("WSM", "TON", "FJI", "TUV", "NIU"), lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+tkl[, iso3c := "TKL"]
+
+# CUW: average of neighboring Caribbean countries
+cuw <- ibif_cf[iso3c %in% c("ABW", "TTO", "DOM", "JAM", "BHS"), lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+cuw[, iso3c := "CUW"]
+
+# bind them all in, replacing the ROW-filled placeholder rows for these 5 codes
+ibif_cf <- ibif_cf[!iso3c %in% c("BLX", "SCG", "GRL", "TKL", "CUW")]
+ibif_cf <- rbind(ibif_cf, blx, scg, grl, tkl, cuw)
+
+setcolorder(ibif_cf, c("iso3c", cols))
+
+
+#combine impacts and pressures ----------------------------------------------------
+ibif <- merge(result, ibif_cf, by = "iso3c", all.x = TRUE, sort = FALSE)
+
+#define the mapping: ibif column -> pressure column, separately for taxa/overall
+multiplications <- list(
+  c(new_col = "ibif_LU_plants",   ibif = "LU_Pl_plants",  pressure = "land_km2"),
+  c(new_col = "ibif_LU_vert",     ibif = "LU_Pl_vert",    pressure = "land_km2"),
+  c(new_col = "ibif_LU_overall",  ibif = "LU_Pl_overall", pressure = "land_km2"),
+  c(new_col = "ibif_CO2_plants",  ibif = "CO2_plants",    pressure = "gwp_kg_co2e"),
+  c(new_col = "ibif_CO2_vert",    ibif = "CO2_vert",      pressure = "gwp_kg_co2e"),
+  c(new_col = "ibif_CO2_overall", ibif = "CO2_overall",   pressure = "gwp_kg_co2e")
+)
+
+ibif_cols <- character(0)
+for (m in multiplications) {
+  ibif_cols <- c(ibif_cols, m["new_col"])
+  ibif[, (m["new_col"]) := get(m["ibif"]) * get(m["pressure"])]
+}
+
+# sum up impacts, by species group and combined ------------------------------------
+ibif[, ibif_plants_total  := na_sum(ibif_LU_plants,  ibif_CO2_plants)]
+ibif[, ibif_vert_total    := na_sum(ibif_LU_vert,    ibif_CO2_vert)]
+ibif[, ibif_overall_total := na_sum(ibif_LU_overall, ibif_CO2_overall)]
+ibif_cols <- c(ibif_cols, "ibif_plants_total", "ibif_vert_total", "ibif_overall_total")
+
+# tidy ------------------------------------------------------------------------------
+ibif <- ibif[, c("year", "iso3c", "area_code", "com_code", ibif_cols), with = FALSE]
+ibif[, item_code := items$item[match(com_code, items$com_code)]]
+ibif <- ibif[, c("year", "iso3c", "com_code", ibif_cols), with = FALSE]
+ibif[, unit := "MSA-loss * km2 * yr"]
 
 
 
@@ -251,17 +343,28 @@ result[, gwp_kg_co2e  := production * gwp_intensity * 1000]
 # IO structure ---------------------------------------------------------------------
 
 io <- read.csv("/mnt/nfs_fineprint/tmp/forbio/io_labels.csv")
+
 E <- list()
-for(yr in years){
-  res_yr <- result[year == yr, .(area_code, com_code, land_km2, gwp_kg_co2e)]
+for (yr in years) {
+  res_yr  <- result[year == yr, .(area_code, com_code, land_km2, gwp_kg_co2e)]
+  ibif_yr <- ibif[year == yr, c("area_code", "com_code", ..ibif_cols)]
+  
   extension <- res_yr[io, on = .(area_code, com_code)]
-  # reorder columns to match io + your value columns
-  setcolorder(extension, c(names(io), "land_km2", "gwp_kg_co2e"))
+  extension <- ibif_yr[extension, on = .(area_code, com_code)]
+  
+  # reorder columns to match io + pressures + ibif impacts
+  setcolorder(extension, c(names(io), "land_km2", "gwp_kg_co2e", ibif_cols))
   
   E[[as.character(yr)]] <- extension
 }
 
+# Store results ------------------------------------------------------
 
+saveRDS(E, "/mnt/nfs_fineprint/tmp/forbio/E.rds")
+
+# tidy
+rm(list = ls())
+gc()
 
 # Store results ------------------------------------------------------
 
