@@ -9,6 +9,7 @@ regions <- regions[forbio==TRUE]
 items <- fread("inst/items.csv")[1:23]
 
 # Land use ---------------------------------------------------------------------
+# get bulk data from https://fra-data.fao.org/assessments/fra/2025/WO/data-download/
 forestArea <- read_csv("input/FRA_Years_variables/1a_forestArea_2026-07-17.csv")
 plantedForest <- read_csv("input/FRA_Years_variables/1b_plantedForest_2026-07-17.csv")
 prim_biodiv <- read_csv("input/FRA_Years_variables/3a_prim_biodiv_2026-07-17.csv")
@@ -236,8 +237,8 @@ result[is.na(land_use_intensity) | land_use_intensity < 1e-06,   land_use_intens
 result[is.na(gwp_intensity)                                  ,   gwp_intensity      := world_gwp_int]
 
 #in IBIF units
-result[, land_km2 := production * land_use_intensity / 100]
-result[, gwp_kg_co2e  := production * gwp_intensity * 1000]
+result[, land_km2 := production * land_use_intensity / 100] # calculate area per item and convert to km2
+result[, gwp_kg_co2e  := production * gwp_intensity * 1000] # calculate gwp per item and convert to kg CO2e
 
 
 
@@ -334,8 +335,6 @@ ibif_cols <- c(ibif_cols, "ibif_plants_total", "ibif_vert_total", "ibif_overall_
 
 # tidy ------------------------------------------------------------------------------
 ibif <- ibif[, c("year", "iso3c", "area_code", "com_code", ibif_cols), with = FALSE]
-ibif[, item_code := items$item[match(com_code, items$com_code)]]
-ibif <- ibif[, c("year", "iso3c", "com_code", ibif_cols), with = FALSE]
 ibif[, unit := "MSA-loss * km2 * yr"]
 
 
@@ -367,7 +366,4 @@ saveRDS(E, "/mnt/nfs_fineprint/tmp/forbio/E.rds")
 rm(list = ls())
 gc()
 
-# Store results ------------------------------------------------------
-
-saveRDS(extensions, "/mnt/nfs_fineprint/tmp/forbio/E.rds")
 
