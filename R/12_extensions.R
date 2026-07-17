@@ -9,9 +9,9 @@ regions <- regions[forbio==TRUE]
 items <- fread("inst/items.csv")[1:23]
 
 # Land use ---------------------------------------------------------------------
-forestArea <- read_csv("input/FRA_Years_variables/1a_forestArea_2026-05-13.csv")
-plantedForest <- read_csv("input/FRA_Years_variables/1b_plantedForest_2026-05-13.csv")
-prim_biodiv <- read_csv("input/FRA_Years_variables/3a_prim_biodiv_2026-05-13.csv")
+forestArea <- read_csv("input/FRA_Years_variables/1a_forestArea_2026-07-17.csv")
+plantedForest <- read_csv("input/FRA_Years_variables/1b_plantedForest_2026-07-17.csv")
+prim_biodiv <- read_csv("input/FRA_Years_variables/3a_prim_biodiv_2026-07-17.csv")
 
 relevant_cols <- c("iso3", "name", "1990", "2000", "2010", "2015", "2020", "2025")
 
@@ -172,6 +172,7 @@ energy_emissions_FAO <- energy_emissions_FAO[sector == "Forestry"]
 
 
 # load production data
+fbs <- readRDS("data/fbs_trade_bal.rds")
 fbs <- merge(regions[, -c("area", "continent", "forbio", "baci_code")], fbs, by = c("area_code"), all = T)
 fbs <- fbs[item %in% c("Industrial roundwood, coniferous", "Industrial roundwood, non-coniferous", "Wood fuel")]
 fbs <- fbs[, c("area_code", "year", "item", "com_code", "production")]
