@@ -81,6 +81,9 @@ forestry_df <- forestry_df %>%
     )
   )
 
+forestry_df$forestry_area <- forestry_df$forestry_area * 1000
+
+
 # Emissions ---------------------------------------------------------------------
 
 # get total on-farm energy use from FAO
@@ -291,17 +294,18 @@ global_mai_max <- max(continent_mai$mai_max, na.rm = TRUE)
 result <- merge(result, continent_mai, by = "continent", all.x = TRUE)
 result[is.na(mai_max), mai_max := global_mai_max]
 
-# land_use_intensity is in ha/m3 / yield (m3/ha/yr) is what MAI table reports. 
-# convert to implied yield, clip it between 1 and the region's max MAI, then convert back.
+# land_use_intensity is in ha/m3 but MAI is in m3/ha/yr
+# invert the units -> leads to this kind of "implied yield" of harvest
 result[, implied_yield := 1 / land_use_intensity]
 result[, implied_yield := fifelse(is.finite(implied_yield), implied_yield, mai_max)]
 result[, implied_yield_capped := pmin(pmax(implied_yield, 1), mai_max)]
-result[, land_use_intensity := 1 / implied_yield_capped]
+result[, land_use_intensity_capped := 1 / implied_yield_capped]
 
-# recompute land_km2 with the corrected intensity
-result[, land_km2 := production * land_use_intensity / 100]
-result[, `:=`(implied_yield = NULL, implied_yield_capped = NULL, mai_min = NULL, mai_max = NULL)]
+# new columns
+result[, difference := land_use_intensity_capped - land_use_intensity]
+result[, land_km2_capped := production * land_use_intensity_capped / 100]
 
+hist(result$difference)
 
 
 

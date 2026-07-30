@@ -101,8 +101,10 @@ sankey <- function(results, ext){
   sankey <- sankeyNetwork(Links = links, Nodes = nodes,
                           Source = "source", Target = "target",
                           Value = "value", NodeID = "name",
-                          fontSize = 34, nodeWidth = 100, fontFamily = "Calibri",
-                          LinkGroup = "color", NodeGroup = "color", iterations = 0, 
+                          fontSize = 15, nodeWidth = 100, fontFamily = "Calibri",
+                          LinkGroup = "color", NodeGroup = "color", iterations = 0,
+                          margin = list("center"=0),
+                          width = 1500, height = 600,
                           colourScale = JS(sprintf("d3.scaleOrdinal().domain(%s).range(%s)",
                                                    jsonlite::toJSON(unique(gsub(" ", "", nodes$name))),
                                                    jsonlite::toJSON(colors))))
