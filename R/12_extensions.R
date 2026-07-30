@@ -243,7 +243,7 @@ result[is.na(gwp_intensity)                                  ,   gwp_intensity  
 result[, land_km2 := production * land_use_intensity / 100] # calculate area per item and convert to km2
 result[, gwp_kg_co2e  := production * gwp_intensity * 1000] # calculate gwp per item and convert to kg CO2e
 
-
+saveRDS(result, "/mnt/nfs_fineprint/tmp/forbio/result_raw.rds")
 
 # Correct land_use_intensity outliers using MAI growth-rate bounds  ----------------------------------------------------------
 
@@ -379,9 +379,9 @@ ibif <- merge(result, ibif_cf, by = "iso3c", all.x = TRUE, sort = FALSE)
 
 #define the mapping: ibif column -> pressure column, separately for taxa/overall
 multiplications <- list(
-  c(new_col = "ibif_LU_plants",   ibif = "LU_Pl_plants",  pressure = "land_km2"),
-  c(new_col = "ibif_LU_vert",     ibif = "LU_Pl_vert",    pressure = "land_km2"),
-  c(new_col = "ibif_LU_overall",  ibif = "LU_Pl_overall", pressure = "land_km2"),
+  c(new_col = "ibif_LU_plants",   ibif = "LU_Pl_plants",  pressure = "land_km2_capped"),
+  c(new_col = "ibif_LU_vert",     ibif = "LU_Pl_vert",    pressure = "land_km2_capped"),
+  c(new_col = "ibif_LU_overall",  ibif = "LU_Pl_overall", pressure = "land_km2_capped"),
   c(new_col = "ibif_CO2_plants",  ibif = "CO2_plants",    pressure = "gwp_kg_co2e"),
   c(new_col = "ibif_CO2_vert",    ibif = "CO2_vert",      pressure = "gwp_kg_co2e"),
   c(new_col = "ibif_CO2_overall", ibif = "CO2_overall",   pressure = "gwp_kg_co2e")
@@ -401,7 +401,7 @@ ibif_cols <- c(ibif_cols, "ibif_plants_total", "ibif_vert_total", "ibif_overall_
 
 # tidy ------------------------------------------------------------------------------
 ibif <- ibif[, c("year", "iso3c", "area_code", "com_code", ibif_cols), with = FALSE]
-ibif[, unit := "MSA-loss * km2 * yr"]
+#ibif[, unit := "MSA-loss * km2 * yr"]
 
 
 
@@ -412,14 +412,14 @@ io <- read.csv("/mnt/nfs_fineprint/tmp/forbio/io_labels.csv")
 
 E <- list()
 for (yr in years) {
-  res_yr  <- result[year == yr, .(area_code, com_code, land_km2, gwp_kg_co2e)]
+  res_yr  <- result[year == yr, .(area_code, com_code, land_km2_capped, gwp_kg_co2e)]
   ibif_yr <- ibif[year == yr, c("area_code", "com_code", ..ibif_cols)]
   
   extension <- res_yr[io, on = .(area_code, com_code)]
   extension <- ibif_yr[extension, on = .(area_code, com_code)]
   
   # reorder columns to match io + pressures + ibif impacts
-  setcolorder(extension, c(names(io), "land_km2", "gwp_kg_co2e", ibif_cols))
+  setcolorder(extension, c(names(io), "land_km2_capped", "gwp_kg_co2e", ibif_cols))
   
   E[[as.character(yr)]] <- extension
 }
