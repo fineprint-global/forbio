@@ -242,6 +242,68 @@ result[, gwp_kg_co2e  := production * gwp_intensity * 1000] # calculate gwp per 
 
 
 
+# Correct land_use_intensity outliers using MAI growth-rate bounds  ----------------------------------------------------------
+
+mai_raw <- as.data.table(readxl::read_excel("data/forestry_growth_parameters.xlsx", sheet = "Table13", skip = 2, col_names = FALSE))
+
+setnames(mai_raw, c("Species", "Subregion", "Cat", "MAI_min", "MAI_max",
+                    "Rotation_min", "Rotation_max", "Harvest_min", "Harvest_max"))
+mai_raw <- mai_raw[!is.na(Subregion)]
+
+# make ranges (e.g. "19.0-20.0") to their midpoint
+midpoint <- function(x) {
+  out <- rep(NA_real_, length(x))
+  has_range <- grepl("-", x) & !is.na(x)
+  out[!has_range] <- suppressWarnings(as.numeric(x[!has_range]))
+  if (any(has_range)) {
+    parts <- tstrsplit(x[has_range], "-", fixed = TRUE)
+    out[has_range] <- (as.numeric(parts[[1]]) + as.numeric(parts[[2]])) / 2
+  }
+  out
+}
+
+mai_raw[, `:=`(MAI_min_num = midpoint(MAI_min), MAI_max_num = midpoint(MAI_max))]
+
+# map Table 13's subregions to FORBIO's continent codes
+subregion_to_continent <- c(
+  "E. & S. Africa"  = "AFR",
+  "N Africa"        = "AFR",
+  "S. & S.E. Asia"  = "ASI",
+  "E. Asia"         = "ASI",
+  "W. & C. Asia"    = "ASI",
+  "Oceania"         = "OCE",
+  "S. America"      = "LAM",
+  "Europe"          = "EUR",
+  "N. & C. America" = "NAM"
+)
+mai_raw[, continent := subregion_to_continent[Subregion]]
+
+# pool every species/subregion within a continent into one growth-rate bound
+continent_mai <- mai_raw[, .(
+  mai_min = min(MAI_min_num, na.rm = TRUE),
+  mai_max = max(MAI_max_num, na.rm = TRUE)
+), by = continent]
+
+# regions with no continent match (e.g. "ROW")
+global_mai_max <- max(continent_mai$mai_max, na.rm = TRUE)
+
+# apply to result table ------------------------------------
+result <- merge(result, continent_mai, by = "continent", all.x = TRUE)
+result[is.na(mai_max), mai_max := global_mai_max]
+
+# land_use_intensity is in ha/m3 / yield (m3/ha/yr) is what MAI table reports. 
+# convert to implied yield, clip it between 1 and the region's max MAI, then convert back.
+result[, implied_yield := 1 / land_use_intensity]
+result[, implied_yield := fifelse(is.finite(implied_yield), implied_yield, mai_max)]
+result[, implied_yield_capped := pmin(pmax(implied_yield, 1), mai_max)]
+result[, land_use_intensity := 1 / implied_yield_capped]
+
+# recompute land_km2 with the corrected intensity
+result[, land_km2 := production * land_use_intensity / 100]
+result[, `:=`(implied_yield = NULL, implied_yield_capped = NULL, mai_min = NULL, mai_max = NULL)]
+
+
+
 
 # Biodiversity ---------------------------------------------------------------------
 
