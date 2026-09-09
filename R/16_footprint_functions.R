@@ -25,10 +25,16 @@ RM <- function(L_inverse=L, extension, data_vector, indicator, area) {
   results[,`:=`(continent_origin = io$continent[match(results$iso_origin, io$iso3c)],
                 continent_final = io$continent[match(results$iso_final, io$iso3c)])]
   
-  if(area=="EU27"){
+  if (area == "EU27") {
     results[iso_origin %in% regions[EU==TRUE, iso3c], `:=`(continent_origin = area)]
     results[iso_final  %in% regions[EU==TRUE, iso3c], `:=`(continent_final  = area)]
+  } else if (area %in% unique(regions$continent)) {
+    # area is a CONTINENT code (e.g. "ASI", "LAM", "NAM"...) - relabel by continent match
+    iso_set <- regions[continent == area, iso3c]
+    results[iso_origin %in% iso_set, continent_origin := area]
+    results[iso_final  %in% iso_set, continent_final  := area]
   } else {
+    # area is a single COUNTRY name (original behaviour)
     iso <- regions[area == unique(results$country), iso3c]
     results[iso_origin == iso, continent_origin := country]
     results[iso_final  == iso, continent_final  := country]

@@ -8,6 +8,11 @@ regions <- fread("inst/regions.csv")
 regions <- regions[forbio==TRUE]
 items <- fread("inst/items.csv")[1:23]
 
+
+################################################################################
+#------------------------------- DATA WRANGLING -------------------------------#
+################################################################################
+
 # Land use ---------------------------------------------------------------------
 # get bulk data from https://fra-data.fao.org/assessments/fra/2025/WO/data-download/
 forestArea <- read_csv("input/FRA_Years_variables/1a_forestArea_2026-07-17.csv")
@@ -81,15 +86,21 @@ forestry_df <- forestry_df %>%
     )
   )
 
+# converting 1000 ha to ha
 forestry_df$forestry_area <- forestry_df$forestry_area * 1000
 
 
-# Emissions ---------------------------------------------------------------------
+
+
+################################################################################
+#---------------------------------- Emissions ---------------------------------#
+################################################################################
+
 
 # get total on-farm energy use from FAO
 energy_emissions_FAO <- readRDS("input/energy_emissions_tidy_since_1990.rds") # TODO: provide tidy function for website data
 energy_emissions_FAO <- energy_emissions_FAO[element != "Energy use in agriculture" & 
-                                                item == "Total Energy"]
+                                               item == "Total Energy"]
 
 # convert from kt to t
 energy_emissions_FAO[, `:=` (value = value * 1000, unit = "tonnes")]
@@ -186,9 +197,9 @@ fbs$production <- replace_na(fbs$production, 0)
 
 # Filter items
 items_filter <- items[item %in% c("Industrial roundwood, coniferous",
-                               "Industrial roundwood, non-coniferous",
-                               "Wood fuel"),
-                   .(item, com_code)]
+                                  "Industrial roundwood, non-coniferous",
+                                  "Wood fuel"),
+                      .(item, com_code)]
 
 # build structure of result DF
 regions_years_items <- CJ(
@@ -231,7 +242,7 @@ result[!is.finite(land_use_intensity), land_use_intensity := NA_real_]
 result[!is.finite(gwp_intensity),      gwp_intensity      := NA_real_]
 
 world_aveage_int <- unique(result[, .(area_code, year, forestry_area, co2e, total_production)],
-             by = c("area_code", "year"))
+                           by = c("area_code", "year"))
 world_land_int <- world_aveage_int[total_production > 0, sum(forestry_area, na.rm = TRUE) / sum(total_production)]
 world_gwp_int  <- world_aveage_int[total_production > 0, sum(co2e, na.rm = TRUE)          / sum(total_production)]
 
@@ -240,10 +251,12 @@ result[is.na(land_use_intensity) | land_use_intensity < 1e-06,   land_use_intens
 result[is.na(gwp_intensity)                                  ,   gwp_intensity      := world_gwp_int]
 
 #in IBIF units
-result[, land_km2 := production * land_use_intensity / 100] # calculate area per item and convert to km2
+#result[, land_km2 := production * land_use_intensity / 100] # calculate area per item and convert to km2
 result[, gwp_kg_co2e  := production * gwp_intensity * 1000] # calculate gwp per item and convert to kg CO2e
 
-saveRDS(result, "/mnt/nfs_fineprint/tmp/forbio/result_raw.rds")
+saveRDS(result, "data/extensions_raw.rds")
+
+
 
 # Correct land_use_intensity outliers using MAI growth-rate bounds  ----------------------------------------------------------
 
@@ -290,6 +303,9 @@ continent_mai <- mai_raw[, .(
 # regions with no continent match (e.g. "ROW")
 global_mai_max <- max(continent_mai$mai_max, na.rm = TRUE)
 
+# NAM's max should match ROW's max
+continent_mai[continent == "NAM", mai_max := global_mai_max]
+
 # apply to result table ------------------------------------
 result <- merge(result, continent_mai, by = "continent", all.x = TRUE)
 result[is.na(mai_max), mai_max := global_mai_max]
@@ -309,8 +325,9 @@ hist(result$difference)
 
 
 
-# Biodiversity ---------------------------------------------------------------------
-
+################################################################################
+#---------------------- CHARACTERIZATION FACTORS ------------------------------#
+################################################################################
 
 # Read and tidy IBIF characterization factors -----------------------------------
 ibif_cf <- as.data.table(readxl::read_excel("input/biodiversity/IBIF.xlsx", sheet = "BIFs per pressure"))
@@ -344,7 +361,7 @@ for (col in cols) {
   ibif_cf[is.na(get(col)) | is.nan(get(col)), (col) := col_mean]}
 
 
-#missing countries from IBIF -------------------------------------------------------------------------------------
+#missing countries from IBIF -------------------------------------------------------
 setdiff(regions$iso3c, ibif_cf$iso3c)
 
 # BLX: average of Belgium and Luxembourg
@@ -406,8 +423,9 @@ ibif <- ibif[, c("year", "iso3c", "area_code", "com_code", ibif_cols), with = FA
 
 
 
-# IO structure ---------------------------------------------------------------------
-
+################################################################################
+#---------------------------------IO STRUCTURE  -------------------------------#
+################################################################################
 io <- read.csv("/mnt/nfs_fineprint/tmp/forbio/io_labels.csv")
 
 E <- list()
@@ -424,6 +442,8 @@ for (yr in years) {
   E[[as.character(yr)]] <- extension
 }
 
+
+
 # Store results ------------------------------------------------------
 
 saveRDS(E, "/mnt/nfs_fineprint/tmp/forbio/E.rds")
@@ -431,5 +451,3 @@ saveRDS(E, "/mnt/nfs_fineprint/tmp/forbio/E.rds")
 # tidy
 rm(list = ls())
 gc()
-
-
