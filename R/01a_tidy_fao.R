@@ -1,11 +1,11 @@
 
 library("data.table")
 source("R/01_tidy_functions.R")
+source("R/00_prep_functions.R")
 
 regions <- fread("inst/regions.csv")
 items_fao <- fread("inst/items_fao.csv")
 subproducts <- fread("inst/subproducts.csv")
-
 
 # Colnames ----------------------------------------------------------------
 
@@ -261,3 +261,33 @@ cat("Aggregation from", length(item_match), "to",
 
 # Store
 saveRDS(fore_trad, "input/fore_trad_tidy.rds")
+
+
+
+# Energy use in agriculture -----------------------------------------------
+
+#get files from FAO
+file <- c("Emissions_Agriculture_Energy_E_All_Data_(Normalized).zip")
+fa_dl(file = file, path = "./input/", link = "https://bulks-faostat.fao.org/production/")
+fa_extract(path_in = "./input/", file = file, path_out="./input/", name = names(file))
+engy_emissions <- read_rds(paste0("./input/","engy_emissions.rds"))
+
+#clean up
+engy_emissions <- dt_rename(engy_emissions, rename = rename, drop = TRUE)
+engy_emissions <- engy_emissions[year %in% years, ]
+engy_emissions <- area_kick(engy_emissions, code = 351, pattern = "China", groups = TRUE)
+# engy_emissions <- area_fix(engy_emissions, regions)
+engy_emissions <- area_merge(engy_emissions, orig = 206, dest = 276, pattern = "Sudan")
+setDT(engy_emissions)
+engy_emissions[, iso3c := regions$iso3c[match(area, regions$area)]]
+
+
+# aggregate countries not in fabio to RoW
+engy_emissions[is.na(iso3c), `:=` (iso3c = "ROW", area = "RoW", area_code = 999)]
+engy_emissions <- engy_emissions[, .(area = unique(area), unit = unique(unit),
+                                     item_code = unique(item_code),
+                                     value = sum(value, na.rm = TRUE)), 
+                                 by = .(iso3c, item, year, element)]
+
+# save
+saveRDS(engy_emissions, "data/tidy/energy_emissions_tidy.rds")

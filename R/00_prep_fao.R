@@ -10,7 +10,8 @@ path_fao <- "./input/"
 
 files <- c(
   "fore_prod" = "Forestry_E_All_Data_(Normalized).zip",
-  "fore_trad" = "Forestry_Trade_Flows_E_All_Data_(Normalized).zip")
+  "fore_trad" = "Forestry_Trade_Flows_E_All_Data_(Normalized).zip",
+  "engy_emissions" = "Emissions_Agriculture_Energy_E_All_Data_(Normalized).zip")
 
 # Files to extract from the ZIP archives
 extr <- NA
@@ -26,7 +27,9 @@ col_types <- list(
     "numeric", "character", "numeric", "numeric", "character", "numeric", "character", "character"),
   "fore_trad" = c("numeric", "character", "character", "numeric", "character", 
     "character", "numeric", "character", "numeric", "character", "numeric", "numeric", 
-    "character", "numeric", "character", "character")
+    "character", "numeric", "character", "character"),
+  "engy_emissions" = c("numeric", "character", "character", "numeric", "character", 
+    "numeric", "character", "numeric", "numeric", "character", "numeric", "character")
 )
 
 
