@@ -1,4 +1,4 @@
-
+# TODO: area_fix does not seem to work with current FAO data, concordance tables might need updating?
 library("data.table")
 source("R/01_tidy_functions.R")
 source("R/00_prep_functions.R")
@@ -267,17 +267,20 @@ saveRDS(fore_trad, "input/fore_trad_tidy.rds")
 # Energy use in agriculture -----------------------------------------------
 
 #get files from FAO
-file <- c("Emissions_Agriculture_Energy_E_All_Data_(Normalized).zip")
-fa_dl(file = file, path = "./input/", link = "https://bulks-faostat.fao.org/production/")
-fa_extract(path_in = "./input/", file = file, path_out="./input/", name = names(file))
-engy_emissions <- read_rds(paste0("./input/","engy_emissions.rds"))
+# file <- c("Emissions_Agriculture_Energy_E_All_Data_(Normalized).zip")
+# fa_dl(file = file, path = "./input/", link = "https://bulks-faostat.fao.org/production/")
+# fa_extract(path_in = "./input/", file = file, path_out="./input/", name = names(file))
+engy_emissions <- read_rds("input/engy_emissions.rds")
 
 #clean up
 engy_emissions <- dt_rename(engy_emissions, rename = rename, drop = TRUE)
 engy_emissions <- engy_emissions[year %in% years, ]
+# TODO: are these mappings (taken from forestry) adequate?
 engy_emissions <- area_kick(engy_emissions, code = 351, pattern = "China", groups = TRUE)
-# engy_emissions <- area_fix(engy_emissions, regions)
+engy_emissions <- area_kick(engy_emissions, code = 30, pattern = "Antarctica")
+engy_emissions <- area_merge(engy_emissions, orig = 62, dest = 238, pattern = "Ethiopia")
 engy_emissions <- area_merge(engy_emissions, orig = 206, dest = 276, pattern = "Sudan")
+engy_emissions <- area_fix(engy_emissions, regions)
 setDT(engy_emissions)
 engy_emissions[, iso3c := regions$iso3c[match(area, regions$area)]]
 
