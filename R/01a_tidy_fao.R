@@ -1,9 +1,17 @@
-# TODO: area_fix does not seem to work with current FAO data, concordance tables might need updating?
 library("data.table")
 source("R/01_tidy_functions.R")
 source("R/00_prep_functions.R")
 
-regions <- fread("inst/regions.csv")
+regions <- fread("inst/regions_full.csv")
+regions <- regions[, .(
+  area_code = code,
+  area = name,
+  iso3c = iso3c,
+  continent = continent,
+  baci_code = baci,
+  EU = as.logical(EU27),      # convert logical or factor to logical
+  forbio = as.logical(current) # assuming 'current' corresponds to 'forbio'
+)]
 items_fao <- fread("inst/items_fao.csv")
 subproducts <- fread("inst/subproducts.csv")
 
@@ -270,7 +278,7 @@ saveRDS(fore_trad, "input/fore_trad_tidy.rds")
 # file <- c("Emissions_Agriculture_Energy_E_All_Data_(Normalized).zip")
 # fa_dl(file = file, path = "./input/", link = "https://bulks-faostat.fao.org/production/")
 # fa_extract(path_in = "./input/", file = file, path_out="./input/", name = names(file))
-engy_emissions <- read_rds("input/engy_emissions.rds")
+engy_emissions <- readRDS("input/engy_emissions.rds")
 
 #clean up
 engy_emissions <- dt_rename(engy_emissions, rename = rename, drop = TRUE)
