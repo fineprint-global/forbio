@@ -98,7 +98,7 @@ forestry_df$forestry_area <- forestry_df$forestry_area * 1000
 
 
 # get total on-farm energy use from FAO
-energy_emissions_FAO <- readRDS("input/energy_emissions_tidy_since_1990.rds") # TODO: provide tidy function for website data
+energy_emissions_FAO <- readRDS("data/tidy/energy_emissions_tidy.rds") # TODO: provide tidy function for website data
 energy_emissions_FAO <- energy_emissions_FAO[element != "Energy use in agriculture" & 
                                                item == "Total Energy"]
 
@@ -117,7 +117,7 @@ energy_emissions_FAO <- merge(regions, energy_emissions_FAO, by = "iso3c", all.x
 
 
 # get Gloria emissions data (prepared in 00_8_gloria_intensity.R) to compute share of forestry from agriculture emissions, which needs to be substracted
-gloria_satellite_e <- readRDS("input/gloria_satellite_since_1990.rds")
+gloria_satellite_e <- readRDS("data/tidy/gloria_satellite_e.rds")
 gloria_satellite_e <- gloria_satellite_e[year %in% years]
 
 # use OECD or EDGAR for calculations
@@ -259,12 +259,19 @@ saveRDS(result, "data/extensions_raw.rds")
 
 
 # Correct land_use_intensity outliers using MAI growth-rate bounds  ----------------------------------------------------------
-
-mai_raw <- as.data.table(readxl::read_excel("data/forestry_growth_parameters.xlsx", sheet = "Table13", skip = 2, col_names = FALSE))
-
-setnames(mai_raw, c("Species", "Subregion", "Cat", "MAI_min", "MAI_max",
-                    "Rotation_min", "Rotation_max", "Harvest_min", "Harvest_max"))
-mai_raw <- mai_raw[!is.na(Subregion)]
+# Source: Table 13 in FAO. 2006. Global planted forests thematic study: results and analysis; https://openknowledge.fao.org/server/api/core/bitstreams/5697e770-6a6b-42b0-90f8-35e1f0e33223/content,
+# which can be inserted as original XLSX (if available; auto-download is not possible for this), for convenience is reproduced as .csv in /inst/
+if (file.exists("input/forestry_growth_parameters.xlsx")) {
+  mai_table <- as.data.table(readxl::read_excel("input/forestry_growth_parameters.xlsx", sheet = "Table13", skip = 2, col_names = FALSE))
+  
+  setnames(mai_table, c(
+    "Species", "Subregion", "Cat", "MAI_min", "MAI_max",
+    "Rotation_min", "Rotation_max", "Harvest_min", "Harvest_max"
+  ))
+} else {
+  mai_table <- as.data.table(readr::read_csv("inst/FAO_mai_table.csv"))
+}
+mai_table <- mai_table[!is.na(Subregion)]
 
 # make ranges (e.g. "19.0-20.0") to their midpoint
 midpoint <- function(x) {
@@ -278,7 +285,7 @@ midpoint <- function(x) {
   out
 }
 
-mai_raw[, `:=`(MAI_min_num = midpoint(MAI_min), MAI_max_num = midpoint(MAI_max))]
+mai_table[, `:=`(MAI_min_num = midpoint(MAI_min), MAI_max_num = midpoint(MAI_max))]
 
 # map Table 13's subregions to FORBIO's continent codes
 subregion_to_continent <- c(
@@ -292,10 +299,10 @@ subregion_to_continent <- c(
   "Europe"          = "EUR",
   "N. & C. America" = "NAM"
 )
-mai_raw[, continent := subregion_to_continent[Subregion]]
+mai_table[, continent := subregion_to_continent[Subregion]]
 
 # pool every species/subregion within a continent into one growth-rate bound
-continent_mai <- mai_raw[, .(
+continent_mai <- mai_table[, .(
   mai_min = min(MAI_min_num, na.rm = TRUE),
   mai_max = max(MAI_max_num, na.rm = TRUE)
 ), by = continent]
@@ -330,7 +337,7 @@ hist(result$difference)
 ################################################################################
 
 # Read and tidy IBIF characterization factors -----------------------------------
-ibif_cf <- as.data.table(readxl::read_excel("input/biodiversity/IBIF.xlsx", sheet = "BIFs per pressure"))
+ibif_cf <- as.data.table(readxl::read_excel("input/biodiversity/IBIF_v2.xlsx", sheet = "BIFs per pressure"))
 ibif_cf <- ibif_cf[, .(iso3c = ISO3, CO2_plants, CO2_vert, CO2_overall,
                        LU_Pl_plants, LU_Pl_vert, LU_Pl_overall)]
 

@@ -1,0 +1,48 @@
+Species,Subregion,Cat,MAI_min,MAI_max,Rotation_min,Rotation_max,Harvest_min,Harvest_max
+Acacia spp. (Australia),E. & S. Africa,P,10,12,9,12,90,120
+Acacia mangium,S. & S.E. Asia,P,19.0-20.0,24.0-40.0,6,14,35-184,165-235
+Acacia nilotica,N Africa,P,15.0,20.0,14,30,100,120
+Acacia nilotica,N Africa,S,12.5,20.0,15,30,90,104
+Acacia senegal,N Africa,P,1.4,2.6,25,30,50,70
+Acacia senegal,N Africa,S,1.1,2.4,25,30,30,55
+Acacia seyal,N Africa,P,2.0,6.0,15,25,75,95
+Acacia seyal,N Africa,S,1.8,3.2,15,25,68,88
+Castanea mollissima,E. Asia,P,1.0,6.0,30,40,30,240
+Cunninghamia lanceolata,E. Asia,P,2.5,13.5,15,30,38,405
+Cunninghamia lanceolata,E. Asia,S,2.5,13.5,20,30,50,405
+Eucalyptus globulus,Oceania,P,15.6,25.0,10,27,204,228
+Eucalyptus grandis,E. & S. Africa,P,18.0,24.0,7,9,160,240
+Eucalyptus nitens,E. & S. Africa,P,22.0,28.0,7,9,160,240
+Eucalyptus spp.,N Africa,P,12.0,14.0,8,15,NA,NA
+Eucalyptus spp.,E. Asia,P,1.6,8.7,5,15,8,131
+Eucalyptus spp.,S. & S.E. Asia,P,7.0-8.0,10-12,6-10,8-20,42,80
+Eucalyptus spp.,S. & S.E. Asia,S,8.0,12.0,10,20,NA,NA
+Eucalyptus spp.,W. & C. Asia,P,4.0,10.0,10,25,NA,NA
+Eucalyptus spp.,S. America,P,15.0-20.0,36.0-70.0,6-8,12-16,120-130,400
+Fagus sylvatica,Europe,P,4.0-6.0,10.0-14.0,100,140,210,490
+Fagus sylvatica,Europe,S,2.0-7.6,4.9-14.0,75-110,120-150,210-260,490-590
+Larix decidua,Europe,P,7.0,13.0,60,150,450,650
+Larix decidua,Europe,S,2.0-8.4,6.8-11.0,60-140,120-220,460,820
+Picea abies,Europe,P,3.5-6.0,12.0-22.0,50-80,70-130,200-600,650-1330
+Picea abies,Europe,S,1.5-11.0,5.7-15.0,50-100,100-141,250-375,800-915
+Pinus elliottii,E. & S. Africa,P,12.0,18.0,25,35,300,450
+Pinus elliottii,N. & C. America,P,7.0,8.0,20,30,158,249
+Pinus halepensis,N Africa,S,1,2,50,100,NA,NA
+Pinus massoniana,E. Asia,S,2.8,16.3,15,30,42,489
+Pinus patula,E. & S. Africa,P,12,18,25,35,300,450
+Pinus pinaster,N Africa,S,1,2,50,100,NA,NA
+Pinus pinaster,Europe,P,4.7,13.8,40,70,NA,NA
+Pinus radiata,E. & S. Africa,P,12,16,28,35,280,450
+Pinus radiata,Oceania,P,15.7-17.0,20.0-21.0,25,30-32,440-470,620-630
+Pinus radiata,S. America,P,14.0,34.0,18,28,260,580
+Pinus sylvestris,Europe,P,2.5-4.0,3.5-14.0,55-101,75-150,120-140,240-350
+Pinus sylvestris,Europe,S,1.0-6.5,4.9-10.0,60-111,101-150,150-160,600-715
+Pinus taeda,N. & C. America,P,9.0,10.0,20,30,202,293
+Populus spp. and cultivars,E. Asia,P,3.7,18.5,8,15,30,278
+Populus spp. and cultivars,E. Asia,S,3.7,17.7,10,20,37,354
+Populus spp. and cultivars,W. & C. Asia,P,5.0,12.0,10,25,NA,NA
+Quercus robur,Europe,P,3.0,9.0,121,NA,230,420
+Quercus robur,Europe,S,1.5-4.3,2.6-10.0,80-121,140-200,230,420
+Tectona grandis,S. & S.E. Asia,P,4.0-7.3,6.0-17.3,20-50,30-80,80-277,100-320
+Tectona grandis,S. & S.E. Asia,S,4.0,6.0,50,80,NA,NA
+Source: Table 13 in FAO. 2006. Global planted forests thematic study: results and analysis; https://openknowledge.fao.org/server/api/core/bitstreams/5697e770-6a6b-42b0-90f8-35e1f0e33223/content, NA,NA,NA,NA,NA,NA,NA,NA
