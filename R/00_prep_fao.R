@@ -28,8 +28,8 @@ col_types <- list(
   "fore_trad" = c("numeric", "character", "character", "numeric", "character", 
     "character", "numeric", "character", "numeric", "character", "numeric", "numeric", 
     "character", "numeric", "character", "character"),
-  "engy_emissions" = c("numeric", "character", "character", "numeric", "character", 
-    "numeric", "character", "numeric", "numeric", "character", "numeric", "character")
+  "engy_emissions" = c("numeric", "character", "character", "numeric", "character", "numeric", "character", 
+                       "numeric", "numeric", "numeric", "character", "character", "numeric", "character")
 )
 
 

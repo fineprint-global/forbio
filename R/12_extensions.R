@@ -98,7 +98,7 @@ forestry_df$forestry_area <- forestry_df$forestry_area * 1000
 
 
 # get total on-farm energy use from FAO
-energy_emissions_FAO <- readRDS("data/tidy/energy_emissions_tidy.rds") # TODO: provide tidy function for website data
+energy_emissions_FAO <- readRDS("data/tidy/energy_emissions_tidy.rds")
 energy_emissions_FAO <- energy_emissions_FAO[element != "Energy use in agriculture" & 
                                                item == "Total Energy"]
 
@@ -336,14 +336,14 @@ hist(result$difference)
 #---------------------- CHARACTERIZATION FACTORS ------------------------------#
 ################################################################################
 
-# Read and tidy IBIF characterization factors -----------------------------------
+# IBIF: Read and tidy IBIF characterization factors -----------------------------------
 ibif_cf <- as.data.table(readxl::read_excel("input/biodiversity/IBIF_v2.xlsx", sheet = "BIFs per pressure"))
 ibif_cf <- ibif_cf[, .(iso3c = ISO3, CO2_plants, CO2_vert, CO2_overall,
                        LU_Pl_plants, LU_Pl_vert, LU_Pl_overall)]
 
 cols <- setdiff(names(ibif_cf), "iso3c")
 
-# keep only countries tracked by FORBIO ----------------------------------------------------
+# keep only countries tracked by FORBIO
 ibif_cf <- ibif_cf[iso3c %in% regions$iso3c]
 
 # build ROW as a world average across the tracked countries themselves, matching "result's ROW"
@@ -368,7 +368,7 @@ for (col in cols) {
   ibif_cf[is.na(get(col)) | is.nan(get(col)), (col) := col_mean]}
 
 
-#missing countries from IBIF -------------------------------------------------------
+# missing countries from IBIF
 setdiff(regions$iso3c, ibif_cf$iso3c)
 
 # BLX: average of Belgium and Luxembourg
@@ -398,7 +398,7 @@ ibif_cf <- rbind(ibif_cf, blx, scg, grl, tkl, cuw)
 setcolorder(ibif_cf, c("iso3c", cols))
 
 
-#combine impacts and pressures ----------------------------------------------------
+# combine impacts and pressures 
 ibif <- merge(result, ibif_cf, by = "iso3c", all.x = TRUE, sort = FALSE)
 
 #define the mapping: ibif column -> pressure column, separately for taxa/overall
@@ -429,6 +429,186 @@ ibif <- ibif[, c("year", "iso3c", "area_code", "com_code", ibif_cols), with = FA
 
 
 
+# LC-Impact: Read and tidy LC-Impact CFs ---------------------------------------------------
+lc_impact <- readRDS("data/tidy/lc_impact_country_level_tidy.rds")
+lc_impact_cf <- rbindlist(lc_impact, idcol = "category", use.names = TRUE, fill = TRUE)
+
+# keep only the land_forest CF
+lc_impact_cf <- lc_impact_cf[type == "land_forest",
+                             .(iso3c, cf_land_forest = cf)]
+
+## Special-case iso3c handling for LC-Impact ----------
+# Codes in FORBIO's regions but absent from LC-Impact's country list. Each is filled
+# with the mean CF of geographical neighbors or ecological equivalents. ROW-filled
+# placeholder rows for these codes are replaced below.
+
+setdiff(regions$iso3c, lc_impact_cf$iso3c) # in FORBIO but not LC-impact
+setdiff(lc_impact_cf$iso3c, regions$iso3c) # in LC-impact, but not FORBIO
+
+cols <- setdiff(names(lc_impact_cf), "iso3c")   # or your pre-defined `cols` vector
+
+# BLX: average of Belgium and Luxembourg
+blx <- lc_impact_cf[iso3c %in% c("BEL", "LUX"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+blx[, iso3c := "BLX"]
+
+# CXR: Christmas Island (AU external territory, Indian Ocean) - AU + Indonesia neighbors
+cxr <- lc_impact_cf[iso3c %in% c("AUS", "IDN"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+cxr[, iso3c := "CXR"]
+
+# CCK: Cocos (Keeling) Islands (AU external territory, Indian Ocean) - same region as CXR
+cck <- lc_impact_cf[iso3c %in% c("AUS", "IDN"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+cck[, iso3c := "CCK"]
+
+# NRU: Nauru (Micronesian atoll) - Micronesian/Melanesian neighbors
+nru <- lc_impact_cf[iso3c %in% c("FSM", "KIR", "MHL", "SLB"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+nru[, iso3c := "NRU"]
+
+# SCG: Serbia and Montenegro
+scg <- lc_impact_cf[iso3c %in% c("SRB", "MNE"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+scg[, iso3c := "SCG"]
+
+# SPM: Saint Pierre and Miquelon (FR territory off Newfoundland) - Canadian proximity
+spm <- lc_impact_cf[iso3c %in% c("CAN"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+spm[, iso3c := "SPM"]
+
+# TKL: Tokelau (NZ territory, Pacific) - Polynesian neighbors
+tkl <- lc_impact_cf[iso3c %in% c("WSM", "TON", "FJI", "TUV", "NIU"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+tkl[, iso3c := "TKL"]
+
+# PSE: Palestine - Geographic neighbors
+pse <- lc_impact_cf[iso3c %in% c("ISR", "JOR", "EGY"),
+                    lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+pse[, iso3c := "PSE"]
+
+# Bind all specials in, replacing any ROW-filled placeholder rows for these codes
+special_codes <- c("BLX", "CXR", "CCK", "NRU", "SCG", "SPM", "TKL", "PSE")
+lc_impact_cf <- lc_impact_cf[!iso3c %in% special_codes]
+lc_impact_cf <- rbind(lc_impact_cf, blx, cxr, cck, nru, scg, spm, tkl, pse)
+
+setcolorder(lc_impact_cf, c("iso3c", cols))
+
+
+
+# LC-Impact v1.3: Read and tidy -----------------------------------------------------
+lc_impact_v13 <- readRDS("data/tidy/lc_impact_v13_country_level_tidy.rds")
+lc_impact_v13_cf <- rbindlist(lc_impact_v13, idcol = "category", use.names = TRUE, fill = TRUE)
+
+# Keep only the land_forest CF (same pressure name as v2, enforced via conc).
+# Rename to cf_land_forest_v13 so v2 and v1.3 can coexist in the result table.
+lc_impact_v13_cf <- lc_impact_v13_cf[type == "land_forest",
+                                     .(iso3c, cf_land_forest_v13 = cf)]
+
+## Special-case iso3c handling for LC-Impact v1.3 ----------
+# v1.3 has 10 FORBIO regions missing (vs 8 in v2): BLX, HKG, MAC, FSM, NRU, ANT,
+# NIU, SCG, SPM, TKL. Codes shared with v2 reuse the same proxies for methodological
+# consistency; v1.3-only codes (HKG, MAC, FSM, ANT, NIU) use biogeographical neighbors.
+# ROW-filled placeholder rows for these codes are replaced below.
+
+cat("In FORBIO but not v1.3 LC-Impact:
+"); print(setdiff(regions$iso3c, lc_impact_v13_cf$iso3c))
+cat("In v1.3 LC-Impact but not FORBIO:
+"); print(setdiff(lc_impact_v13_cf$iso3c, regions$iso3c))
+
+cols <- setdiff(names(lc_impact_v13_cf), "iso3c")
+
+# --- Codes shared with v2 ---
+
+# BLX: average of Belgium and Luxembourg
+blx <- lc_impact_v13_cf[iso3c %in% c("BEL", "LUX"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+blx[, iso3c := "BLX"]
+
+# SCG: Serbia and Montenegro
+scg <- lc_impact_v13_cf[iso3c %in% c("SRB", "MNE"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+scg[, iso3c := "SCG"]
+
+# SPM: Saint Pierre and Miquelon (FR territory off Newfoundland) - Canadian proximity
+spm <- lc_impact_v13_cf[iso3c %in% c("CAN"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+spm[, iso3c := "SPM"]
+
+# TKL: Tokelau (NZ territory, Pacific) - NIU dropped (also missing in v1.3)
+tkl <- lc_impact_v13_cf[iso3c %in% c("WSM", "TON", "FJI", "TUV"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+tkl[, iso3c := "TKL"]
+
+# NRU: Nauru (Micronesian atoll) — FSM dropped (also missing in v1.3)
+nru <- lc_impact_v13_cf[iso3c %in% c("KIR", "MHL", "SLB"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+nru[, iso3c := "NRU"]
+
+# --- v1.3-only codes ---
+
+# HKG: Hong Kong SAR - mainland China as biogeographical/climatic proxy
+hkg <- lc_impact_v13_cf[iso3c == "CHN",
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+hkg[, iso3c := "HKG"]
+
+# MAC: Macau SAR - mainland China as biogeographical/climatic proxy
+mac <- lc_impact_v13_cf[iso3c == "CHN",
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+mac[, iso3c := "MAC"]
+
+# FSM: Federated States of Micronesia - Micronesian neighbors
+fsm <- lc_impact_v13_cf[iso3c %in% c("KIR", "MHL", "PLW"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+fsm[, iso3c := "FSM"]
+
+# ANT: Netherlands Antilles (historical) - Caribbean neighbors
+ant <- lc_impact_v13_cf[iso3c %in% c("ABW", "TTO", "DOM", "JAM", "BHS"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+ant[, iso3c := "ANT"]
+
+# NIU: Niue (NZ-associated Polynesian island) - Polynesian neighbors (ex NIU)
+niu <- lc_impact_v13_cf[iso3c %in% c("WSM", "TON", "FJI", "TUV"),
+                        lapply(.SD, mean, na.rm = TRUE), .SDcols = cols]
+niu[, iso3c := "NIU"]
+
+# Bind all specials in, replacing any ROW-filled placeholder rows for these codes
+special_codes_v13 <- c("BLX", "SCG", "SPM", "TKL", "NRU",
+                       "HKG", "MAC", "FSM", "ANT", "NIU")
+lc_impact_v13_cf <- lc_impact_v13_cf[!iso3c %in% special_codes_v13]
+lc_impact_v13_cf <- rbind(lc_impact_v13_cf,
+                          blx, scg, spm, tkl, nru,
+                          hkg, mac, fsm, ant, niu)
+
+setcolorder(lc_impact_v13_cf, c("iso3c", cols))
+
+# Verify no unresolved codes remain
+stopifnot(length(setdiff(regions$iso3c, lc_impact_v13_cf$iso3c)) == 0)
+
+
+
+# Combine impacts and pressures -----------------------------------------------
+# Unit conversion: PDF/ha -> PDF/km2  (1 km2 = 100 ha), to match land_km2_capped unit.
+# Applied BEFORE merging so the converted value propagates into the pressure table.
+lc_impact_cf[,     cf_land_forest     := cf_land_forest     * 100]
+lc_impact_v13_cf[, cf_land_forest_v13 := cf_land_forest_v13 * 100]
+
+# Merge both CF tables into the pressure table in sequence
+lc_impact <- merge(result,    lc_impact_cf,     by = "iso3c", all.x = TRUE, sort = FALSE)
+lc_impact <- merge(lc_impact, lc_impact_v13_cf, by = "iso3c", all.x = TRUE, sort = FALSE)
+
+# Multiply CFs with land pressure to get PDF*yr impacts
+lc_impact[, `:=`(LC_impact_land_forest     = cf_land_forest     * land_km2_capped,
+                 LC_impact_land_forest_v13 = cf_land_forest_v13 * land_km2_capped)]
+
+# Tidy -----------------------------------------------------------------------
+lc_impact_cols <- c("LC_impact_land_forest", "LC_impact_land_forest_v13")
+lc_impact <- lc_impact[, c("year", "iso3c", "area_code", "com_code", lc_impact_cols),
+                       with = FALSE]
+# lc_impact[, unit := "Global PDF * yr"]  # km2 cancels out
+
+
+
 
 ################################################################################
 #---------------------------------IO STRUCTURE  -------------------------------#
@@ -437,14 +617,18 @@ io <- read.csv("/mnt/nfs_fineprint/tmp/forbio/io_labels.csv")
 
 E <- list()
 for (yr in years) {
-  res_yr  <- result[year == yr, .(area_code, com_code, land_km2_capped, gwp_kg_co2e)]
-  ibif_yr <- ibif[year == yr, c("area_code", "com_code", ..ibif_cols)]
+  res_yr       <- result[year == yr, .(area_code, com_code, land_km2_capped, gwp_kg_co2e)]
+  ibif_yr      <- ibif[year == yr,      c("area_code", "com_code", ..ibif_cols)]
+  lc_impact_yr <- lc_impact[year == yr, c("area_code", "com_code", ..lc_impact_cols)]
   
   extension <- res_yr[io, on = .(area_code, com_code)]
   extension <- ibif_yr[extension, on = .(area_code, com_code)]
+  extension <- lc_impact_yr[extension, on = .(area_code, com_code)]
   
-  # reorder columns to match io + pressures + ibif impacts
-  setcolorder(extension, c(names(io), "land_km2_capped", "gwp_kg_co2e", ibif_cols))
+  # reorder columns: io labels + pressures + ibif + lc_impact
+  setcolorder(extension,
+              c(names(io), "land_km2_capped", "gwp_kg_co2e",
+                ibif_cols, lc_impact_cols))
   
   E[[as.character(yr)]] <- extension
 }

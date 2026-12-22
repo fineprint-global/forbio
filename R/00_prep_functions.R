@@ -66,16 +66,19 @@ fa_dl <- function(
 #' )
 #' }
 fa_extract <- function(
-  path_in, files, path_out, name, extr = NULL,
-  col_types = NULL, stack = FALSE,
-  rm = TRUE, v = TRUE, ...) {
-
+    path_in, files, path_out, name, extr = NULL,
+    col_types = NULL, stack = FALSE, read_method = NULL,
+    rm = TRUE, v = TRUE, ...) {
+  
   zip = paste0(path_in, files)
-  dest_rds <- paste0(path_out, name, ".rds")
-
+  
   if(length(zip) == 1 && length(extr) > 1 || is.null(extr)) {
     if(v) cat("Extracting multiple files from a single ZIP archive\n")
-    csv <- unzip(zip, extr, junkpaths = T, exdir = gsub("(.*)/", "\\1", path_out))
+    csv <- unzip(zip, extr, exdir = gsub("(.*)/", "\\1", path_out))
+    
+    junk_patterns <- c("\\.DS_Store$", "^__MACOSX", "\\._")
+    csv <- csv[!grepl(paste(junk_patterns, collapse = "|"), csv)]
+    
   } else {
     if(v) cat("Extracting single files from multiple ZIP archives\n")
     csv <- vector("character", length(zip))
@@ -84,31 +87,38 @@ fa_extract <- function(
         extr[i] <- unzip(zip[i], list = TRUE)[[1]][1]
       }
       # if(file.info(zip[i])$size > 200000000) {
-        csv[i] <- paste0(path_out, ifelse(!is.na(extr[i]), extr[i], sub("zip", "csv", zip[i])))
-        if(grepl("\\(|\\)", zip[i])) file.rename(zip[i], gsub("\\(|\\)", "", zip[i]))
-        decompress_file(path_out, gsub("\\(|\\)", "", files[i]))
+      csv[i] <- paste0(path_out, ifelse(!is.na(extr[i]), extr[i], sub("zip", "csv", zip[i])))
+      if(grepl("\\(|\\)", zip[i])) file.rename(zip[i], gsub("\\(|\\)", "", zip[i]))
+      decompress_file(path_out, gsub("\\(|\\)", "", files[i]))
       # } else { csv[i] <- unzip(zip[i], extr[i], exdir = gsub("(.*)/", "\\1", path_out)) }
     }
   }
-
+  
   rds <- vector("list", length(csv))
   for(i in seq_along(csv)) {
     cat("Reading:", csv[i], "\n")
-    rds[[i]] <- data.table::fread(csv[i], colClasses = col_types[[i]])
+    if(is.null(read_method) || read_method[i] == "fread") {
+      rds[[i]] <- data.table::fread(csv[i], colClasses = col_types[[i]])
+    } else if (read_method[i] == "read_csv") {
+      rds[[i]] <- as.data.table(readr::read_csv(csv[i]))
+    } else if (read_method[i] == "read_xlsx") {
+      sheet <- if(!is.null(col_types[[i]]$sheet)) col_types[[i]]$sheet else 1
+      rds[[i]] <- as.data.table(readxl::read_excel(csv[i], sheet = sheet))
+    } else {stop("Wrong read_method specified for", csv[i], ". Must be either 'fread', 'read_csv', or 'read_xlsx'. If read_method is NULL, fread is used by default. \n")}
   }
-
+  
   if(stack) {
-    if(v) cat("Stacking CSV files via data.table::rbindlist()\n")
-    rds <- data.table::rbindlist(rds)
-    saveRDS(rds, paste0(path_out, paste(name, collapse = "+"), ".rds"))
+    dest_rds <- paste0(path_out, name, ".rds")
+    if(v) cat("Stacking CSV files via data.table::rbindlist()")
+    saveRDS(data.table::rbindlist(rds), dest_rds)
   } else {
-    for(i in seq_along(csv)) {
-      saveRDS(rds[[i]], paste0(path_out,name[i], ".rds"))
-    }
+    dest_rds <- paste0(path_out, tools::file_path_sans_ext(basename(csv)), ".rds")
+    for(i in seq_along(csv)) saveRDS(rds[[i]], dest_rds[i])
   }
-
+  
   if(rm) file.remove(csv)
-
+  
+  dest_rds
 }
 
 

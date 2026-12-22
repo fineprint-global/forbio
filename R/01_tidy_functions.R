@@ -351,3 +351,29 @@ split_cf <- function(y, z, C, cap = TRUE) {
 
 # Negative %in%
 `%nin%` = Negate(`%in%`)
+
+
+# LC_impact  --------------------------------------------------------------
+
+# this function renames columns from lc-impact and functional diversity biodiversity
+# characterization factors from BAMBOO
+tidy_cfs <-  function(dt, cols_to_remove = cols_remove, old_nms = old_names, 
+                      new_nms = new_names){
+  dt[, intersect(cols_to_remove, names(dt)) := NULL]
+  setnames(dt, old_nms, new_nms, skip_absent = TRUE)
+  
+  # deal with Sudan and Netherlands Antilles
+  if (!"SSD" %in% dt$iso3c && "SDN" %in% dt$iso3c) {
+    sudan_rows <- copy(dt[iso3c == "SDN"])
+    sudan_rows[, `:=`(iso3c = "SSD", area = "South Sudan")]
+    dt <- rbind(dt, sudan_rows)
+  }
+  
+  if (!"ANT" %in% dt$iso3c && "ATG" %in% dt$iso3c) {
+    nant_rows <- copy(dt[iso3c == "ATG"])
+    nant_rows[, `:=`(iso3c = "ANT", area = "Netherlands Antilles")]
+    dt <- rbind(dt, nant_rows)
+  }
+  
+  dt
+}

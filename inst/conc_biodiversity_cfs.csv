@@ -1,0 +1,3 @@
+flow;flow_id;cf_unit;approach;fabio_pressure;fd_fabio_pressure;source;realm;impact_category;v13_realm;v13_approach;v13_note
+forest, intensive;;global PDF*y/m2 (in original table, later /ha or /km2);Average;land_forest;;LC;terrestrial;land_use;terrestrial;Average;v1.3 CF is Intensive forestry occupation.
+Intensive forestry;;global PDF*y/m2 (in original table, later /ha or /km2);;land_forest;;LC1;;land_use;terrestrial;Average;
