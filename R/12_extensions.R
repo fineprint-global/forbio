@@ -336,10 +336,16 @@ hist(result$difference)
 #---------------------- CHARACTERIZATION FACTORS ------------------------------#
 ################################################################################
 
-# IBIF: Read and tidy IBIF characterization factors -----------------------------------
+# IBIF: Read and tidy IBIF characterization factors and habitat loss (hl) -----------------------------------
 ibif_cf <- as.data.table(readxl::read_excel("input/biodiversity/IBIF_v2.xlsx", sheet = "BIFs per pressure"))
 ibif_cf <- ibif_cf[, .(iso3c = ISO3, CO2_plants, CO2_vert, CO2_overall,
                        LU_Pl_plants, LU_Pl_vert, LU_Pl_overall)]
+
+# Load habitat loss to join onto IBIF table
+ibif_habitat_loss <- as.data.table(readxl::read_excel("input/biodiversity/IBIF_v2.xlsx", sheet = "BIFs per direct driver"))
+ibif_habitat_loss <- ibif_habitat_loss[, .(iso3c = ISO3, HL_Pl_plants, HL_Pl_vert, HL_Pl_overall)]
+
+ibif_cf <- merge(ibif_cf, ibif_habitat_loss, by = "iso3c", all.x = TRUE)
 
 cols <- setdiff(names(ibif_cf), "iso3c")
 
@@ -361,7 +367,8 @@ ibif_cf <- rbind(ibif_cf,
 
 # fill NA with avg of columns
 cols <- c("CO2_plants", "CO2_vert", "CO2_overall",
-          "LU_Pl_plants", "LU_Pl_vert", "LU_Pl_overall")
+          "LU_Pl_plants", "LU_Pl_vert", "LU_Pl_overall",
+          "HL_Pl_plants", "HL_Pl_vert", "HL_Pl_overall")
 
 for (col in cols) {
   col_mean <- mean(ibif_cf[[col]], na.rm = TRUE)
@@ -397,6 +404,13 @@ ibif_cf <- rbind(ibif_cf, blx, scg, grl, tkl, cuw)
 
 setcolorder(ibif_cf, c("iso3c", cols))
 
+# TODO: which is valid?
+# Habitat loss as a difference between last year and this
+result[, habitat_loss := pmax(0, land_km2_capped - shift(land_km2_capped, 1L)),
+       by = .(iso3c, com_code)] 
+# OR
+# applying to land area directly, which suggests it is a sub-account of the LU cf?
+result[, habitat_loss := land_km2_capped]
 
 # combine impacts and pressures 
 ibif <- merge(result, ibif_cf, by = "iso3c", all.x = TRUE, sort = FALSE)
@@ -406,6 +420,9 @@ multiplications <- list(
   c(new_col = "ibif_LU_plants",   ibif = "LU_Pl_plants",  pressure = "land_km2_capped"),
   c(new_col = "ibif_LU_vert",     ibif = "LU_Pl_vert",    pressure = "land_km2_capped"),
   c(new_col = "ibif_LU_overall",  ibif = "LU_Pl_overall", pressure = "land_km2_capped"),
+  c(new_col = "ibif_HL_plants",   ibif = "HL_Pl_plants",  pressure = "habitat_loss"),
+  c(new_col = "ibif_HL_vert",     ibif = "HL_Pl_vert",    pressure = "habitat_loss"),
+  c(new_col = "ibif_HL_overall",  ibif = "HL_Pl_overall", pressure = "habitat_loss"),
   c(new_col = "ibif_CO2_plants",  ibif = "CO2_plants",    pressure = "gwp_kg_co2e"),
   c(new_col = "ibif_CO2_vert",    ibif = "CO2_vert",      pressure = "gwp_kg_co2e"),
   c(new_col = "ibif_CO2_overall", ibif = "CO2_overall",   pressure = "gwp_kg_co2e")
