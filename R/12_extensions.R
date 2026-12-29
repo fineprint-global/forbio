@@ -627,6 +627,54 @@ lc_impact <- lc_impact[, c("year", "iso3c", "area_code", "com_code", lc_impact_c
 
 
 
+# Deduce: Land use change (LUC) --------------------
+# v.2.2 https://doi.org/10.5281/zenodo.25410316
+# get data
+if(!file.exists("input/deforest.xlsx")) {
+  download.file("https://zenodo.org/records/25410316/files/1.%20DeDuCE_Deforestation%20attributed%20to%20agricultural%20and%20forestry%20commodities%20(2001-2024).xlsx", destfile = "input/deforest.xlsx", method="auto")
+}
+deduce_deforest <- as.data.table(readxl::read_xlsx("input/deforest.xlsx"))
+
+# filter deduce to plantation forests
+deduce_deforest <- deduce_deforest[`Commodity group` == "Forest plantation"]
+
+# add area codes
+deduce_deforest <- deduce_deforest[Year %in% years]
+deduce_deforest[, `:=` (area_code = regions$area_code[match(ISO, regions$iso3c)])]
+
+# Deal with Sudan
+deduce_deforest[ISO == "SDN and SSD", ISO := "SDN"]
+
+# set value columns
+cols <-   c("Deforestation attribution, unamortized (ha)",
+            "Deforestation risk, amortized (ha)",
+            "Deforestation emissions excl. peat drainage, unamortized (MtCO2)",
+            "Deforestation emissions excl. peat drainage, amortized (MtCO2)",
+            "Peatland drainage emissions (MtCO2)",
+            "Deforestation emissions incl. peat drainage, amortized (MtCO2)")
+
+# Aggregate to one set of values by country-year pair
+deduce_deforest[!ISO %in% regions$iso3c, `:=` (area_code = 999)]
+deduce_deforest <- deduce_deforest[, lapply(.SD, sum, na.rm = TRUE),
+                 by = .(area_code, Year),
+                 .SDcols = cols]
+setnames(deduce_deforest, "Year", "year")
+
+# Keep amortized, total emissions and land attribution (for luc pressures) and convert Mt to t
+forest_em <- forest[, .(area_code, item_code, year, value = 
+                          `Deforestation emissions excl. peat drainage, amortized (MtCO2)`*
+                          1e6)]
+luc <- forest[, .(area_code, item_code, year, value = 
+                    `Deforestation risk, amortized (ha)`)]
+
+# format luc/forest_em, would need to be saved in the next step
+luc[, comm_code := items$comm_code[match(item_code, items$item_code)]]
+
+
+
+
+
+
 ################################################################################
 #---------------------------------IO STRUCTURE  -------------------------------#
 ################################################################################
